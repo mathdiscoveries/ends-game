@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "packet_sha256": "67fbbe07448437f2626b15779108169e1ed36d8581901dea63aaa929b4172670",
+  "model": "claude-opus-5-5",
+  "family": "anthropic",
+  "renderings": [
+    {
+      "lean_theorem": "EndsGame.ab_exact_period",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. The 100-letter word A B (blockA followed by blockB) lies on a cycle of T of exact length 7500: T^7500(A B) = A B, and T^m(A B) != A B for every m with 0 < m < 7500."
+    },
+    {
+      "lean_theorem": "EndsGame.ab_length_bounds",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every t >= 0: 100 <= |T^t(A B)| <= 202. The bounds hold along the whole forward orbit (so A B never vanishes). Attainment is not asserted, though the lower bound is |A B| = 100 at t = 0."
+    },
+    {
+      "lean_theorem": "EndsGame.ab_swap_count",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. Among the first 7500 moves from A B (at times t = 0, ..., 7499), exactly 3000 are complement-and-append (swap) moves: swapCount(7500, A B) = 3000."
+    },
+    {
+      "lean_theorem": "EndsGame.abk_disjoint_loop3940",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every k >= 1 and all i, j >= 0: T^i(A B^k) != T^j(loopWord). The forward orbit of A B^k shares no word with the forward orbit of loopWord."
+    },
+    {
+      "lean_theorem": "EndsGame.abk_exact_period",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every k >= 1, the word A B^k (blockA followed by k copies of blockB, length 48 + 52k) has exact period 3940 + 3560k: T^(3940+3560k)(A B^k) = A B^k and no smaller positive iterate returns to A B^k. (k = 0, i.e. blockA alone, is excluded.)"
+    },
+    {
+      "lean_theorem": "EndsGame.abk_generation_length",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every m >= 0 and every g in {0, ..., 29}, put k = m + 3 (so only k >= 3 is covered; k = 1 and k = 2 are not) and W = T^(genStart(g, k))(A B^k). Then IsGenerationLength(W, genCost(g, k)): starting from W with all its letters tagged old, the least positive number of moves after which every letter of W has been erased is exactly genConst[g] + genSlope[g] * k. Since genStart(g+1, k) = genStart(g, k) + genCost(g, k), this describes the first 30 consecutive generations of the orbit of A B^k (generation g starts at time sum_{h<g} genCost(h, k) and lasts genCost(g, k) moves)."
+    },
+    {
+      "lean_theorem": "EndsGame.abk_generation_shape",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every g in {0, ..., 29} there exist words X, Y, Z, chosen depending on g but not on m, with |Y| = genBlockLength[g], such that for every m >= 0: T^(genStart(g, m+3))(A B^(m+3)) = X Y^(m + genCopiesAtThree[g]) Z. With k = m + 3 >= 3 this says the word at the start of generation g is X Y^k Z for g = 0..7 and X Y^(k-1) Z for g = 8..29, with X, Y, Z uniform in k. Nothing else is said about X and Z; k = 1 and k = 2 are not covered. The statement is not vacuous because |Y| is the stated positive number (52 to 88)."
+    },
+    {
+      "lean_theorem": "EndsGame.abk_length_bounds",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every k >= 1 and every t >= 0: 48 + 52k <= |T^t(A B^k)| <= 114 + 88k. The lower bound equals |A B^k| = 48 + 52k (attained at t = 0); attainment of the upper bound is not asserted here (see abk_longest_attained)."
+    },
+    {
+      "lean_theorem": "EndsGame.abk_longer_after_start",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every k >= 1 and every t with 0 < t < 3940 + 3560k: |T^t(A B^k)| >= 49 + 52k. Together with the exact period, the starting word A B^k is the unique shortest word on its cycle."
+    },
+    {
+      "lean_theorem": "EndsGame.abk_longest_attained",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every k >= 1 there is t < 3940 + 3560k with |T^t(A B^k)| = 114 + 88k (the upper length bound is attained within one period)."
+    },
+    {
+      "lean_theorem": "EndsGame.abk_orbits_disjoint",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For all k, k' >= 1 with k != k' and all i, j >= 0: T^i(A B^k) != T^j(A B^k'). The orbits of different members of the family are disjoint."
+    },
+    {
+      "lean_theorem": "EndsGame.abk_return_in_generation_31",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every m >= 0, with k = m + 3 (only k >= 3) and W = T^(genStart(30, k))(A B^k), the word at the start of the 31st generation (index 30): (a) T^95(W) = A B^k; and (b) for every s with 1 <= s <= 95, trun s (markOld W) still contains an old-tagged letter, i.e. not every letter of W has been erased after s moves (including at s = 95). So the orbit returns to A B^k 95 moves into the 31st generation, before that generation is complete. (With genStart_thirty this is time 3845 + 3560k + 95 = 3940 + 3560k, though the statement itself asserts only (a) and (b).)"
+    },
+    {
+      "lean_theorem": "EndsGame.abk_second_shortest_attained",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every k >= 1 there is t with 0 < t < 3940 + 3560k and |T^t(A B^k)| = 49 + 52k (the bound of abk_longer_after_start is attained inside the period)."
+    },
+    {
+      "lean_theorem": "EndsGame.abk_swap_count",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every k >= 1: swapCount(3940 + 3560k, A B^k) = 1576 + 1424k, i.e. over one full period from A B^k exactly 1576 + 1424k of the moves are complement-and-append moves."
+    },
+    {
+      "lean_theorem": "EndsGame.blockA_enters_loop3940",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. T^2(A) = T^3430(loopWord): after two moves blockA reaches the word that loopWord reaches after 3430 moves."
+    },
+    {
+      "lean_theorem": "EndsGame.blockA_not_periodic",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every p > 0, T^p(A) != A: blockA does not lie on any cycle of T."
+    },
+    {
+      "lean_theorem": "EndsGame.blockA_off_loop3940",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every i >= 0, T^i(loopWord) != A: blockA is not on the forward orbit of loopWord."
+    },
+    {
+      "lean_theorem": "EndsGame.blockA_step_one_off_loop3940",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every i >= 0, T^i(loopWord) != T(A) (here T(A) = run 1 A): the word one move after blockA is not on the forward orbit of loopWord. With blockA_off_loop3940 and blockA_enters_loop3940, blockA first meets the loopWord orbit after exactly 2 moves."
+    },
+    {
+      "lean_theorem": "EndsGame.census_longest_attained",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every L in {0, ..., 10}: the word censusLongestWord[L] has length L, and GameLength(censusLongestWord[L], censusLongest[L]), i.e. it vanishes after exactly censusLongest[L] moves and not earlier. Concretely: e: 0; 0: 1; 10: 26; 011: 89; 1000: 315; 11110: 3440; 000111: 1418; 0110111: 3446; 11011110: 3894; 111111110: 8202; 1011010000: 8375. The table entries for L = 11 and L = 12 are not covered."
+    },
+    {
+      "lean_theorem": "EndsGame.census_vanish",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every binary word w with |w| <= 10 there is n <= censusLongest[|w|] with GameLength(w, n): every word of length at most 10 eventually becomes empty, and its exact game length is at most the tabulated value for its length (0, 1, 26, 89, 315, 3440, 1418, 3446, 3894, 8202, 8375 for |w| = 0..10). With census_longest_attained, these values are exactly the maximum game lengths over all words of each length L <= 10."
+    },
+    {
+      "lean_theorem": "EndsGame.distinct_periods_disjoint_orbits",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For all words w, w' and naturals p, p': if w has exact period p, w' has exact period p', and p != p', then T^i(w) != T^j(w') for all i, j >= 0. Cycles of T of different lengths share no word. (This general statement also covers the degenerate period-1 cycle of the empty word.)"
+    },
+    {
+      "lean_theorem": "EndsGame.erase_removes_two",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every word w with |w| >= 2 and isSwapMove(w) = false (first letter = last letter): |T(w)| + 2 = |w|. An erase move on a word of length at least 2 removes exactly two letters."
+    },
+    {
+      "lean_theorem": "EndsGame.exactPeriod_distinct_words",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every word w and p with IsExactPeriod(w, p): for all i, j < p, T^i(w) = T^j(w) implies i = j. The p words T^0(w), ..., T^(p-1)(w) are pairwise distinct."
+    },
+    {
+      "lean_theorem": "EndsGame.genStart_thirty",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every natural k (including k = 0, 1, 2): genStart(30, k) = 3845 + 3560k. Equivalently, the 30 entries of genConst sum to 3845 and those of genSlope sum to 3560. This is pure arithmetic on the tables."
+    },
+    {
+      "lean_theorem": "EndsGame.infinitely_many_loops",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every natural n there exist a word w and p > n with IsExactPeriod(w, p): T has cycles of arbitrarily large exact length, hence infinitely many distinct cycles. The witness is not named in the statement. For n >= 1 the witness w is necessarily nonempty, because the empty word has exact period 1 only."
+    },
+    {
+      "lean_theorem": "EndsGame.loop3940_exact_period",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. loopWord has exact period 3940: T^3940(loopWord) = loopWord and T^m(loopWord) != loopWord for 0 < m < 3940."
+    },
+    {
+      "lean_theorem": "EndsGame.loop3940_lengths",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every t >= 0: 49 <= |T^t(loopWord)| <= 114. The lower bound equals |loopWord| = 49."
+    },
+    {
+      "lean_theorem": "EndsGame.loop3940_longest_attained",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. There is t < 3940 with |T^t(loopWord)| = 114."
+    },
+    {
+      "lean_theorem": "EndsGame.loop3940_swap_count",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. swapCount(3940, loopWord) = 1576: over one full period of loopWord exactly 1576 of the 3940 moves are complement-and-append moves."
+    },
+    {
+      "lean_theorem": "EndsGame.loop_period_dvd_five",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every nonempty word w and every natural p with T^p(w) = w, 5 divides p. This applies to every return time, not only the exact period (p = 0 is trivially included). So every cycle of nonempty words has length divisible by 5."
+    },
+    {
+      "lean_theorem": "EndsGame.loop_swap_balance",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every nonempty word w and every natural p with T^p(w) = w: 5 * swapCount(p, w) = 2p. Among the p moves of any return to w, exactly 2p/5 are complement-and-append moves (and so 3p/5 are erase moves)."
+    },
+    {
+      "lean_theorem": "EndsGame.randomWord_game_length",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. GameLength(randomWord, 17440): the fixed 100-letter word randomWord becomes empty after exactly 17440 moves, and not earlier."
+    },
+    {
+      "lean_theorem": "EndsGame.randomWord_peak",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every t >= 0, |T^t(randomWord)| <= 157, and some t has |T^t(randomWord)| = 157. The maximum length along the game of randomWord is 157."
+    },
+    {
+      "lean_theorem": "EndsGame.single_loop_claim_false",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. It is not the case that every binary word w either eventually becomes empty (T^n(w) = e for some n) or has a forward orbit meeting the forward orbit of loopWord (T^i(w) = T^j(loopWord) for some i, j). Equivalently, there exists a word w with T^n(w) != e for all n and T^i(w) != T^j(loopWord) for all i, j. The negation covers the whole universally quantified disjunction; no witness is named in the statement."
+    },
+    {
+      "lean_theorem": "EndsGame.swap_adds_three",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every word w with |w| >= 2 and isSwapMove(w) = true: |T(w)| = |w| + 3. The hypothesis |w| >= 2 is redundant, since a swap move already needs distinct first and last letters."
+    },
+    {
+      "lean_theorem": "EndsGame.word1000_game_length",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. GameLength(1000, 315): the word 1000 becomes empty after exactly 315 moves, and not earlier."
+    },
+    {
+      "lean_theorem": "EndsGame.word1000_peak",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every t >= 0, |T^t(1000)| <= 34, and some t attains |T^t(1000)| = 34. The maximum length along the game of 1000 is 34."
+    },
+    {
+      "lean_theorem": "EndsGame.word10_game_length",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. GameLength(10, 26): the word 10 becomes empty after exactly 26 moves, and not earlier."
+    },
+    {
+      "lean_theorem": "EndsGame.word10_generations",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. Four facts hold together: IsGenerationLength(10, 5); IsGenerationLength(T^5(10), 12); IsGenerationLength(T^17(10), 7); and IsGenerationLength(T^24(10), 2). So starting from 10, the generations beginning at times 0, 5, 17 = 5 + 12 and 24 = 17 + 7 last exactly 5, 12, 7 and 2 moves (and 24 + 2 = 26 is the game length)."
+    },
+    {
+      "lean_theorem": "EndsGame.word10_peak",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every t >= 0, |T^t(10)| <= 14, and some t attains |T^t(10)| = 14. The maximum length along the game of 10 is 14."
+    },
+    {
+      "lean_theorem": "EndsGame.word10_swap_count",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. swapCount(26, 10) = 10: among the 26 moves of the game from 10 (times 0..25), exactly 10 are complement-and-append moves (so the other 16 erase letters)."
+    },
+    {
+      "lean_theorem": "EndsGame.word10_trace",
+      "english": "Notation: a word is a finite list over Bool, written as a 0/1 string (true = 1, false = 0), read left to right; |w| is its length; e is the empty word; T = EndsGame.step; T^n = EndsGame.run n (n-fold iterate, T^0 = identity); A = blockA, B = blockB, B^k = B repeated k times. For every i with 0 <= i <= 26: T^i(10) equals the i-th entry of word10Trace, so the full game from 10 is 10, 01011, 10100011, 010001, 101110011, 0111001, 1000110011, 00011001, 11100110011, 110011001, 1001100, 0110011011, 1001100100011, 00110010001, 11001101110011, 100110111001, 0011011100, 01101110, 110111, 1011, 01, 10011, 001, 110011, 1001, 00, e (time 26)."
+    }
+  ],
+  "definitions": [
+    {
+      "name": "EndsGame.GameLength",
+      "english": "GameLength(w, n) is the proposition: T^n(w) = e and T^t(w) != e for every t < n. So n is the first time the forward orbit of w reaches the empty word, i.e. the exact number of moves after which w has vanished. Since T(e) = e, at most one n satisfies it for a given w. Edge cases: GameLength(e, 0) holds; if w never reaches e, no n satisfies it."
+    },
+    {
+      "name": "EndsGame.HasOld",
+      "english": "For a list of pairs (bit, tag) in Bool x Bool, HasOld holds iff some entry has tag = true (\"old\" letter). It is false on the empty list."
+    },
+    {
+      "name": "EndsGame.IsExactPeriod",
+      "english": "IsExactPeriod(w, p) is the proposition: p > 0, T^p(w) = w, and T^m(w) != w for every m with 0 < m < p. So w lies on a cycle of T and p is its least positive return time (the cycle length). Edge case: the empty word satisfies IsExactPeriod(e, 1) because T(e) = e, so e is a degenerate cycle of exact period 1 (and of no other exact period)."
+    },
+    {
+      "name": "EndsGame.IsGenerationLength",
+      "english": "IsGenerationLength(w, t) is the proposition: t > 0; the tagged word trun t (markOld w) contains no letter tagged old (not HasOld); and for every s with 0 < s < t the tagged word trun s (markOld w) does contain an old letter. In words: tag every letter of w as old, play t tagged moves (tstep), and t is the least positive number of moves after which every original letter of w has been erased (all remaining letters were appended during those moves). At most one t satisfies it for a given w (directly from the minimality clause); none if the original letters never all disappear. s = 0 is not tested. Edge case: for w = e, t = 1 satisfies it."
+    },
+    {
+      "name": "EndsGame.blockA",
+      "english": "The fixed 48-letter word ofBits 48 152026515138248, i.e. 100010100100010001101110011011100110011011001000 (most significant bit first; the number is below 2^48, so no truncation, and it starts with 1)."
+    },
+    {
+      "name": "EndsGame.blockB",
+      "english": "The fixed 52-letter word ofBits 52 2494567366140450, i.e. 1000110111001100101110111001101110100010001000100010 (most significant bit first; no truncation; starts with 1)."
+    },
+    {
+      "name": "EndsGame.censusLongest",
+      "english": "The list of 13 naturals [0, 1, 26, 89, 315, 3440, 1418, 3446, 3894, 8202, 8375, 9693, 26736], indexed L = 0..12 (getD with an out-of-range index returns the default supplied at the use site). It is not monotone (3440 at L = 5 versus 1418 at L = 6)."
+    },
+    {
+      "name": "EndsGame.censusLongestWord",
+      "english": "The list of 13 words indexed L = 0..12, the L-th having length L: e, 0, 10, 011, 1000, 11110, 000111, 0110111, 11011110, 111111110, 1011010000, 11100000010, 101101110000 (each is ofBits L n for the listed n = 0, 0, 2, 3, 8, 30, 7, 55, 222, 510, 720, 1794, 2928; every n < 2^L, so there is no truncation)."
+    },
+    {
+      "name": "EndsGame.genBlockLength",
+      "english": "The list of 30 naturals indexed g = 0..29: [52, 74, 52, 68, 52, 74, 76, 80, 76, 74, 82, 80, 64, 68, 88, 74, 82, 56, 88, 80, 64, 56, 82, 80, 88, 62, 70, 80, 58, 56]."
+    },
+    {
+      "name": "EndsGame.genConst",
+      "english": "The list of 30 naturals indexed g = 0..29: [83, 101, 120, 107, 96, 89, 120, 135, 130, 121, 132, 143, 138, 107, 122, 154, 139, 150, 96, 155, 169, 115, 97, 152, 147, 174, 108, 154, 178, 113] (sum 3845)."
+    },
+    {
+      "name": "EndsGame.genCopiesAtThree",
+      "english": "The list of 30 naturals indexed g = 0..29: 3 for g = 0..7 and 2 for g = 8..29."
+    },
+    {
+      "name": "EndsGame.genCost",
+      "english": "genCost(g, k) = genConst[g] + genSlope[g] * k, where an index g >= 30 reads as the default 0 in both lists; hence genCost(g, k) = 0 for every g >= 30, and for g < 30 it is an affine function of k."
+    },
+    {
+      "name": "EndsGame.genSlope",
+      "english": "The list of 30 naturals indexed g = 0..29: [94, 116, 92, 108, 94, 124, 128, 132, 126, 126, 136, 128, 108, 120, 142, 126, 128, 104, 144, 128, 104, 102, 136, 136, 138, 106, 120, 126, 96, 92] (sum 3560)."
+    },
+    {
+      "name": "EndsGame.genStart",
+      "english": "genStart(g, k), defined by recursion on the first argument g: genStart(0, k) = 0 and genStart(g + 1, k) = genStart(g, k) + genCost(g, k). So genStart(g, k) = sum over h = 0..g-1 of genCost(h, k), the partial sum of the first g generation costs; for g >= 30 it stays equal to genStart(30, k)."
+    },
+    {
+      "name": "EndsGame.isSwapMove",
+      "english": "isSwapMove(w) is false for w = e; for nonempty w it is true iff the first letter differs from the last letter. A one-letter word gives false (its first letter is its last). Equivalently: true iff |w| >= 2 and first != last, i.e. exactly when T acts by complement-and-append."
+    },
+    {
+      "name": "EndsGame.loopWord",
+      "english": "The fixed 49-letter word ofBits 49 402723050905052, i.e. 1011011100100011001000100011001000101110111011100 (most significant bit first; no truncation; starts with 1)."
+    },
+    {
+      "name": "EndsGame.markOld",
+      "english": "markOld(w) pairs every letter of w with the tag true: b1...bn maps to (b1, true)...(bn, true); markOld(e) is the empty list."
+    },
+    {
+      "name": "EndsGame.ofBits",
+      "english": "ofBits(len, n) is the list [testBit(n, len-1), testBit(n, len-2), ..., testBit(n, 0)] of length len, where testBit(n, i) is the i-th binary digit of n (i = 0 least significant). So it is the len-digit big-endian binary expansion of n mod 2^len with true = 1: padded with leading 0s when n is small, and silently dropping any bits of n at positions >= len. ofBits(0, n) = e."
+    },
+    {
+      "name": "EndsGame.randomWord",
+      "english": "A fixed (not random) 100-letter word ofBits 100 233614083480666334671320800236, i.e. 0010111100101101100100001010011010011010010110111101011011010011101011000000111110100101101111101100 (most significant bit first; the number is below 2^98, so the word begins with two 0s; no truncation)."
+    },
+    {
+      "name": "EndsGame.rep",
+      "english": "rep(u, k) for a list u over any type: u concatenated with itself k times (u^k), defined by rep(u, 0) = [] and rep(u, k + 1) = u ++ rep(u, k)."
+    },
+    {
+      "name": "EndsGame.run",
+      "english": "run(n, w) = T^n(w), the n-fold iterate of step: run(0, w) = w and run(n + 1, w) = run(n, T(w))."
+    },
+    {
+      "name": "EndsGame.step",
+      "english": "The move T of the \"ends game\" on binary words. T(e) = e. For a nonempty word w with first letter a and last letter l (l = a when |w| = 1): if a = l, T(w) is w with its first and last letters deleted (a one-letter or two-letter word with equal ends goes to e; in general the length drops by 2, or by 1 for a single letter); if a != l (so |w| >= 2), T(w) is the complement of w (every letter flipped) followed by the three letters 0, 1, 1 (the appended 011 is not flipped), so the length grows by 3."
+    },
+    {
+      "name": "EndsGame.swapCount",
+      "english": "swapCount(n, w) is the number of times t in {0, ..., n-1} with isSwapMove(T^t(w)) = true, i.e. the number of complement-and-append moves among the first n moves from w (defined by swapCount(0, w) = 0 and swapCount(n + 1, w) = [isSwapMove w] + swapCount(n, T(w))). Empty-word moves count 0."
+    },
+    {
+      "name": "EndsGame.trun",
+      "english": "trun(n, x) is the n-fold iterate of tstep on lists of (bit, tag) pairs: trun(0, x) = x and trun(n + 1, x) = trun(n, tstep(x))."
+    },
+    {
+      "name": "EndsGame.tstep",
+      "english": "The tagged version of T on lists of pairs (bit, tag). The empty list maps to itself. For a nonempty list, compare only the bits of the first entry and the last entry (the last is the first when there is one entry): if the bits are equal, delete the first and last entries (whatever their tags); otherwise flip the bit of every entry keeping its tag, and append (0, false), (1, false), (1, false). Thus the bit sequence evolves exactly as under T, surviving letters keep their tags, and appended letters are tagged false (new)."
+    },
+    {
+      "name": "EndsGame.word10",
+      "english": "The word ofBits 2 2 = 10 (letters 1, 0)."
+    },
+    {
+      "name": "EndsGame.word1000",
+      "english": "The word ofBits 4 8 = 1000."
+    },
+    {
+      "name": "EndsGame.word10Trace",
+      "english": "The list of 27 words, indexed 0..26: 10, 01011, 10100011, 010001, 101110011, 0111001, 1000110011, 00011001, 11100110011, 110011001, 1001100, 0110011011, 1001100100011, 00110010001, 11001101110011, 100110111001, 0011011100, 01101110, 110111, 1011, 01, 10011, 001, 110011, 1001, 00, e (each the ofBits decoding of the listed (len, n), all with n < 2^len)."
+    }
+  ]
+}

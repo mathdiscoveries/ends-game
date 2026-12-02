@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+type: software
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
+title: "The Ends Game on Binary Words: An Infinite Family of Loops of Exact Period 3940 + 3560k"
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+version: "v1.0.0"
+date-released: "2026-12-01"
+license: "Apache-2.0"
+repository-code: "https://github.com/mathdiscoveries/ends-game"
+url: "https://mathdiscoveries.org/results/ends-game"

@@ -1,0 +1,438 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "EndsGame.GameLength",
+      "type": "List Bool → Nat → Prop",
+      "value": "fun (w : List Bool) (n : Nat) => EndsGame.run n w = [] ∧ ∀ (t : Nat), t < n → EndsGame.run t w ≠ []"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.HasOld",
+      "type": "List (Bool × Bool) → Prop",
+      "value": "fun (w : List (Bool × Bool)) => ∃ (x : Bool × Bool), x ∈ w ∧ x.snd = true"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.IsExactPeriod",
+      "type": "List Bool → Nat → Prop",
+      "value": "fun (w : List Bool) (p : Nat) => 0 < p ∧ EndsGame.run p w = w ∧ ∀ (m : Nat), 0 < m → m < p → EndsGame.run m w ≠ w"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.IsGenerationLength",
+      "type": "List Bool → Nat → Prop",
+      "value": "fun (w : List Bool) (t : Nat) =>\n  0 < t ∧\n    ¬EndsGame.HasOld (EndsGame.trun t (EndsGame.markOld w)) ∧\n      ∀ (s : Nat), s < t → 0 < s → EndsGame.HasOld (EndsGame.trun s (EndsGame.markOld w))"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.blockA",
+      "type": "List Bool",
+      "value": "EndsGame.ofBits 48 152026515138248"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.blockB",
+      "type": "List Bool",
+      "value": "EndsGame.ofBits 52 2494567366140450"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.censusLongest",
+      "type": "List Nat",
+      "value": "[0, 1, 26, 89, 315, 3440, 1418, 3446, 3894, 8202, 8375, 9693, 26736]"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.censusLongestWord",
+      "type": "List (List Bool)",
+      "value": "[[], EndsGame.ofBits 1 0, EndsGame.ofBits 2 2, EndsGame.ofBits 3 3, EndsGame.ofBits 4 8, EndsGame.ofBits 5 30,\n  EndsGame.ofBits 6 7, EndsGame.ofBits 7 55, EndsGame.ofBits 8 222, EndsGame.ofBits 9 510, EndsGame.ofBits 10 720,\n  EndsGame.ofBits 11 1794, EndsGame.ofBits 12 2928]"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.genBlockLength",
+      "type": "List Nat",
+      "value": "[52, 74, 52, 68, 52, 74, 76, 80, 76, 74, 82, 80, 64, 68, 88, 74, 82, 56, 88, 80, 64, 56, 82, 80, 88, 62, 70, 80, 58, 56]"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.genConst",
+      "type": "List Nat",
+      "value": "[83, 101, 120, 107, 96, 89, 120, 135, 130, 121, 132, 143, 138, 107, 122, 154, 139, 150, 96, 155, 169, 115, 97, 152, 147,\n  174, 108, 154, 178, 113]"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.genCopiesAtThree",
+      "type": "List Nat",
+      "value": "[3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.genCost",
+      "type": "Nat → Nat → Nat",
+      "value": "fun (g k : Nat) => EndsGame.genConst.getD g 0 + EndsGame.genSlope.getD g 0 * k"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.genSlope",
+      "type": "List Nat",
+      "value": "[94, 116, 92, 108, 94, 124, 128, 132, 126, 126, 136, 128, 108, 120, 142, 126, 128, 104, 144, 128, 104, 102, 136, 136,\n  138, 106, 120, 126, 96, 92]"
+    },
+    {
+      "equations": [
+        {
+          "name": "EndsGame.genStart.eq_1",
+          "statement": "∀ (x : Nat), EndsGame.genStart 0 x = 0"
+        },
+        {
+          "name": "EndsGame.genStart.eq_2",
+          "statement": "∀ (x g : Nat), EndsGame.genStart g.succ x = EndsGame.genStart g x + EndsGame.genCost g x"
+        }
+      ],
+      "kind": "def",
+      "name": "EndsGame.genStart",
+      "type": "Nat → Nat → Nat",
+      "value": "fun (x x_1 : Nat) => Nat.brecOn (motive := fun (x : Nat) => Nat → Nat) x EndsGame.genStart._f x_1"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.isSwapMove",
+      "type": "List Bool → Bool",
+      "value": "fun (x : List Bool) =>\n  match x with\n  | [] => false\n  | a :: rest => if a = rest.getLastD a then false else true"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.loopWord",
+      "type": "List Bool",
+      "value": "EndsGame.ofBits 49 402723050905052"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.markOld",
+      "type": "List Bool → List (Bool × Bool)",
+      "value": "fun (w : List Bool) => List.map (fun (x : Bool) => (x, true)) w"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.ofBits",
+      "type": "Nat → Nat → List Bool",
+      "value": "fun (len n : Nat) => List.map (fun (i : Nat) => n.testBit i) (List.range len).reverse"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.randomWord",
+      "type": "List Bool",
+      "value": "EndsGame.ofBits 100 233614083480666334671320800236"
+    },
+    {
+      "equations": [
+        {
+          "name": "EndsGame.rep.eq_1",
+          "statement": "∀ {α : Type} (u : List α), EndsGame.rep u 0 = []"
+        },
+        {
+          "name": "EndsGame.rep.eq_2",
+          "statement": "∀ {α : Type} (u : List α) (k : Nat), EndsGame.rep u k.succ = u ++ EndsGame.rep u k"
+        }
+      ],
+      "kind": "def",
+      "name": "EndsGame.rep",
+      "type": "{α : Type} → List α → Nat → List α",
+      "value": "fun {α : Type} (u : List α) (x : Nat) => Nat.brecOn x (EndsGame.rep._f u)"
+    },
+    {
+      "equations": [
+        {
+          "name": "EndsGame.run.eq_1",
+          "statement": "∀ (x : List Bool), EndsGame.run 0 x = x"
+        },
+        {
+          "name": "EndsGame.run.eq_2",
+          "statement": "∀ (x : List Bool) (n : Nat), EndsGame.run n.succ x = EndsGame.run n (EndsGame.step x)"
+        }
+      ],
+      "kind": "def",
+      "name": "EndsGame.run",
+      "type": "Nat → List Bool → List Bool",
+      "value": "fun (x : Nat) (x_1 : List Bool) => Nat.brecOn (motive := fun (x : Nat) => List Bool → List Bool) x EndsGame.run._f x_1"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.step",
+      "type": "List Bool → List Bool",
+      "value": "fun (x : List Bool) =>\n  match x with\n  | [] => []\n  | a :: rest =>\n    if a = rest.getLastD a then rest.dropLast else List.map (fun (x : Bool) => !x) (a :: rest) ++ [false, true, true]"
+    },
+    {
+      "equations": [
+        {
+          "name": "EndsGame.swapCount.eq_1",
+          "statement": "∀ (x : List Bool), EndsGame.swapCount 0 x = 0"
+        },
+        {
+          "name": "EndsGame.swapCount.eq_2",
+          "statement": "∀ (x : List Bool) (n : Nat), EndsGame.swapCount n.succ x = (if EndsGame.isSwapMove x = true then 1 else 0) + EndsGame.swapCount n (EndsGame.step x)"
+        }
+      ],
+      "kind": "def",
+      "name": "EndsGame.swapCount",
+      "type": "Nat → List Bool → Nat",
+      "value": "fun (x : Nat) (x_1 : List Bool) => Nat.brecOn (motive := fun (x : Nat) => List Bool → Nat) x EndsGame.swapCount._f x_1"
+    },
+    {
+      "equations": [
+        {
+          "name": "EndsGame.trun.eq_1",
+          "statement": "∀ (x : List (Bool × Bool)), EndsGame.trun 0 x = x"
+        },
+        {
+          "name": "EndsGame.trun.eq_2",
+          "statement": "∀ (x : List (Bool × Bool)) (n : Nat), EndsGame.trun n.succ x = EndsGame.trun n (EndsGame.tstep x)"
+        }
+      ],
+      "kind": "def",
+      "name": "EndsGame.trun",
+      "type": "Nat → List (Bool × Bool) → List (Bool × Bool)",
+      "value": "fun (x : Nat) (x_1 : List (Bool × Bool)) =>\n  Nat.brecOn (motive := fun (x : Nat) => List (Bool × Bool) → List (Bool × Bool)) x EndsGame.trun._f x_1"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.tstep",
+      "type": "List (Bool × Bool) → List (Bool × Bool)",
+      "value": "fun (x : List (Bool × Bool)) =>\n  match x with\n  | [] => []\n  | a :: rest =>\n    if a.fst = (rest.getLastD a).fst then rest.dropLast\n    else\n      List.map (fun (x : Bool × Bool) => (!x.fst, x.snd)) (a :: rest) ++ [(false, false), (true, false), (true, false)]"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.word10",
+      "type": "List Bool",
+      "value": "EndsGame.ofBits 2 2"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.word1000",
+      "type": "List Bool",
+      "value": "EndsGame.ofBits 4 8"
+    },
+    {
+      "kind": "def",
+      "name": "EndsGame.word10Trace",
+      "type": "List (List Bool)",
+      "value": "[EndsGame.ofBits 2 2, EndsGame.ofBits 5 11, EndsGame.ofBits 8 163, EndsGame.ofBits 6 17, EndsGame.ofBits 9 371,\n  EndsGame.ofBits 7 57, EndsGame.ofBits 10 563, EndsGame.ofBits 8 25, EndsGame.ofBits 11 1843, EndsGame.ofBits 9 409,\n  EndsGame.ofBits 7 76, EndsGame.ofBits 10 411, EndsGame.ofBits 13 4899, EndsGame.ofBits 11 401,\n  EndsGame.ofBits 14 13171, EndsGame.ofBits 12 2489, EndsGame.ofBits 10 220, EndsGame.ofBits 8 110,\n  EndsGame.ofBits 6 55, EndsGame.ofBits 4 11, EndsGame.ofBits 2 1, EndsGame.ofBits 5 19, EndsGame.ofBits 3 1,\n  EndsGame.ofBits 6 51, EndsGame.ofBits 4 9, EndsGame.ofBits 2 0, []]"
+    }
+  ],
+  "footguns": [],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "EndsGame.ab_exact_period",
+      "statement": "EndsGame.IsExactPeriod (EndsGame.blockA ++ EndsGame.blockB) 7500",
+      "statement_sha256": "483b061d167cd26a2acc6efc984b6e075c8827b6a74f59d88064bae5f34c9d99"
+    },
+    {
+      "name": "EndsGame.ab_length_bounds",
+      "statement": "∀ (t : Nat), 100 ≤ (EndsGame.run t (EndsGame.blockA ++ EndsGame.blockB)).length ∧ (EndsGame.run t (EndsGame.blockA ++ EndsGame.blockB)).length ≤ 202",
+      "statement_sha256": "481e0d95cab19d51a0defa5716496aa2866566cef97cdac7236a06f0965ceb2b"
+    },
+    {
+      "name": "EndsGame.ab_swap_count",
+      "statement": "EndsGame.swapCount 7500 (EndsGame.blockA ++ EndsGame.blockB) = 3000",
+      "statement_sha256": "366846f5f8e645e6f9576d715b10294ed3fb9aff2c2fef38c0bb6e35579dc734"
+    },
+    {
+      "name": "EndsGame.abk_disjoint_loop3940",
+      "statement": "∀ (k : Nat), 1 ≤ k → ∀ (i j : Nat), EndsGame.run i (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k) ≠ EndsGame.run j EndsGame.loopWord",
+      "statement_sha256": "691848b90936241c66b7ce2d6f02ce53352b7e627a704708b85ad76853b0d322"
+    },
+    {
+      "name": "EndsGame.abk_exact_period",
+      "statement": "∀ (k : Nat), 1 ≤ k → EndsGame.IsExactPeriod (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k) (3940 + 3560 * k)",
+      "statement_sha256": "ab01566c5ab32790b0c9aa9fedbfffdb8f33b27ba7eefc113a2c608b8d1469b8"
+    },
+    {
+      "name": "EndsGame.abk_generation_length",
+      "statement": "∀ (m g : Nat), g < 30 → EndsGame.IsGenerationLength (EndsGame.run (EndsGame.genStart g (m + 3)) (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB (m + 3))) (EndsGame.genCost g (m + 3))",
+      "statement_sha256": "28efa4806e153bbadc591b45feb4c3c01d4b3b82b8be4fe40cadad82cada3c79"
+    },
+    {
+      "name": "EndsGame.abk_generation_shape",
+      "statement": "∀ (g : Nat), g < 30 → ∃ (X : List Bool), ∃ (Y : List Bool), ∃ (Z : List Bool), Y.length = EndsGame.genBlockLength.getD g 0 ∧ ∀ (m : Nat), EndsGame.run (EndsGame.genStart g (m + 3)) (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB (m + 3)) = X ++ EndsGame.rep Y (m + EndsGame.genCopiesAtThree.getD g 0) ++ Z",
+      "statement_sha256": "569c83394996a8bdc33ae2b713d0a73f2d8b496556cf77ed5c5c34dd0644169c"
+    },
+    {
+      "name": "EndsGame.abk_length_bounds",
+      "statement": "∀ (k : Nat), 1 ≤ k → ∀ (t : Nat), 48 + 52 * k ≤ (EndsGame.run t (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k)).length ∧ (EndsGame.run t (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k)).length ≤ 114 + 88 * k",
+      "statement_sha256": "acbd358f689bdd892a7b42f022ec9167aa71704729913ab14124f9a2566c9301"
+    },
+    {
+      "name": "EndsGame.abk_longer_after_start",
+      "statement": "∀ (k : Nat), 1 ≤ k → ∀ (t : Nat), 0 < t → t < 3940 + 3560 * k → 49 + 52 * k ≤ (EndsGame.run t (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k)).length",
+      "statement_sha256": "1b6d2b04315293d96e442273d63c1ae93fe951a5283c1012be20316405f0ba3a"
+    },
+    {
+      "name": "EndsGame.abk_longest_attained",
+      "statement": "∀ (k : Nat), 1 ≤ k → ∃ (t : Nat), t < 3940 + 3560 * k ∧ (EndsGame.run t (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k)).length = 114 + 88 * k",
+      "statement_sha256": "b9f70d5da51db1f18515c8d8c2fb3e968a9cf855a56f8edde5d969396ff9dffb"
+    },
+    {
+      "name": "EndsGame.abk_orbits_disjoint",
+      "statement": "∀ (k k' : Nat), 1 ≤ k → 1 ≤ k' → k ≠ k' → ∀ (i j : Nat), EndsGame.run i (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k) ≠ EndsGame.run j (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k')",
+      "statement_sha256": "a5be98df443dc77ec5baed07c1293202628cd593512b4ad647d0e86a7ef0dc0b"
+    },
+    {
+      "name": "EndsGame.abk_return_in_generation_31",
+      "statement": "∀ (m : Nat), EndsGame.run 95 (EndsGame.run (EndsGame.genStart 30 (m + 3)) (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB (m + 3))) = EndsGame.blockA ++ EndsGame.rep EndsGame.blockB (m + 3) ∧ ∀ (s : Nat), 0 < s → s ≤ 95 → EndsGame.HasOld (EndsGame.trun s (EndsGame.markOld (EndsGame.run (EndsGame.genStart 30 (m + 3)) (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB (m + 3)))))",
+      "statement_sha256": "eb4be1610f7357b5dd7319627e9b19759aac52d3c25e2433605d59dbb4e63c83"
+    },
+    {
+      "name": "EndsGame.abk_second_shortest_attained",
+      "statement": "∀ (k : Nat), 1 ≤ k → ∃ (t : Nat), 0 < t ∧ t < 3940 + 3560 * k ∧ (EndsGame.run t (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k)).length = 49 + 52 * k",
+      "statement_sha256": "418576f0297362d40233d0bcd8a0762e3d3bf18e04f6c2464ec9f25ff6a4a087"
+    },
+    {
+      "name": "EndsGame.abk_swap_count",
+      "statement": "∀ (k : Nat), 1 ≤ k → EndsGame.swapCount (3940 + 3560 * k) (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k) = 1576 + 1424 * k",
+      "statement_sha256": "681602687a652b41852f363811e5e61791450d577e9c5fc190bc626c0d95336f"
+    },
+    {
+      "name": "EndsGame.blockA_enters_loop3940",
+      "statement": "EndsGame.run 2 EndsGame.blockA = EndsGame.run 3430 EndsGame.loopWord",
+      "statement_sha256": "bff65dee0adce2dd6c9153117a5f9a6e5113cd5685b452364a0478de650caab9"
+    },
+    {
+      "name": "EndsGame.blockA_not_periodic",
+      "statement": "∀ (p : Nat), 0 < p → EndsGame.run p EndsGame.blockA ≠ EndsGame.blockA",
+      "statement_sha256": "c3bf2f7655bc48aaa2a6c5da666f9bcca5333ef29dc6d3ee7d3f475adeb70ccb"
+    },
+    {
+      "name": "EndsGame.blockA_off_loop3940",
+      "statement": "∀ (i : Nat), EndsGame.run i EndsGame.loopWord ≠ EndsGame.blockA",
+      "statement_sha256": "4fe0982df169708f458c090c1dc89b4bd2dff81e5eb029bb75b041cf36d7ecaf"
+    },
+    {
+      "name": "EndsGame.blockA_step_one_off_loop3940",
+      "statement": "∀ (i : Nat), EndsGame.run i EndsGame.loopWord ≠ EndsGame.run 1 EndsGame.blockA",
+      "statement_sha256": "2936be4c5840f1c2064619f878e123032c2007fbf85c2b54b5fd5b797d0a1335"
+    },
+    {
+      "name": "EndsGame.census_longest_attained",
+      "statement": "∀ (L : Nat), L ≤ 10 → (EndsGame.censusLongestWord.getD L []).length = L ∧ EndsGame.GameLength (EndsGame.censusLongestWord.getD L []) (EndsGame.censusLongest.getD L 0)",
+      "statement_sha256": "6a3cfafde8834a518262dc6f5585772acb66c257197ca8176322fb7bfa174572"
+    },
+    {
+      "name": "EndsGame.census_vanish",
+      "statement": "∀ (w : List Bool), w.length ≤ 10 → ∃ (n : Nat), n ≤ EndsGame.censusLongest.getD w.length 0 ∧ EndsGame.GameLength w n",
+      "statement_sha256": "ab31c1153b9a784005168c39798937b3e467eccf2c885857785ebdf8886c6e4f"
+    },
+    {
+      "name": "EndsGame.distinct_periods_disjoint_orbits",
+      "statement": "∀ (w w' : List Bool) (p p' : Nat), EndsGame.IsExactPeriod w p → EndsGame.IsExactPeriod w' p' → p ≠ p' → ∀ (i j : Nat), EndsGame.run i w ≠ EndsGame.run j w'",
+      "statement_sha256": "ce4342d8b4e020d496659e6792d33dea789d44f609f0fdee50d6044368d06a85"
+    },
+    {
+      "name": "EndsGame.erase_removes_two",
+      "statement": "∀ (w : List Bool), 2 ≤ w.length → EndsGame.isSwapMove w = false → (EndsGame.step w).length + 2 = w.length",
+      "statement_sha256": "ce2a608fb544565b1a57ed618ea3ce5ebef1a551e22f1f546c44db662d31be23"
+    },
+    {
+      "name": "EndsGame.exactPeriod_distinct_words",
+      "statement": "∀ (w : List Bool) (p : Nat), EndsGame.IsExactPeriod w p → ∀ (i j : Nat), i < p → j < p → EndsGame.run i w = EndsGame.run j w → i = j",
+      "statement_sha256": "0bba11d6c95668bdc6d6f721b34a48bc4d72a2d4b787afc47fc82ee2d4ee4262"
+    },
+    {
+      "name": "EndsGame.genStart_thirty",
+      "statement": "∀ (k : Nat), EndsGame.genStart 30 k = 3845 + 3560 * k",
+      "statement_sha256": "9ffd14ac9de774a213ecec2b1f7b66dc6797366034397d15a0a7e22ec23c4ade"
+    },
+    {
+      "name": "EndsGame.infinitely_many_loops",
+      "statement": "∀ (n : Nat), ∃ (w : List Bool), ∃ (p : Nat), n < p ∧ EndsGame.IsExactPeriod w p",
+      "statement_sha256": "343f6c9ed3dc43e8dd1bd50135128008850822034fef5a6d462481337d6c55ed"
+    },
+    {
+      "name": "EndsGame.loop3940_exact_period",
+      "statement": "EndsGame.IsExactPeriod EndsGame.loopWord 3940",
+      "statement_sha256": "f553a2d348456659dea6195c8b6f30f4377627680d2f569475547e8eaf2dc801"
+    },
+    {
+      "name": "EndsGame.loop3940_lengths",
+      "statement": "∀ (t : Nat), 49 ≤ (EndsGame.run t EndsGame.loopWord).length ∧ (EndsGame.run t EndsGame.loopWord).length ≤ 114",
+      "statement_sha256": "d8b8ddb110058f7921a74985692f4324f62d41a2132b8dd574daf0825fbfd784"
+    },
+    {
+      "name": "EndsGame.loop3940_longest_attained",
+      "statement": "∃ (t : Nat), t < 3940 ∧ (EndsGame.run t EndsGame.loopWord).length = 114",
+      "statement_sha256": "73444d0e9d86160d843061a9d9c27fe9419403ad1cdb13bf333ea392aba6e411"
+    },
+    {
+      "name": "EndsGame.loop3940_swap_count",
+      "statement": "EndsGame.swapCount 3940 EndsGame.loopWord = 1576",
+      "statement_sha256": "f076e58c421605fcb05a4488f07392e59c5e47b4caafdaafbe3661a0aa1cbf53"
+    },
+    {
+      "name": "EndsGame.loop_period_dvd_five",
+      "statement": "∀ (w : List Bool) (p : Nat), w ≠ [] → EndsGame.run p w = w → 5 ∣ p",
+      "statement_sha256": "729aac2972a466790c3e46e72755a25e56b9b4be57838afe2c11f0882d2143db"
+    },
+    {
+      "name": "EndsGame.loop_swap_balance",
+      "statement": "∀ (w : List Bool) (p : Nat), w ≠ [] → EndsGame.run p w = w → 5 * EndsGame.swapCount p w = 2 * p",
+      "statement_sha256": "03bc98ea6e7727d0313f1273a1bcedbb99ebd03deed7b1af0c4ad56f2e10a2ab"
+    },
+    {
+      "name": "EndsGame.randomWord_game_length",
+      "statement": "EndsGame.GameLength EndsGame.randomWord 17440",
+      "statement_sha256": "ad384cfc0569bf6f6f77099c0c191feeec031580f1cb7e0d43fe85d4a474aa49"
+    },
+    {
+      "name": "EndsGame.randomWord_peak",
+      "statement": "(∀ (t : Nat), (EndsGame.run t EndsGame.randomWord).length ≤ 157) ∧ ∃ (t : Nat), (EndsGame.run t EndsGame.randomWord).length = 157",
+      "statement_sha256": "4e3579225d609a827d6ace1ae591ed1c32e5f06f826f1faa67a635ebd7290c8e"
+    },
+    {
+      "name": "EndsGame.single_loop_claim_false",
+      "statement": "¬∀ (w : List Bool), (∃ (n : Nat), EndsGame.run n w = []) ∨ ∃ (i : Nat), ∃ (j : Nat), EndsGame.run i w = EndsGame.run j EndsGame.loopWord",
+      "statement_sha256": "12d6a777ae829e8831815042d63e95ae55093f95c073199b362f63574838f8bf"
+    },
+    {
+      "name": "EndsGame.swap_adds_three",
+      "statement": "∀ (w : List Bool), 2 ≤ w.length → EndsGame.isSwapMove w = true → (EndsGame.step w).length = w.length + 3",
+      "statement_sha256": "f5de209b697cdc57e45d12335d7386342acdb00da170bce460b6b0ec05f164dc"
+    },
+    {
+      "name": "EndsGame.word1000_game_length",
+      "statement": "EndsGame.GameLength EndsGame.word1000 315",
+      "statement_sha256": "8cc2d7f3115546791af63eeace1596675e5b790ecd550d099fe1a45bd56cabdf"
+    },
+    {
+      "name": "EndsGame.word1000_peak",
+      "statement": "(∀ (t : Nat), (EndsGame.run t EndsGame.word1000).length ≤ 34) ∧ ∃ (t : Nat), (EndsGame.run t EndsGame.word1000).length = 34",
+      "statement_sha256": "17ab951504cc463fa35a8abb2c969db2557f3ace016435c92b490b43109da04b"
+    },
+    {
+      "name": "EndsGame.word10_game_length",
+      "statement": "EndsGame.GameLength EndsGame.word10 26",
+      "statement_sha256": "50850781765346fcc8f33d47bf29ab87c6caac90331a29a93d9035007d0073a7"
+    },
+    {
+      "name": "EndsGame.word10_generations",
+      "statement": "EndsGame.IsGenerationLength EndsGame.word10 5 ∧ EndsGame.IsGenerationLength (EndsGame.run 5 EndsGame.word10) 12 ∧ EndsGame.IsGenerationLength (EndsGame.run 17 EndsGame.word10) 7 ∧ EndsGame.IsGenerationLength (EndsGame.run 24 EndsGame.word10) 2",
+      "statement_sha256": "4b7f95d1622007c7d200d3ca04baf6423d905b924da55661fbcf0bfb35a79c58"
+    },
+    {
+      "name": "EndsGame.word10_peak",
+      "statement": "(∀ (t : Nat), (EndsGame.run t EndsGame.word10).length ≤ 14) ∧ ∃ (t : Nat), (EndsGame.run t EndsGame.word10).length = 14",
+      "statement_sha256": "652f40652af9122bdec4f21e788064e76ed0956593879164b04b6ddc6c0c1d67"
+    },
+    {
+      "name": "EndsGame.word10_swap_count",
+      "statement": "EndsGame.swapCount 26 EndsGame.word10 = 10",
+      "statement_sha256": "4ef660ad5844e96c074dd0ec8b9d7128b3e41ab1f01bd7b1208fc693d7b14e08"
+    },
+    {
+      "name": "EndsGame.word10_trace",
+      "statement": "∀ (i : Nat), i < 27 → EndsGame.run i EndsGame.word10 = EndsGame.word10Trace.getD i []",
+      "statement_sha256": "6e85ea11d40855de482ebb3bab584c7a968b1981a9599b1b0aa1eee0cdcb9eb8"
+    }
+  ]
+}

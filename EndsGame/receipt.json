@@ -1,0 +1,2736 @@
+{
+  "status": "PASS",
+  "mode": "full_kernel_build",
+  "pure_init_fast_path": true,
+  "verify_file": "EndsGame/Verify.lean",
+  "declarations_verified": 42,
+  "axioms_stdout_sha256": "99c8319770694b97e2fa37776e581fe40065a705d93842d4a434805a799fe9d7",
+  "kernel_bound": true,
+  "spec_footguns": [],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 42,
+    "exact_lean_claims": 42,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 42,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "g11_summary": "42 of 42 claims exact in Lean",
+    "auditors_count": 1,
+    "errors": []
+  },
+  "fidelity_evidence_sha256": "ae5cb5b7c4e25213b1924359acd06338ed2135e568d43f115eb72cf11c00cf43",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "EndsGame.abk_exact_period": "∀ (k : Nat),   instLENat.le 1 k →     EndsGame.IsExactPeriod (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB k))       (instHAdd.hAdd 3940 (instHMul.hMul 3560 k))",
+      "EndsGame.abk_length_bounds": "∀ (k : Nat),   instLENat.le 1 k →     ∀ (t : Nat),       And         (instLENat.le (instHAdd.hAdd 48 (instHMul.hMul 52 k))           (EndsGame.run t (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB k))).length)         (instLENat.le           (EndsGame.run t (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB k))).length           (instHAdd.hAdd 114 (instHMul.hMul 88 k)))",
+      "EndsGame.abk_longest_attained": "∀ (k : Nat),   instLENat.le 1 k →     Exists fun t =>       And (instLTNat.lt t (instHAdd.hAdd 3940 (instHMul.hMul 3560 k)))         (Eq (EndsGame.run t (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB k))).length           (instHAdd.hAdd 114 (instHMul.hMul 88 k)))",
+      "EndsGame.abk_longer_after_start": "∀ (k : Nat),   instLENat.le 1 k →     ∀ (t : Nat),       instLTNat.lt 0 t →         instLTNat.lt t (instHAdd.hAdd 3940 (instHMul.hMul 3560 k)) →           instLENat.le (instHAdd.hAdd 49 (instHMul.hMul 52 k))             (EndsGame.run t (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB k))).length",
+      "EndsGame.abk_second_shortest_attained": "∀ (k : Nat),   instLENat.le 1 k →     Exists fun t =>       And (instLTNat.lt 0 t)         (And (instLTNat.lt t (instHAdd.hAdd 3940 (instHMul.hMul 3560 k)))           (Eq (EndsGame.run t (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB k))).length             (instHAdd.hAdd 49 (instHMul.hMul 52 k))))",
+      "EndsGame.abk_swap_count": "∀ (k : Nat),   instLENat.le 1 k →     Eq       (EndsGame.swapCount (instHAdd.hAdd 3940 (instHMul.hMul 3560 k))         (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB k)))       (instHAdd.hAdd 1576 (instHMul.hMul 1424 k))",
+      "EndsGame.abk_orbits_disjoint": "∀ (k k' : Nat),   instLENat.le 1 k →     instLENat.le 1 k' →       Ne k k' →         ∀ (i j : Nat),           Ne (EndsGame.run i (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB k)))             (EndsGame.run j (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB k')))",
+      "EndsGame.infinitely_many_loops": "∀ (n : Nat), Exists fun w => Exists fun p => And (instLTNat.lt n p) (EndsGame.IsExactPeriod w p)",
+      "EndsGame.abk_generation_length": "∀ (m g : Nat),   instLTNat.lt g 30 →     EndsGame.IsGenerationLength       (EndsGame.run (EndsGame.genStart g (instHAdd.hAdd m 3))         (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB (instHAdd.hAdd m 3))))       (EndsGame.genCost g (instHAdd.hAdd m 3))",
+      "EndsGame.abk_generation_shape": "∀ (g : Nat),   instLTNat.lt g 30 →     Exists fun X =>       Exists fun Y =>         Exists fun Z =>           And (Eq Y.length (EndsGame.genBlockLength.getD g 0))             (∀ (m : Nat),               Eq                 (EndsGame.run (EndsGame.genStart g (instHAdd.hAdd m 3))                   (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB (instHAdd.hAdd m 3))))                 (instHAppendOfAppend.hAppend                   (instHAppendOfAppend.hAppend X                     (EndsGame.rep Y (instHAdd.hAdd m (EndsGame.genCopiesAtThree.getD g 0))))                   Z))",
+      "EndsGame.abk_return_in_generation_31": "∀ (m : Nat),   And     (Eq       (EndsGame.run 95         (EndsGame.run (EndsGame.genStart 30 (instHAdd.hAdd m 3))           (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB (instHAdd.hAdd m 3)))))       (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB (instHAdd.hAdd m 3))))     (∀ (s : Nat),       instLTNat.lt 0 s →         instLENat.le s 95 →           EndsGame.HasOld             (EndsGame.trun s               (EndsGame.markOld                 (EndsGame.run (EndsGame.genStart 30 (instHAdd.hAdd m 3))                   (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB (instHAdd.hAdd m 3)))))))",
+      "EndsGame.genStart_thirty": "∀ (k : Nat), Eq (EndsGame.genStart 30 k) (instHAdd.hAdd 3845 (instHMul.hMul 3560 k))",
+      "EndsGame.loop_swap_balance": "∀ (w : List Bool) (p : Nat),   Ne w List.nil → Eq (EndsGame.run p w) w → Eq (instHMul.hMul 5 (EndsGame.swapCount p w)) (instHMul.hMul 2 p)",
+      "EndsGame.loop_period_dvd_five": "∀ (w : List Bool) (p : Nat), Ne w List.nil → Eq (EndsGame.run p w) w → Nat.instDvd.dvd 5 p",
+      "EndsGame.distinct_periods_disjoint_orbits": "∀ (w w' : List Bool) (p p' : Nat),   EndsGame.IsExactPeriod w p →     EndsGame.IsExactPeriod w' p' → Ne p p' → ∀ (i j : Nat), Ne (EndsGame.run i w) (EndsGame.run j w')",
+      "EndsGame.exactPeriod_distinct_words": "∀ (w : List Bool) (p : Nat),   EndsGame.IsExactPeriod w p →     ∀ (i j : Nat), instLTNat.lt i p → instLTNat.lt j p → Eq (EndsGame.run i w) (EndsGame.run j w) → Eq i j",
+      "EndsGame.swap_adds_three": "∀ (w : List Bool),   instLENat.le 2 w.length →     Eq (EndsGame.isSwapMove w) Bool.true → Eq (EndsGame.step w).length (instHAdd.hAdd w.length 3)",
+      "EndsGame.erase_removes_two": "∀ (w : List Bool),   instLENat.le 2 w.length →     Eq (EndsGame.isSwapMove w) Bool.false → Eq (instHAdd.hAdd (EndsGame.step w).length 2) w.length",
+      "EndsGame.loop3940_exact_period": "EndsGame.IsExactPeriod EndsGame.loopWord 3940",
+      "EndsGame.loop3940_lengths": "∀ (t : Nat),   And (instLENat.le 49 (EndsGame.run t EndsGame.loopWord).length)     (instLENat.le (EndsGame.run t EndsGame.loopWord).length 114)",
+      "EndsGame.loop3940_longest_attained": "Exists fun t => And (instLTNat.lt t 3940) (Eq (EndsGame.run t EndsGame.loopWord).length 114)",
+      "EndsGame.loop3940_swap_count": "Eq (EndsGame.swapCount 3940 EndsGame.loopWord) 1576",
+      "EndsGame.abk_disjoint_loop3940": "∀ (k : Nat),   instLENat.le 1 k →     ∀ (i j : Nat),       Ne (EndsGame.run i (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB k)))         (EndsGame.run j EndsGame.loopWord)",
+      "EndsGame.ab_exact_period": "EndsGame.IsExactPeriod (instHAppendOfAppend.hAppend EndsGame.blockA EndsGame.blockB) 7500",
+      "EndsGame.ab_length_bounds": "∀ (t : Nat),   And (instLENat.le 100 (EndsGame.run t (instHAppendOfAppend.hAppend EndsGame.blockA EndsGame.blockB)).length)     (instLENat.le (EndsGame.run t (instHAppendOfAppend.hAppend EndsGame.blockA EndsGame.blockB)).length 202)",
+      "EndsGame.ab_swap_count": "Eq (EndsGame.swapCount 7500 (instHAppendOfAppend.hAppend EndsGame.blockA EndsGame.blockB)) 3000",
+      "EndsGame.single_loop_claim_false": "Not   (∀ (w : List Bool),     Or (Exists fun n => Eq (EndsGame.run n w) List.nil)       (Exists fun i => Exists fun j => Eq (EndsGame.run i w) (EndsGame.run j EndsGame.loopWord)))",
+      "EndsGame.blockA_enters_loop3940": "Eq (EndsGame.run 2 EndsGame.blockA) (EndsGame.run 3430 EndsGame.loopWord)",
+      "EndsGame.blockA_step_one_off_loop3940": "∀ (i : Nat), Ne (EndsGame.run i EndsGame.loopWord) (EndsGame.run 1 EndsGame.blockA)",
+      "EndsGame.blockA_off_loop3940": "∀ (i : Nat), Ne (EndsGame.run i EndsGame.loopWord) EndsGame.blockA",
+      "EndsGame.blockA_not_periodic": "∀ (p : Nat), instLTNat.lt 0 p → Ne (EndsGame.run p EndsGame.blockA) EndsGame.blockA",
+      "EndsGame.word10_trace": "∀ (i : Nat), instLTNat.lt i 27 → Eq (EndsGame.run i EndsGame.word10) (EndsGame.word10Trace.getD i List.nil)",
+      "EndsGame.word10_game_length": "EndsGame.GameLength EndsGame.word10 26",
+      "EndsGame.word10_swap_count": "Eq (EndsGame.swapCount 26 EndsGame.word10) 10",
+      "EndsGame.word10_peak": "And (∀ (t : Nat), instLENat.le (EndsGame.run t EndsGame.word10).length 14)   (Exists fun t => Eq (EndsGame.run t EndsGame.word10).length 14)",
+      "EndsGame.word10_generations": "And (EndsGame.IsGenerationLength EndsGame.word10 5)   (And (EndsGame.IsGenerationLength (EndsGame.run 5 EndsGame.word10) 12)     (And (EndsGame.IsGenerationLength (EndsGame.run 17 EndsGame.word10) 7)       (EndsGame.IsGenerationLength (EndsGame.run 24 EndsGame.word10) 2)))",
+      "EndsGame.word1000_game_length": "EndsGame.GameLength EndsGame.word1000 315",
+      "EndsGame.word1000_peak": "And (∀ (t : Nat), instLENat.le (EndsGame.run t EndsGame.word1000).length 34)   (Exists fun t => Eq (EndsGame.run t EndsGame.word1000).length 34)",
+      "EndsGame.randomWord_game_length": "EndsGame.GameLength EndsGame.randomWord 17440",
+      "EndsGame.randomWord_peak": "And (∀ (t : Nat), instLENat.le (EndsGame.run t EndsGame.randomWord).length 157)   (Exists fun t => Eq (EndsGame.run t EndsGame.randomWord).length 157)",
+      "EndsGame.census_vanish": "∀ (w : List Bool),   instLENat.le w.length 10 →     Exists fun n => And (instLENat.le n (EndsGame.censusLongest.getD w.length 0)) (EndsGame.GameLength w n)",
+      "EndsGame.census_longest_attained": "∀ (L : Nat),   instLENat.le L 10 →     And (Eq (EndsGame.censusLongestWord.getD L List.nil).length L)       (EndsGame.GameLength (EndsGame.censusLongestWord.getD L List.nil) (EndsGame.censusLongest.getD L 0))"
+    },
+    "trusted_definition_surface": [
+      "EndsGame.GameLength (EndsGame.Defs)",
+      "EndsGame.HasOld (EndsGame.Defs)",
+      "EndsGame.IsExactPeriod (EndsGame.Defs)",
+      "EndsGame.IsGenerationLength (EndsGame.Defs)",
+      "EndsGame.blockA (EndsGame.Defs)",
+      "EndsGame.blockB (EndsGame.Defs)",
+      "EndsGame.censusLongest (EndsGame.Defs)",
+      "EndsGame.censusLongestWord (EndsGame.Defs)",
+      "EndsGame.genBlockLength (EndsGame.Defs)",
+      "EndsGame.genConst (EndsGame.Defs)",
+      "EndsGame.genCopiesAtThree (EndsGame.Defs)",
+      "EndsGame.genCost (EndsGame.Defs)",
+      "EndsGame.genSlope (EndsGame.Defs)",
+      "EndsGame.genStart (EndsGame.Defs)",
+      "EndsGame.genStart._f (EndsGame.Defs)",
+      "EndsGame.genStart.match_1 (EndsGame.Defs)",
+      "EndsGame.isSwapMove (EndsGame.Defs)",
+      "EndsGame.loopWord (EndsGame.Defs)",
+      "EndsGame.markOld (EndsGame.Defs)",
+      "EndsGame.ofBits (EndsGame.Defs)",
+      "EndsGame.randomWord (EndsGame.Defs)",
+      "EndsGame.rep (EndsGame.Defs)",
+      "EndsGame.rep._f (EndsGame.Defs)",
+      "EndsGame.rep.match_1 (EndsGame.Defs)",
+      "EndsGame.run (EndsGame.Defs)",
+      "EndsGame.run._f (EndsGame.Defs)",
+      "EndsGame.run.match_1 (EndsGame.Defs)",
+      "EndsGame.step (EndsGame.Defs)",
+      "EndsGame.step.match_1 (EndsGame.Defs)",
+      "EndsGame.swapCount (EndsGame.Defs)",
+      "EndsGame.swapCount._f (EndsGame.Defs)",
+      "EndsGame.trun (EndsGame.Defs)",
+      "EndsGame.trun._f (EndsGame.Defs)",
+      "EndsGame.trun.match_1 (EndsGame.Defs)",
+      "EndsGame.tstep (EndsGame.Defs)",
+      "EndsGame.tstep.match_1 (EndsGame.Defs)",
+      "EndsGame.word10 (EndsGame.Defs)",
+      "EndsGame.word1000 (EndsGame.Defs)",
+      "EndsGame.word10Trace (EndsGame.Defs)"
+    ],
+    "custom_definition_count": 39,
+    "spec_comparator_checked": 81,
+    "spec_mismatches": [],
+    "stderr_tail": ""
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "EndsGame.abk_exact_period": "∀ (k : Nat), 1 ≤ k → EndsGame.IsExactPeriod (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k) (3940 + 3560 * k)",
+      "EndsGame.abk_length_bounds": "∀ (k : Nat), 1 ≤ k → ∀ (t : Nat), 48 + 52 * k ≤ (EndsGame.run t (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k)).length ∧ (EndsGame.run t (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k)).length ≤ 114 + 88 * k",
+      "EndsGame.abk_longest_attained": "∀ (k : Nat), 1 ≤ k → ∃ (t : Nat), t < 3940 + 3560 * k ∧ (EndsGame.run t (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k)).length = 114 + 88 * k",
+      "EndsGame.abk_longer_after_start": "∀ (k : Nat), 1 ≤ k → ∀ (t : Nat), 0 < t → t < 3940 + 3560 * k → 49 + 52 * k ≤ (EndsGame.run t (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k)).length",
+      "EndsGame.abk_second_shortest_attained": "∀ (k : Nat), 1 ≤ k → ∃ (t : Nat), 0 < t ∧ t < 3940 + 3560 * k ∧ (EndsGame.run t (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k)).length = 49 + 52 * k",
+      "EndsGame.abk_swap_count": "∀ (k : Nat), 1 ≤ k → EndsGame.swapCount (3940 + 3560 * k) (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k) = 1576 + 1424 * k",
+      "EndsGame.abk_orbits_disjoint": "∀ (k k' : Nat), 1 ≤ k → 1 ≤ k' → k ≠ k' → ∀ (i j : Nat), EndsGame.run i (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k) ≠ EndsGame.run j (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k')",
+      "EndsGame.infinitely_many_loops": "∀ (n : Nat), ∃ (w : List Bool), ∃ (p : Nat), n < p ∧ EndsGame.IsExactPeriod w p",
+      "EndsGame.abk_generation_length": "∀ (m g : Nat), g < 30 → EndsGame.IsGenerationLength (EndsGame.run (EndsGame.genStart g (m + 3)) (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB (m + 3))) (EndsGame.genCost g (m + 3))",
+      "EndsGame.abk_generation_shape": "∀ (g : Nat), g < 30 → ∃ (X : List Bool), ∃ (Y : List Bool), ∃ (Z : List Bool), Y.length = EndsGame.genBlockLength.getD g 0 ∧ ∀ (m : Nat), EndsGame.run (EndsGame.genStart g (m + 3)) (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB (m + 3)) = X ++ EndsGame.rep Y (m + EndsGame.genCopiesAtThree.getD g 0) ++ Z",
+      "EndsGame.abk_return_in_generation_31": "∀ (m : Nat), EndsGame.run 95 (EndsGame.run (EndsGame.genStart 30 (m + 3)) (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB (m + 3))) = EndsGame.blockA ++ EndsGame.rep EndsGame.blockB (m + 3) ∧ ∀ (s : Nat), 0 < s → s ≤ 95 → EndsGame.HasOld (EndsGame.trun s (EndsGame.markOld (EndsGame.run (EndsGame.genStart 30 (m + 3)) (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB (m + 3)))))",
+      "EndsGame.genStart_thirty": "∀ (k : Nat), EndsGame.genStart 30 k = 3845 + 3560 * k",
+      "EndsGame.loop_swap_balance": "∀ (w : List Bool) (p : Nat), w ≠ [] → EndsGame.run p w = w → 5 * EndsGame.swapCount p w = 2 * p",
+      "EndsGame.loop_period_dvd_five": "∀ (w : List Bool) (p : Nat), w ≠ [] → EndsGame.run p w = w → 5 ∣ p",
+      "EndsGame.distinct_periods_disjoint_orbits": "∀ (w w' : List Bool) (p p' : Nat), EndsGame.IsExactPeriod w p → EndsGame.IsExactPeriod w' p' → p ≠ p' → ∀ (i j : Nat), EndsGame.run i w ≠ EndsGame.run j w'",
+      "EndsGame.exactPeriod_distinct_words": "∀ (w : List Bool) (p : Nat), EndsGame.IsExactPeriod w p → ∀ (i j : Nat), i < p → j < p → EndsGame.run i w = EndsGame.run j w → i = j",
+      "EndsGame.swap_adds_three": "∀ (w : List Bool), 2 ≤ w.length → EndsGame.isSwapMove w = true → (EndsGame.step w).length = w.length + 3",
+      "EndsGame.erase_removes_two": "∀ (w : List Bool), 2 ≤ w.length → EndsGame.isSwapMove w = false → (EndsGame.step w).length + 2 = w.length",
+      "EndsGame.loop3940_exact_period": "EndsGame.IsExactPeriod EndsGame.loopWord 3940",
+      "EndsGame.loop3940_lengths": "∀ (t : Nat), 49 ≤ (EndsGame.run t EndsGame.loopWord).length ∧ (EndsGame.run t EndsGame.loopWord).length ≤ 114",
+      "EndsGame.loop3940_longest_attained": "∃ (t : Nat), t < 3940 ∧ (EndsGame.run t EndsGame.loopWord).length = 114",
+      "EndsGame.loop3940_swap_count": "EndsGame.swapCount 3940 EndsGame.loopWord = 1576",
+      "EndsGame.abk_disjoint_loop3940": "∀ (k : Nat), 1 ≤ k → ∀ (i j : Nat), EndsGame.run i (EndsGame.blockA ++ EndsGame.rep EndsGame.blockB k) ≠ EndsGame.run j EndsGame.loopWord",
+      "EndsGame.ab_exact_period": "EndsGame.IsExactPeriod (EndsGame.blockA ++ EndsGame.blockB) 7500",
+      "EndsGame.ab_length_bounds": "∀ (t : Nat), 100 ≤ (EndsGame.run t (EndsGame.blockA ++ EndsGame.blockB)).length ∧ (EndsGame.run t (EndsGame.blockA ++ EndsGame.blockB)).length ≤ 202",
+      "EndsGame.ab_swap_count": "EndsGame.swapCount 7500 (EndsGame.blockA ++ EndsGame.blockB) = 3000",
+      "EndsGame.single_loop_claim_false": "¬∀ (w : List Bool), (∃ (n : Nat), EndsGame.run n w = []) ∨ ∃ (i : Nat), ∃ (j : Nat), EndsGame.run i w = EndsGame.run j EndsGame.loopWord",
+      "EndsGame.blockA_enters_loop3940": "EndsGame.run 2 EndsGame.blockA = EndsGame.run 3430 EndsGame.loopWord",
+      "EndsGame.blockA_step_one_off_loop3940": "∀ (i : Nat), EndsGame.run i EndsGame.loopWord ≠ EndsGame.run 1 EndsGame.blockA",
+      "EndsGame.blockA_off_loop3940": "∀ (i : Nat), EndsGame.run i EndsGame.loopWord ≠ EndsGame.blockA",
+      "EndsGame.blockA_not_periodic": "∀ (p : Nat), 0 < p → EndsGame.run p EndsGame.blockA ≠ EndsGame.blockA",
+      "EndsGame.word10_trace": "∀ (i : Nat), i < 27 → EndsGame.run i EndsGame.word10 = EndsGame.word10Trace.getD i []",
+      "EndsGame.word10_game_length": "EndsGame.GameLength EndsGame.word10 26",
+      "EndsGame.word10_swap_count": "EndsGame.swapCount 26 EndsGame.word10 = 10",
+      "EndsGame.word10_peak": "(∀ (t : Nat), (EndsGame.run t EndsGame.word10).length ≤ 14) ∧ ∃ (t : Nat), (EndsGame.run t EndsGame.word10).length = 14",
+      "EndsGame.word10_generations": "EndsGame.IsGenerationLength EndsGame.word10 5 ∧ EndsGame.IsGenerationLength (EndsGame.run 5 EndsGame.word10) 12 ∧ EndsGame.IsGenerationLength (EndsGame.run 17 EndsGame.word10) 7 ∧ EndsGame.IsGenerationLength (EndsGame.run 24 EndsGame.word10) 2",
+      "EndsGame.word1000_game_length": "EndsGame.GameLength EndsGame.word1000 315",
+      "EndsGame.word1000_peak": "(∀ (t : Nat), (EndsGame.run t EndsGame.word1000).length ≤ 34) ∧ ∃ (t : Nat), (EndsGame.run t EndsGame.word1000).length = 34",
+      "EndsGame.randomWord_game_length": "EndsGame.GameLength EndsGame.randomWord 17440",
+      "EndsGame.randomWord_peak": "(∀ (t : Nat), (EndsGame.run t EndsGame.randomWord).length ≤ 157) ∧ ∃ (t : Nat), (EndsGame.run t EndsGame.randomWord).length = 157",
+      "EndsGame.census_vanish": "∀ (w : List Bool), w.length ≤ 10 → ∃ (n : Nat), n ≤ EndsGame.censusLongest.getD w.length 0 ∧ EndsGame.GameLength w n",
+      "EndsGame.census_longest_attained": "∀ (L : Nat), L ≤ 10 → (EndsGame.censusLongestWord.getD L []).length = L ∧ EndsGame.GameLength (EndsGame.censusLongestWord.getD L []) (EndsGame.censusLongest.getD L 0)"
+    },
+    "statement_sha256": {
+      "EndsGame.abk_exact_period": "ab01566c5ab32790b0c9aa9fedbfffdb8f33b27ba7eefc113a2c608b8d1469b8",
+      "EndsGame.abk_length_bounds": "acbd358f689bdd892a7b42f022ec9167aa71704729913ab14124f9a2566c9301",
+      "EndsGame.abk_longest_attained": "b9f70d5da51db1f18515c8d8c2fb3e968a9cf855a56f8edde5d969396ff9dffb",
+      "EndsGame.abk_longer_after_start": "1b6d2b04315293d96e442273d63c1ae93fe951a5283c1012be20316405f0ba3a",
+      "EndsGame.abk_second_shortest_attained": "418576f0297362d40233d0bcd8a0762e3d3bf18e04f6c2464ec9f25ff6a4a087",
+      "EndsGame.abk_swap_count": "681602687a652b41852f363811e5e61791450d577e9c5fc190bc626c0d95336f",
+      "EndsGame.abk_orbits_disjoint": "a5be98df443dc77ec5baed07c1293202628cd593512b4ad647d0e86a7ef0dc0b",
+      "EndsGame.infinitely_many_loops": "343f6c9ed3dc43e8dd1bd50135128008850822034fef5a6d462481337d6c55ed",
+      "EndsGame.abk_generation_length": "28efa4806e153bbadc591b45feb4c3c01d4b3b82b8be4fe40cadad82cada3c79",
+      "EndsGame.abk_generation_shape": "569c83394996a8bdc33ae2b713d0a73f2d8b496556cf77ed5c5c34dd0644169c",
+      "EndsGame.abk_return_in_generation_31": "eb4be1610f7357b5dd7319627e9b19759aac52d3c25e2433605d59dbb4e63c83",
+      "EndsGame.genStart_thirty": "9ffd14ac9de774a213ecec2b1f7b66dc6797366034397d15a0a7e22ec23c4ade",
+      "EndsGame.loop_swap_balance": "03bc98ea6e7727d0313f1273a1bcedbb99ebd03deed7b1af0c4ad56f2e10a2ab",
+      "EndsGame.loop_period_dvd_five": "729aac2972a466790c3e46e72755a25e56b9b4be57838afe2c11f0882d2143db",
+      "EndsGame.distinct_periods_disjoint_orbits": "ce4342d8b4e020d496659e6792d33dea789d44f609f0fdee50d6044368d06a85",
+      "EndsGame.exactPeriod_distinct_words": "0bba11d6c95668bdc6d6f721b34a48bc4d72a2d4b787afc47fc82ee2d4ee4262",
+      "EndsGame.swap_adds_three": "f5de209b697cdc57e45d12335d7386342acdb00da170bce460b6b0ec05f164dc",
+      "EndsGame.erase_removes_two": "ce2a608fb544565b1a57ed618ea3ce5ebef1a551e22f1f546c44db662d31be23",
+      "EndsGame.loop3940_exact_period": "f553a2d348456659dea6195c8b6f30f4377627680d2f569475547e8eaf2dc801",
+      "EndsGame.loop3940_lengths": "d8b8ddb110058f7921a74985692f4324f62d41a2132b8dd574daf0825fbfd784",
+      "EndsGame.loop3940_longest_attained": "73444d0e9d86160d843061a9d9c27fe9419403ad1cdb13bf333ea392aba6e411",
+      "EndsGame.loop3940_swap_count": "f076e58c421605fcb05a4488f07392e59c5e47b4caafdaafbe3661a0aa1cbf53",
+      "EndsGame.abk_disjoint_loop3940": "691848b90936241c66b7ce2d6f02ce53352b7e627a704708b85ad76853b0d322",
+      "EndsGame.ab_exact_period": "483b061d167cd26a2acc6efc984b6e075c8827b6a74f59d88064bae5f34c9d99",
+      "EndsGame.ab_length_bounds": "481e0d95cab19d51a0defa5716496aa2866566cef97cdac7236a06f0965ceb2b",
+      "EndsGame.ab_swap_count": "366846f5f8e645e6f9576d715b10294ed3fb9aff2c2fef38c0bb6e35579dc734",
+      "EndsGame.single_loop_claim_false": "12d6a777ae829e8831815042d63e95ae55093f95c073199b362f63574838f8bf",
+      "EndsGame.blockA_enters_loop3940": "bff65dee0adce2dd6c9153117a5f9a6e5113cd5685b452364a0478de650caab9",
+      "EndsGame.blockA_step_one_off_loop3940": "2936be4c5840f1c2064619f878e123032c2007fbf85c2b54b5fd5b797d0a1335",
+      "EndsGame.blockA_off_loop3940": "4fe0982df169708f458c090c1dc89b4bd2dff81e5eb029bb75b041cf36d7ecaf",
+      "EndsGame.blockA_not_periodic": "c3bf2f7655bc48aaa2a6c5da666f9bcca5333ef29dc6d3ee7d3f475adeb70ccb",
+      "EndsGame.word10_trace": "6e85ea11d40855de482ebb3bab584c7a968b1981a9599b1b0aa1eee0cdcb9eb8",
+      "EndsGame.word10_game_length": "50850781765346fcc8f33d47bf29ab87c6caac90331a29a93d9035007d0073a7",
+      "EndsGame.word10_swap_count": "4ef660ad5844e96c074dd0ec8b9d7128b3e41ab1f01bd7b1208fc693d7b14e08",
+      "EndsGame.word10_peak": "652f40652af9122bdec4f21e788064e76ed0956593879164b04b6ddc6c0c1d67",
+      "EndsGame.word10_generations": "4b7f95d1622007c7d200d3ca04baf6423d905b924da55661fbcf0bfb35a79c58",
+      "EndsGame.word1000_game_length": "8cc2d7f3115546791af63eeace1596675e5b790ecd550d099fe1a45bd56cabdf",
+      "EndsGame.word1000_peak": "17ab951504cc463fa35a8abb2c969db2557f3ace016435c92b490b43109da04b",
+      "EndsGame.randomWord_game_length": "ad384cfc0569bf6f6f77099c0c191feeec031580f1cb7e0d43fe85d4a474aa49",
+      "EndsGame.randomWord_peak": "4e3579225d609a827d6ace1ae591ed1c32e5f06f826f1faa67a635ebd7290c8e",
+      "EndsGame.census_vanish": "ab31c1153b9a784005168c39798937b3e467eccf2c885857785ebdf8886c6e4f",
+      "EndsGame.census_longest_attained": "6a3cfafde8834a518262dc6f5585772acb66c257197ca8176322fb7bfa174572"
+    },
+    "binders": {
+      "EndsGame.abk_exact_period": 2,
+      "EndsGame.abk_length_bounds": 3,
+      "EndsGame.abk_longest_attained": 2,
+      "EndsGame.abk_longer_after_start": 5,
+      "EndsGame.abk_second_shortest_attained": 2,
+      "EndsGame.abk_swap_count": 2,
+      "EndsGame.abk_orbits_disjoint": 7,
+      "EndsGame.infinitely_many_loops": 1,
+      "EndsGame.abk_generation_length": 3,
+      "EndsGame.abk_generation_shape": 2,
+      "EndsGame.abk_return_in_generation_31": 1,
+      "EndsGame.genStart_thirty": 1,
+      "EndsGame.loop_swap_balance": 4,
+      "EndsGame.loop_period_dvd_five": 4,
+      "EndsGame.distinct_periods_disjoint_orbits": 9,
+      "EndsGame.exactPeriod_distinct_words": 8,
+      "EndsGame.swap_adds_three": 3,
+      "EndsGame.erase_removes_two": 3,
+      "EndsGame.loop3940_exact_period": 0,
+      "EndsGame.loop3940_lengths": 1,
+      "EndsGame.loop3940_longest_attained": 0,
+      "EndsGame.loop3940_swap_count": 0,
+      "EndsGame.abk_disjoint_loop3940": 4,
+      "EndsGame.ab_exact_period": 0,
+      "EndsGame.ab_length_bounds": 1,
+      "EndsGame.ab_swap_count": 0,
+      "EndsGame.single_loop_claim_false": 0,
+      "EndsGame.blockA_enters_loop3940": 0,
+      "EndsGame.blockA_step_one_off_loop3940": 1,
+      "EndsGame.blockA_off_loop3940": 1,
+      "EndsGame.blockA_not_periodic": 2,
+      "EndsGame.word10_trace": 2,
+      "EndsGame.word10_game_length": 0,
+      "EndsGame.word10_swap_count": 0,
+      "EndsGame.word10_peak": 0,
+      "EndsGame.word10_generations": 0,
+      "EndsGame.word1000_game_length": 0,
+      "EndsGame.word1000_peak": 0,
+      "EndsGame.randomWord_game_length": 0,
+      "EndsGame.randomWord_peak": 0,
+      "EndsGame.census_vanish": 2,
+      "EndsGame.census_longest_attained": 2
+    },
+    "nonvacuity": {
+      "EndsGame.abk_exact_period": "∃ (k : Nat), ∃ (hk : 1 ≤ k), True",
+      "EndsGame.abk_length_bounds": "∃ (k : Nat), ∃ (hk : 1 ≤ k), ∃ (t : Nat), True",
+      "EndsGame.abk_longest_attained": "∃ (k : Nat), ∃ (hk : 1 ≤ k), True",
+      "EndsGame.abk_longer_after_start": "∃ (k : Nat), ∃ (hk : 1 ≤ k), ∃ (t : Nat), ∃ (ht0 : 0 < t), ∃ (ht : t < 3940 + 3560 * k), True",
+      "EndsGame.abk_second_shortest_attained": "∃ (k : Nat), ∃ (hk : 1 ≤ k), True",
+      "EndsGame.abk_swap_count": "∃ (k : Nat), ∃ (hk : 1 ≤ k), True",
+      "EndsGame.abk_orbits_disjoint": "∃ (k : Nat), ∃ (k' : Nat), ∃ (hk : 1 ≤ k), ∃ (hk' : 1 ≤ k'), ∃ (hne : k ≠ k'), ∃ (i : Nat), ∃ (j : Nat), True",
+      "EndsGame.infinitely_many_loops": "∃ (n : Nat), True",
+      "EndsGame.abk_generation_length": "∃ (m : Nat), ∃ (g : Nat), ∃ (hg : g < 30), True",
+      "EndsGame.abk_generation_shape": "∃ (g : Nat), ∃ (hg : g < 30), True",
+      "EndsGame.abk_return_in_generation_31": "∃ (m : Nat), True",
+      "EndsGame.genStart_thirty": "∃ (k : Nat), True",
+      "EndsGame.loop_swap_balance": "∃ (w : List Bool), ∃ (p : Nat), ∃ (hw : w ≠ []), ∃ (h : EndsGame.run p w = w), True",
+      "EndsGame.loop_period_dvd_five": "∃ (w : List Bool), ∃ (p : Nat), ∃ (hw : w ≠ []), ∃ (h : EndsGame.run p w = w), True",
+      "EndsGame.distinct_periods_disjoint_orbits": "∃ (w : List Bool), ∃ (w' : List Bool), ∃ (p : Nat), ∃ (p' : Nat), ∃ (h : EndsGame.IsExactPeriod w p), ∃ (h' : EndsGame.IsExactPeriod w' p'), ∃ (hne : p ≠ p'), ∃ (i : Nat), ∃ (j : Nat), True",
+      "EndsGame.exactPeriod_distinct_words": "∃ (w : List Bool), ∃ (p : Nat), ∃ (h : EndsGame.IsExactPeriod w p), ∃ (i : Nat), ∃ (j : Nat), ∃ (hi : i < p), ∃ (hj : j < p), ∃ (heq : EndsGame.run i w = EndsGame.run j w), True",
+      "EndsGame.swap_adds_three": "∃ (w : List Bool), ∃ (hw : 2 ≤ w.length), ∃ (h : EndsGame.isSwapMove w = true), True",
+      "EndsGame.erase_removes_two": "∃ (w : List Bool), ∃ (hw : 2 ≤ w.length), ∃ (h : EndsGame.isSwapMove w = false), True",
+      "EndsGame.loop3940_exact_period": "True",
+      "EndsGame.loop3940_lengths": "∃ (t : Nat), True",
+      "EndsGame.loop3940_longest_attained": "True",
+      "EndsGame.loop3940_swap_count": "True",
+      "EndsGame.abk_disjoint_loop3940": "∃ (k : Nat), ∃ (hk : 1 ≤ k), ∃ (i : Nat), ∃ (j : Nat), True",
+      "EndsGame.ab_exact_period": "True",
+      "EndsGame.ab_length_bounds": "∃ (t : Nat), True",
+      "EndsGame.ab_swap_count": "True",
+      "EndsGame.single_loop_claim_false": "True",
+      "EndsGame.blockA_enters_loop3940": "True",
+      "EndsGame.blockA_step_one_off_loop3940": "∃ (i : Nat), True",
+      "EndsGame.blockA_off_loop3940": "∃ (i : Nat), True",
+      "EndsGame.blockA_not_periodic": "∃ (p : Nat), ∃ (hp : 0 < p), True",
+      "EndsGame.word10_trace": "∃ (i : Nat), ∃ (hi : i < 27), True",
+      "EndsGame.word10_game_length": "True",
+      "EndsGame.word10_swap_count": "True",
+      "EndsGame.word10_peak": "True",
+      "EndsGame.word10_generations": "True",
+      "EndsGame.word1000_game_length": "True",
+      "EndsGame.word1000_peak": "True",
+      "EndsGame.randomWord_game_length": "True",
+      "EndsGame.randomWord_peak": "True",
+      "EndsGame.census_vanish": "∃ (w : List Bool), ∃ (hw : w.length ≤ 10), True",
+      "EndsGame.census_longest_attained": "∃ (L : Nat), ∃ (hL : L ≤ 10), True"
+    },
+    "witnesses": {
+      "EndsGame.ab_exact_period": [],
+      "EndsGame.ab_length_bounds": [
+        "EndsGame.Sanity.ab_length_bounds_nonvacuous",
+        "EndsGame.Sanity.abk_return_in_generation_31_nonvacuous",
+        "EndsGame.Sanity.blockA_off_loop3940_nonvacuous",
+        "EndsGame.Sanity.blockA_step_one_off_loop3940_nonvacuous",
+        "EndsGame.Sanity.genStart_thirty_nonvacuous",
+        "EndsGame.Sanity.infinitely_many_loops_nonvacuous",
+        "EndsGame.Sanity.loop3940_lengths_nonvacuous"
+      ],
+      "EndsGame.ab_swap_count": [],
+      "EndsGame.abk_disjoint_loop3940": [
+        "EndsGame.Sanity.abk_disjoint_loop3940_nonvacuous"
+      ],
+      "EndsGame.abk_exact_period": [
+        "EndsGame.Sanity.abk_exact_period_nonvacuous",
+        "EndsGame.Sanity.abk_longest_attained_nonvacuous",
+        "EndsGame.Sanity.abk_second_shortest_attained_nonvacuous",
+        "EndsGame.Sanity.abk_swap_count_nonvacuous",
+        "EndsGame.Sanity.blockA_not_periodic_nonvacuous"
+      ],
+      "EndsGame.abk_generation_length": [
+        "EndsGame.Sanity.abk_generation_length_nonvacuous"
+      ],
+      "EndsGame.abk_generation_shape": [
+        "EndsGame.Sanity.abk_generation_shape_nonvacuous"
+      ],
+      "EndsGame.abk_length_bounds": [
+        "EndsGame.Sanity.abk_length_bounds_nonvacuous"
+      ],
+      "EndsGame.abk_longer_after_start": [
+        "EndsGame.Sanity.abk_longer_after_start_nonvacuous"
+      ],
+      "EndsGame.abk_longest_attained": [
+        "EndsGame.Sanity.abk_exact_period_nonvacuous",
+        "EndsGame.Sanity.abk_longest_attained_nonvacuous",
+        "EndsGame.Sanity.abk_second_shortest_attained_nonvacuous",
+        "EndsGame.Sanity.abk_swap_count_nonvacuous",
+        "EndsGame.Sanity.blockA_not_periodic_nonvacuous"
+      ],
+      "EndsGame.abk_orbits_disjoint": [
+        "EndsGame.Sanity.abk_orbits_disjoint_nonvacuous"
+      ],
+      "EndsGame.abk_return_in_generation_31": [
+        "EndsGame.Sanity.ab_length_bounds_nonvacuous",
+        "EndsGame.Sanity.abk_return_in_generation_31_nonvacuous",
+        "EndsGame.Sanity.blockA_off_loop3940_nonvacuous",
+        "EndsGame.Sanity.blockA_step_one_off_loop3940_nonvacuous",
+        "EndsGame.Sanity.genStart_thirty_nonvacuous",
+        "EndsGame.Sanity.infinitely_many_loops_nonvacuous",
+        "EndsGame.Sanity.loop3940_lengths_nonvacuous"
+      ],
+      "EndsGame.abk_second_shortest_attained": [
+        "EndsGame.Sanity.abk_exact_period_nonvacuous",
+        "EndsGame.Sanity.abk_longest_attained_nonvacuous",
+        "EndsGame.Sanity.abk_second_shortest_attained_nonvacuous",
+        "EndsGame.Sanity.abk_swap_count_nonvacuous",
+        "EndsGame.Sanity.blockA_not_periodic_nonvacuous"
+      ],
+      "EndsGame.abk_swap_count": [
+        "EndsGame.Sanity.abk_exact_period_nonvacuous",
+        "EndsGame.Sanity.abk_longest_attained_nonvacuous",
+        "EndsGame.Sanity.abk_second_shortest_attained_nonvacuous",
+        "EndsGame.Sanity.abk_swap_count_nonvacuous",
+        "EndsGame.Sanity.blockA_not_periodic_nonvacuous"
+      ],
+      "EndsGame.blockA_enters_loop3940": [],
+      "EndsGame.blockA_not_periodic": [
+        "EndsGame.Sanity.abk_exact_period_nonvacuous",
+        "EndsGame.Sanity.abk_longest_attained_nonvacuous",
+        "EndsGame.Sanity.abk_second_shortest_attained_nonvacuous",
+        "EndsGame.Sanity.abk_swap_count_nonvacuous",
+        "EndsGame.Sanity.blockA_not_periodic_nonvacuous"
+      ],
+      "EndsGame.blockA_off_loop3940": [
+        "EndsGame.Sanity.ab_length_bounds_nonvacuous",
+        "EndsGame.Sanity.abk_return_in_generation_31_nonvacuous",
+        "EndsGame.Sanity.blockA_off_loop3940_nonvacuous",
+        "EndsGame.Sanity.blockA_step_one_off_loop3940_nonvacuous",
+        "EndsGame.Sanity.genStart_thirty_nonvacuous",
+        "EndsGame.Sanity.infinitely_many_loops_nonvacuous",
+        "EndsGame.Sanity.loop3940_lengths_nonvacuous"
+      ],
+      "EndsGame.blockA_step_one_off_loop3940": [
+        "EndsGame.Sanity.ab_length_bounds_nonvacuous",
+        "EndsGame.Sanity.abk_return_in_generation_31_nonvacuous",
+        "EndsGame.Sanity.blockA_off_loop3940_nonvacuous",
+        "EndsGame.Sanity.blockA_step_one_off_loop3940_nonvacuous",
+        "EndsGame.Sanity.genStart_thirty_nonvacuous",
+        "EndsGame.Sanity.infinitely_many_loops_nonvacuous",
+        "EndsGame.Sanity.loop3940_lengths_nonvacuous"
+      ],
+      "EndsGame.census_longest_attained": [
+        "EndsGame.Sanity.census_longest_attained_nonvacuous"
+      ],
+      "EndsGame.census_vanish": [
+        "EndsGame.Sanity.census_vanish_nonvacuous"
+      ],
+      "EndsGame.distinct_periods_disjoint_orbits": [
+        "EndsGame.Sanity.distinct_periods_disjoint_orbits_nonvacuous"
+      ],
+      "EndsGame.erase_removes_two": [
+        "EndsGame.Sanity.erase_removes_two_nonvacuous"
+      ],
+      "EndsGame.exactPeriod_distinct_words": [
+        "EndsGame.Sanity.exactPeriod_distinct_words_nonvacuous"
+      ],
+      "EndsGame.genStart_thirty": [
+        "EndsGame.Sanity.ab_length_bounds_nonvacuous",
+        "EndsGame.Sanity.abk_return_in_generation_31_nonvacuous",
+        "EndsGame.Sanity.blockA_off_loop3940_nonvacuous",
+        "EndsGame.Sanity.blockA_step_one_off_loop3940_nonvacuous",
+        "EndsGame.Sanity.genStart_thirty_nonvacuous",
+        "EndsGame.Sanity.infinitely_many_loops_nonvacuous",
+        "EndsGame.Sanity.loop3940_lengths_nonvacuous"
+      ],
+      "EndsGame.infinitely_many_loops": [
+        "EndsGame.Sanity.ab_length_bounds_nonvacuous",
+        "EndsGame.Sanity.abk_return_in_generation_31_nonvacuous",
+        "EndsGame.Sanity.blockA_off_loop3940_nonvacuous",
+        "EndsGame.Sanity.blockA_step_one_off_loop3940_nonvacuous",
+        "EndsGame.Sanity.genStart_thirty_nonvacuous",
+        "EndsGame.Sanity.infinitely_many_loops_nonvacuous",
+        "EndsGame.Sanity.loop3940_lengths_nonvacuous"
+      ],
+      "EndsGame.loop3940_exact_period": [],
+      "EndsGame.loop3940_lengths": [
+        "EndsGame.Sanity.ab_length_bounds_nonvacuous",
+        "EndsGame.Sanity.abk_return_in_generation_31_nonvacuous",
+        "EndsGame.Sanity.blockA_off_loop3940_nonvacuous",
+        "EndsGame.Sanity.blockA_step_one_off_loop3940_nonvacuous",
+        "EndsGame.Sanity.genStart_thirty_nonvacuous",
+        "EndsGame.Sanity.infinitely_many_loops_nonvacuous",
+        "EndsGame.Sanity.loop3940_lengths_nonvacuous"
+      ],
+      "EndsGame.loop3940_longest_attained": [],
+      "EndsGame.loop3940_swap_count": [],
+      "EndsGame.loop_period_dvd_five": [
+        "EndsGame.Sanity.loop_period_dvd_five_nonvacuous",
+        "EndsGame.Sanity.loop_swap_balance_nonvacuous"
+      ],
+      "EndsGame.loop_swap_balance": [
+        "EndsGame.Sanity.loop_period_dvd_five_nonvacuous",
+        "EndsGame.Sanity.loop_swap_balance_nonvacuous"
+      ],
+      "EndsGame.randomWord_game_length": [],
+      "EndsGame.randomWord_peak": [],
+      "EndsGame.single_loop_claim_false": [],
+      "EndsGame.swap_adds_three": [
+        "EndsGame.Sanity.swap_adds_three_nonvacuous"
+      ],
+      "EndsGame.word1000_game_length": [],
+      "EndsGame.word1000_peak": [],
+      "EndsGame.word10_game_length": [],
+      "EndsGame.word10_generations": [],
+      "EndsGame.word10_peak": [],
+      "EndsGame.word10_swap_count": [],
+      "EndsGame.word10_trace": [
+        "EndsGame.Sanity.word10_trace_nonvacuous"
+      ]
+    },
+    "surface": [
+      "EndsGame.blockB",
+      "EndsGame.ofBits",
+      "EndsGame.rep",
+      "EndsGame.blockA",
+      "EndsGame.IsExactPeriod",
+      "EndsGame.run",
+      "EndsGame.step",
+      "EndsGame.swapCount",
+      "EndsGame.isSwapMove",
+      "EndsGame.genCost",
+      "EndsGame.genSlope",
+      "EndsGame.genConst",
+      "EndsGame.genStart",
+      "EndsGame.IsGenerationLength",
+      "EndsGame.markOld",
+      "EndsGame.trun",
+      "EndsGame.tstep",
+      "EndsGame.HasOld",
+      "EndsGame.genCopiesAtThree",
+      "EndsGame.genBlockLength",
+      "EndsGame.loopWord",
+      "EndsGame.word10Trace",
+      "EndsGame.word10",
+      "EndsGame.GameLength",
+      "EndsGame.word1000",
+      "EndsGame.randomWord",
+      "EndsGame.censusLongest",
+      "EndsGame.censusLongestWord"
+    ],
+    "footguns": [],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.genSlope"
+        ],
+        "name": "EndsGame.Sanity.genSlope_rejects",
+        "statement": "EndsGame.genSlope.getD 0 0 ≠ 83"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.run"
+        ],
+        "name": "EndsGame.Sanity.loop_swap_balance_nonvacuous",
+        "statement": "∃ (w : List Bool), ∃ (p : Nat), ∃ (x : w ≠ []), ∃ (x : EndsGame.run p w = w), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.word10_trace_nonvacuous",
+        "statement": "∃ (i : Nat), ∃ (x : i < 27), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.run",
+          "EndsGame.word10"
+        ],
+        "name": "EndsGame.Sanity.run_rejects",
+        "statement": "EndsGame.run 25 EndsGame.word10 ≠ []"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.genStart"
+        ],
+        "name": "EndsGame.Sanity.genStart_rejects",
+        "statement": "EndsGame.genStart 0 1 ≠ 177"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.word10Trace",
+          "EndsGame.word10"
+        ],
+        "name": "EndsGame.Sanity.word10Trace_rejects",
+        "statement": "EndsGame.word10Trace.getD 1 [] ≠ EndsGame.word10"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.loopWord"
+        ],
+        "name": "EndsGame.Sanity.loopWord_value",
+        "statement": "EndsGame.loopWord.length = 49"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.randomWord"
+        ],
+        "name": "EndsGame.Sanity.randomWord_value",
+        "statement": "EndsGame.randomWord.length = 100"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.genBlockLength"
+        ],
+        "name": "EndsGame.Sanity.genBlockLength_value",
+        "statement": "EndsGame.genBlockLength.getD 14 0 = 88"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.abk_generation_length_nonvacuous",
+        "statement": "∃ (m : Nat), ∃ (g : Nat), ∃ (x : g < 30), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.ab_length_bounds_nonvacuous",
+        "statement": "∃ (t : Nat), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.blockB"
+        ],
+        "name": "EndsGame.Sanity.blockB_value",
+        "statement": "EndsGame.blockB.length = 52"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.abk_longest_attained_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 1 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.run",
+          "EndsGame.word10"
+        ],
+        "name": "EndsGame.Sanity.run_value",
+        "statement": "EndsGame.run 26 EndsGame.word10 = []"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.censusLongestWord",
+          "EndsGame.word1000"
+        ],
+        "name": "EndsGame.Sanity.censusLongestWord_value",
+        "statement": "EndsGame.censusLongestWord.getD 4 [] = EndsGame.word1000"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.genCost"
+        ],
+        "name": "EndsGame.Sanity.genCost_value",
+        "statement": "EndsGame.genCost 0 1 = 177"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.trun"
+        ],
+        "name": "EndsGame.Sanity.trun_rejects",
+        "statement": "EndsGame.trun 0 [(true, true)] ≠ []"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.genCost"
+        ],
+        "name": "EndsGame.Sanity.genCost_rejects",
+        "statement": "EndsGame.genCost 0 1 ≠ 83"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.infinitely_many_loops_nonvacuous",
+        "statement": "∃ (n : Nat), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.tstep"
+        ],
+        "name": "EndsGame.Sanity.tstep_value",
+        "statement": "EndsGame.tstep [(true, true), (false, true)] = [(false, true), (true, true), (false, false), (true, false), (true, false)]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.tstep"
+        ],
+        "name": "EndsGame.Sanity.tstep_rejects",
+        "statement": "EndsGame.tstep [(true, true), (true, false)] ≠ [(true, true)]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.IsExactPeriod"
+        ],
+        "name": "EndsGame.Sanity.distinct_periods_disjoint_orbits_nonvacuous",
+        "statement": "∃ (w : List Bool), ∃ (w' : List Bool), ∃ (p : Nat), ∃ (p' : Nat), ∃ (x : EndsGame.IsExactPeriod w p), ∃ (x : EndsGame.IsExactPeriod w' p'), ∃ (x : p ≠ p'), ∃ (i : Nat), ∃ (j : Nat), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.abk_exact_period_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 1 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.censusLongestWord"
+        ],
+        "name": "EndsGame.Sanity.censusLongestWord_rejects",
+        "statement": "EndsGame.censusLongestWord.getD 2 [] ≠ []"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.GameLength"
+        ],
+        "name": "EndsGame.Sanity.gameLength_rejects",
+        "statement": "¬EndsGame.GameLength [true] 2"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.word10Trace"
+        ],
+        "name": "EndsGame.Sanity.word10Trace_value",
+        "statement": "EndsGame.word10Trace.length = 27"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.abk_second_shortest_attained_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 1 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.ofBits"
+        ],
+        "name": "EndsGame.Sanity.ofBits_rejects",
+        "statement": "EndsGame.ofBits 2 2 ≠ [false, true]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.abk_orbits_disjoint_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (k' : Nat), ∃ (x : 1 ≤ k), ∃ (x : 1 ≤ k'), ∃ (x : k ≠ k'), ∃ (i : Nat), ∃ (j : Nat), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.genStart"
+        ],
+        "name": "EndsGame.Sanity.genStart_value",
+        "statement": "EndsGame.genStart 1 1 = 177"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.abk_longer_after_start_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 1 ≤ k), ∃ (t : Nat), ∃ (x : 0 < t), ∃ (x : t < 3940 + 3560 * k), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.GameLength"
+        ],
+        "name": "EndsGame.Sanity.gameLength_value",
+        "statement": "EndsGame.GameLength [true] 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.genStart_thirty_nonvacuous",
+        "statement": "∃ (k : Nat), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.isSwapMove"
+        ],
+        "name": "EndsGame.Sanity.isSwapMove_rejects",
+        "statement": "EndsGame.isSwapMove [true, true] ≠ true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.loop3940_lengths_nonvacuous",
+        "statement": "∃ (t : Nat), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.rep"
+        ],
+        "name": "EndsGame.Sanity.rep_value",
+        "statement": "EndsGame.rep [true, false] 2 = [true, false, true, false]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.abk_disjoint_loop3940_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 1 ≤ k), ∃ (i : Nat), ∃ (j : Nat), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.abk_length_bounds_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 1 ≤ k), ∃ (t : Nat), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.trun"
+        ],
+        "name": "EndsGame.Sanity.trun_value",
+        "statement": "EndsGame.trun 1 [(true, true)] = []"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.censusLongest"
+        ],
+        "name": "EndsGame.Sanity.censusLongest_rejects",
+        "statement": "EndsGame.censusLongest.getD 3 0 ≠ 315"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.census_longest_attained_nonvacuous",
+        "statement": "∃ (L : Nat), ∃ (x : L ≤ 10), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.genConst"
+        ],
+        "name": "EndsGame.Sanity.genConst_value",
+        "statement": "EndsGame.genConst.getD 0 0 = 83"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.blockB"
+        ],
+        "name": "EndsGame.Sanity.blockB_rejects",
+        "statement": "List.take 4 EndsGame.blockB ≠ [false, false, false, true]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.ofBits"
+        ],
+        "name": "EndsGame.Sanity.ofBits_value",
+        "statement": "EndsGame.ofBits 4 3 = [false, false, true, true]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.run"
+        ],
+        "name": "EndsGame.Sanity.loop_period_dvd_five_nonvacuous",
+        "statement": "∃ (w : List Bool), ∃ (p : Nat), ∃ (x : w ≠ []), ∃ (x : EndsGame.run p w = w), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.step"
+        ],
+        "name": "EndsGame.Sanity.step_swap_value",
+        "statement": "EndsGame.step [true, false] = [false, true, false, true, true]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.abk_return_in_generation_31_nonvacuous",
+        "statement": "∃ (m : Nat), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.randomWord"
+        ],
+        "name": "EndsGame.Sanity.randomWord_rejects",
+        "statement": "EndsGame.randomWord.length ≠ 99"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.HasOld",
+          "EndsGame.markOld"
+        ],
+        "name": "EndsGame.Sanity.hasOld_value",
+        "statement": "EndsGame.HasOld (EndsGame.markOld [true])"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.censusLongest"
+        ],
+        "name": "EndsGame.Sanity.censusLongest_value",
+        "statement": "EndsGame.censusLongest.getD 4 0 = 315"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.blockA_not_periodic_nonvacuous",
+        "statement": "∃ (p : Nat), ∃ (x : 0 < p), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.blockA"
+        ],
+        "name": "EndsGame.Sanity.blockA_rejects",
+        "statement": "EndsGame.blockA.length ≠ 52"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.word1000"
+        ],
+        "name": "EndsGame.Sanity.word1000_value",
+        "statement": "EndsGame.word1000 = [true, false, false, false]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.abk_swap_count_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 1 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.genSlope"
+        ],
+        "name": "EndsGame.Sanity.genSlope_value",
+        "statement": "EndsGame.genSlope.getD 29 0 = 92"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.genBlockLength"
+        ],
+        "name": "EndsGame.Sanity.genBlockLength_rejects",
+        "statement": "EndsGame.genBlockLength.getD 4 0 ≠ 88"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.IsExactPeriod"
+        ],
+        "name": "EndsGame.Sanity.isExactPeriod_rejects",
+        "statement": "¬EndsGame.IsExactPeriod [true] 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.step"
+        ],
+        "name": "EndsGame.Sanity.step_rejects",
+        "statement": "EndsGame.step [true, true] ≠ [true, true]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.HasOld"
+        ],
+        "name": "EndsGame.Sanity.hasOld_rejects",
+        "statement": "¬EndsGame.HasOld [(true, false)]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.word1000"
+        ],
+        "name": "EndsGame.Sanity.word1000_rejects",
+        "statement": "EndsGame.word1000 ≠ [false, false, false, true]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.rep"
+        ],
+        "name": "EndsGame.Sanity.rep_rejects",
+        "statement": "EndsGame.rep [true] 2 ≠ [true]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.IsExactPeriod",
+          "EndsGame.run"
+        ],
+        "name": "EndsGame.Sanity.exactPeriod_distinct_words_nonvacuous",
+        "statement": "∃ (w : List Bool), ∃ (p : Nat), ∃ (x : EndsGame.IsExactPeriod w p), ∃ (i : Nat), ∃ (j : Nat), ∃ (x : i < p), ∃ (x : j < p), ∃ (x : EndsGame.run i w = EndsGame.run j w), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.blockA"
+        ],
+        "name": "EndsGame.Sanity.blockA_value",
+        "statement": "List.take 8 EndsGame.blockA = [true, false, false, false, true, false, true, false]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.markOld"
+        ],
+        "name": "EndsGame.Sanity.markOld_value",
+        "statement": "EndsGame.markOld [true, false] = [(true, true), (false, true)]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.genCopiesAtThree"
+        ],
+        "name": "EndsGame.Sanity.genCopiesAtThree_value",
+        "statement": "EndsGame.genCopiesAtThree.getD 8 0 = 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.blockA_off_loop3940_nonvacuous",
+        "statement": "∃ (i : Nat), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.loopWord",
+          "EndsGame.blockA"
+        ],
+        "name": "EndsGame.Sanity.loopWord_rejects",
+        "statement": "EndsGame.loopWord ≠ EndsGame.blockA"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.census_vanish_nonvacuous",
+        "statement": "∃ (w : List Bool), ∃ (x : w.length ≤ 10), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.swapCount",
+          "EndsGame.word10"
+        ],
+        "name": "EndsGame.Sanity.swapCount_value",
+        "statement": "EndsGame.swapCount 26 EndsGame.word10 = 10"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.IsExactPeriod",
+          "EndsGame.loopWord"
+        ],
+        "name": "EndsGame.Sanity.isExactPeriod_value",
+        "statement": "EndsGame.IsExactPeriod EndsGame.loopWord 3940"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.word10"
+        ],
+        "name": "EndsGame.Sanity.word10_value",
+        "statement": "EndsGame.word10 = [true, false]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.genConst"
+        ],
+        "name": "EndsGame.Sanity.genConst_rejects",
+        "statement": "EndsGame.genConst.length ≠ 29"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.blockA_step_one_off_loop3940_nonvacuous",
+        "statement": "∃ (i : Nat), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.isSwapMove"
+        ],
+        "name": "EndsGame.Sanity.isSwapMove_value",
+        "statement": "EndsGame.isSwapMove [true, false] = true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.swapCount"
+        ],
+        "name": "EndsGame.Sanity.swapCount_rejects",
+        "statement": "EndsGame.swapCount 1 [true, true] ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.genCopiesAtThree"
+        ],
+        "name": "EndsGame.Sanity.genCopiesAtThree_rejects",
+        "statement": "EndsGame.genCopiesAtThree.getD 0 0 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.word10"
+        ],
+        "name": "EndsGame.Sanity.word10_rejects",
+        "statement": "EndsGame.word10 ≠ [false, true]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EndsGame.Sanity.abk_generation_shape_nonvacuous",
+        "statement": "∃ (g : Nat), ∃ (x : g < 30), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.markOld"
+        ],
+        "name": "EndsGame.Sanity.markOld_rejects",
+        "statement": "EndsGame.markOld [true] ≠ [(true, false)]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.isSwapMove"
+        ],
+        "name": "EndsGame.Sanity.erase_removes_two_nonvacuous",
+        "statement": "∃ (w : List Bool), ∃ (x : 2 ≤ w.length), ∃ (x : EndsGame.isSwapMove w = false), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.IsGenerationLength",
+          "EndsGame.word10"
+        ],
+        "name": "EndsGame.Sanity.isGenerationLength_value",
+        "statement": "EndsGame.IsGenerationLength EndsGame.word10 5"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EndsGame.isSwapMove"
+        ],
+        "name": "EndsGame.Sanity.swap_adds_three_nonvacuous",
+        "statement": "∃ (w : List Bool), ∃ (x : 2 ≤ w.length), ∃ (x : EndsGame.isSwapMove w = true), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EndsGame.IsGenerationLength",
+          "EndsGame.word10"
+        ],
+        "name": "EndsGame.Sanity.isGenerationLength_rejects",
+        "statement": "¬EndsGame.IsGenerationLength EndsGame.word10 4"
+      }
+    ],
+    "bridges": [],
+    "packet_sha256": "67fbbe07448437f2626b15779108169e1ed36d8581901dea63aaa929b4172670"
+  },
+  "target": "EndsGame",
+  "spec_file": "Challenge.lean",
+  "blind_spec_file": null,
+  "sanity_file": "EndsGame/Sanity.lean",
+  "source_doc": "/work/build/ends-game/lean/sources/claims.md",
+  "source_files": 22,
+  "sources_sha256": "c240b342646463c3c0e398e91559caff619ea8130d9a3784ddd2b6644bbf2a26",
+  "per_file_sha256": {
+    "EndsGame.lean": "b57a6466d97bad388a6299e51a4c176bf68e314b5f6d059603bddbda6ebe46f9",
+    "EndsGame/Basic.lean": "7f0bc3df9d1fd5a4523b0cd5c38a1552899a8c5612e8796b47eac243dcf3fd98",
+    "EndsGame/Census.lean": "f7cf1e345790c1074e1880bfad2a5af76eabcda7c722135732f7c6d61ac92d2c",
+    "EndsGame/Census10A.lean": "9f5a1940787ac81728d386a70f64137ded42b6d3ea35bd903299dece9f5c86b5",
+    "EndsGame/Census10B.lean": "bc1f2dffb185170093846e5500960527f46d1738cb0979686f35858e0620fe91",
+    "EndsGame/Census10C.lean": "21703233a25fa3eb6d6f256444570eb1794f6a6db38db24db5b59120bbe1ea9c",
+    "EndsGame/Census10D.lean": "e874cc7e08fb8161bd52e5e039ef2a4abe0cac9844373d08f1685cca220157e8",
+    "EndsGame/Census9A.lean": "5bf807d1c8eec84bcc7d0f64139a9ad8a106dac36b77e30e87b254483d9f0cf1",
+    "EndsGame/Census9B.lean": "938dbd65e15a532a8e32d81c4962304f06796d92dd3f29d4581d61fda2c8a553",
+    "EndsGame/CensusLow.lean": "db93f6d2734721c634af0168714a54eac6d22412da5488ced89e616a60e2818c",
+    "EndsGame/CensusPacked.lean": "2dc7f3cb6bb925fdd785afeb9556e277abeeb8a270480576c6f436db83c2a39b",
+    "EndsGame/CensusWindow.lean": "d6c1cf7070a85a1b1f387a60079467ad5fb54758d5a3347fe06bf7ff64c28813",
+    "EndsGame/Cert.lean": "9d6e79f6e73765a1d6855709f9b694232542eab03fe2c37d24854729d81a5f8c",
+    "EndsGame/CertData.lean": "999e691da8b5cf88c9d2844389b8203ca7831015ae5a346de09b9d6387866451",
+    "EndsGame/Chain.lean": "f0b52b6b5a37847763c46908f98c81bd7b918b84883cb16722aaa1d59788d8ac",
+    "EndsGame/Defs.lean": "49575007c4a44b476c9239bf0e7d1ce49cf04b71a307d61106a83e91da880ba5",
+    "EndsGame/Fast.lean": "c8921b6ea02cc0c9eea14cb922e870fff03f939fb7b06b4e2cafe90cf19ed5bd",
+    "EndsGame/Machine.lean": "d94a894189ee2b49eb2f0ebca33c731b01b4af66c903efcdd6dc8cbff4ac60f0",
+    "EndsGame/Periodic.lean": "426c4eba4e821fd9bcaa9169feef6cacbe3de9e292e9b901f4207a9a04372c4e",
+    "EndsGame/Runs.lean": "c1084fbcf9ee12dde6ade9bffb439c50e784380e35a021ebfeccb2e5456d000f",
+    "EndsGame/Sanity.lean": "51b69425006eeed6ab9761f304902d598c21037604916a891b82650d55f26317",
+    "EndsGame/Verify.lean": "dd13cf98e76519b8c6c48c7dbcbd4502f695eb522f984f6a262ea45e79cadd95"
+  },
+  "per_file_code_signatures": {
+    "EndsGame.lean": {
+      "code_sha256": "fd7245ac3216cf69b969fb3472e7db243d91ef3ae1645fa34563aeff31d29e0b",
+      "code_lines": 11,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Basic.lean": {
+      "code_sha256": "c1efca32fbfe7a0150512133c7efb907294c0da00ea8dfd4dc3ab1507590d978",
+      "code_lines": 524,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          69,
+          false,
+          "mod_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          236,
+          false,
+          "mod_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          319,
+          false,
+          "decl_doc"
+        ],
+        [
+          323,
+          false,
+          "decl_doc"
+        ],
+        [
+          326,
+          false,
+          "decl_doc"
+        ],
+        [
+          328,
+          false,
+          "mod_doc"
+        ],
+        [
+          328,
+          false,
+          "decl_doc"
+        ],
+        [
+          333,
+          false,
+          "decl_doc"
+        ],
+        [
+          340,
+          false,
+          "decl_doc"
+        ],
+        [
+          347,
+          false,
+          "decl_doc"
+        ],
+        [
+          349,
+          false,
+          "mod_doc"
+        ],
+        [
+          349,
+          false,
+          "decl_doc"
+        ],
+        [
+          352,
+          false,
+          "decl_doc"
+        ],
+        [
+          355,
+          false,
+          "decl_doc"
+        ],
+        [
+          359,
+          false,
+          "decl_doc"
+        ],
+        [
+          362,
+          false,
+          "decl_doc"
+        ],
+        [
+          368,
+          false,
+          "decl_doc"
+        ],
+        [
+          374,
+          false,
+          "mod_doc"
+        ],
+        [
+          380,
+          false,
+          "decl_doc"
+        ],
+        [
+          384,
+          false,
+          "decl_doc"
+        ],
+        [
+          393,
+          false,
+          "decl_doc"
+        ],
+        [
+          403,
+          false,
+          "decl_doc"
+        ],
+        [
+          411,
+          false,
+          "decl_doc"
+        ],
+        [
+          414,
+          false,
+          "decl_doc"
+        ],
+        [
+          418,
+          false,
+          "decl_doc"
+        ],
+        [
+          423,
+          false,
+          "decl_doc"
+        ],
+        [
+          427,
+          false,
+          "decl_doc"
+        ],
+        [
+          437,
+          false,
+          "decl_doc"
+        ],
+        [
+          441,
+          false,
+          "decl_doc"
+        ],
+        [
+          448,
+          false,
+          "decl_doc"
+        ],
+        [
+          453,
+          false,
+          "decl_doc"
+        ],
+        [
+          459,
+          false,
+          "mod_doc"
+        ],
+        [
+          459,
+          false,
+          "decl_doc"
+        ],
+        [
+          462,
+          false,
+          "decl_doc"
+        ],
+        [
+          463,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          472,
+          false,
+          "decl_doc"
+        ],
+        [
+          476,
+          false,
+          "decl_doc"
+        ],
+        [
+          479,
+          false,
+          "decl_doc"
+        ],
+        [
+          488,
+          false,
+          "decl_doc"
+        ],
+        [
+          491,
+          false,
+          "decl_doc"
+        ],
+        [
+          500,
+          false,
+          "mod_doc"
+        ],
+        [
+          500,
+          false,
+          "decl_doc"
+        ],
+        [
+          509,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Census.lean": {
+      "code_sha256": "dc18dee3a9ae25b25259bbab252b3940f20f8ebe49d5757fbac71aedbe7edbdf",
+      "code_lines": 75,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Census10A.lean": {
+      "code_sha256": "d1f069263265a4e00daf8e28d0e94d633b417f28fb670eb154f4ec9c8c3a7c03",
+      "code_lines": 6,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Census10B.lean": {
+      "code_sha256": "7cc5f687fea56af3bb7e6181767ab7f1dc866d0580bf0ff4b4e4187af1e9cde6",
+      "code_lines": 6,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Census10C.lean": {
+      "code_sha256": "00fc3175f49ccb652e578b3fb8f2f380f0fa529e23dd36f4e8899e0e34e18521",
+      "code_lines": 6,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Census10D.lean": {
+      "code_sha256": "107c905419b9ca90c8a1e473d3def068089301b12a882dc43521910949e45727",
+      "code_lines": 6,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Census9A.lean": {
+      "code_sha256": "6cb9ad684b6a9ef368f8ee6a8c00fb378a6c3a0cdfb79210747892e0db2881a4",
+      "code_lines": 6,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Census9B.lean": {
+      "code_sha256": "b94604f792a29021d28d148176332099bfed6f277b98e7ab82dedabb86026c0d",
+      "code_lines": 6,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/CensusLow.lean": {
+      "code_sha256": "c11fca0dfded157eebfaf26e6625bc66c9a5ca093f7427630f569728d37d3a20",
+      "code_lines": 10,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/CensusPacked.lean": {
+      "code_sha256": "0c1c99ac61c2daf16fe60a3669b9ea91b288c9da021d9b752ed68338a1a570d9",
+      "code_lines": 91,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/CensusWindow.lean": {
+      "code_sha256": "c6b9b4eb9d6ee52af286997354a32c357c4b039797d76d659073e3b20f462270",
+      "code_lines": 15,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Cert.lean": {
+      "code_sha256": "c136786114a10d1912d41e6d8466bbe42679bbf24321954fab4c782aef31719c",
+      "code_lines": 61,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/CertData.lean": {
+      "code_sha256": "1c4d4a39baccf1e5233f163c5e8cc1245210ac2dce9449286e78fc461e0c1b7b",
+      "code_lines": 132,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Chain.lean": {
+      "code_sha256": "37d1268069b56f3e8c1aa7dbd4446b2fe5377c6f9f5267f1c3f135ec9a59c547",
+      "code_lines": 374,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "mod_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "mod_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "mod_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Defs.lean": {
+      "code_sha256": "0cadc2fab4c31aea63b14b1c782d8575582334c492170c0d00cce3b35bcd9d65",
+      "code_lines": 86,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Fast.lean": {
+      "code_sha256": "9df95f912b905843a33b0c19e6b625618f712dd00c41e4a56e757f81b8c0f751",
+      "code_lines": 255,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "mod_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "mod_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Machine.lean": {
+      "code_sha256": "1505c33c0cfbd3f030ce077ffe827815c808e57b9323d4f58800a4005e838c79",
+      "code_lines": 484,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          59,
+          false,
+          "mod_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "mod_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "mod_doc"
+        ],
+        [
+          301,
+          false,
+          "mod_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          304,
+          false,
+          "decl_doc"
+        ],
+        [
+          319,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          327,
+          false,
+          "decl_doc"
+        ],
+        [
+          426,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Periodic.lean": {
+      "code_sha256": "addb78235d16043eab8c94dbaea416aa2a726c74ce8d4fd9d333e8d28a97731b",
+      "code_lines": 128,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "mod_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Runs.lean": {
+      "code_sha256": "59a36bc2eb28ee8242eb4d6ab3f8c9824fc1b57c5f73098e67e30ba3e393f350",
+      "code_lines": 69,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "mod_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "mod_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Sanity.lean": {
+      "code_sha256": "299832096741989552293786757e8f85a29679b506b42ac132b9ae2a482e9ccc",
+      "code_lines": 133,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          71,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Verify.lean": {
+      "code_sha256": "4dc42b1cc49d9f0e5c2a9fdddc709b5b71c7c659a15dc14c22dcbf692ee4ed28",
+      "code_lines": 44,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "6ac5e8ae379faf8bd0e024d1155d2a2d1bef7e23e03fb3ba202d88ab2ea7429a",
+    "lakefile.toml": "32a219a1440ac858772d7fd8060e854d552034f07cc1046b7de53a7f83755fc8"
+  },
+  "allow_native_decide": false,
+  "fidelity_mode": true,
+  "audit": {
+    "ok": true,
+    "file": "audit.md"
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "EndsGame.Sanity.abk_exact_period_nonvacuous",
+      "EndsGame.Sanity.abk_length_bounds_nonvacuous",
+      "EndsGame.Sanity.abk_longest_attained_nonvacuous",
+      "EndsGame.Sanity.abk_longer_after_start_nonvacuous",
+      "EndsGame.Sanity.abk_second_shortest_attained_nonvacuous",
+      "EndsGame.Sanity.abk_swap_count_nonvacuous",
+      "EndsGame.Sanity.abk_orbits_disjoint_nonvacuous",
+      "EndsGame.Sanity.infinitely_many_loops_nonvacuous",
+      "EndsGame.Sanity.abk_generation_length_nonvacuous",
+      "EndsGame.Sanity.abk_generation_shape_nonvacuous",
+      "EndsGame.Sanity.abk_return_in_generation_31_nonvacuous",
+      "EndsGame.Sanity.genStart_thirty_nonvacuous",
+      "EndsGame.Sanity.loop_swap_balance_nonvacuous",
+      "EndsGame.Sanity.loop_period_dvd_five_nonvacuous",
+      "EndsGame.Sanity.distinct_periods_disjoint_orbits_nonvacuous",
+      "EndsGame.Sanity.exactPeriod_distinct_words_nonvacuous",
+      "EndsGame.Sanity.swap_adds_three_nonvacuous",
+      "EndsGame.Sanity.erase_removes_two_nonvacuous",
+      "EndsGame.Sanity.loop3940_lengths_nonvacuous",
+      "EndsGame.Sanity.abk_disjoint_loop3940_nonvacuous",
+      "EndsGame.Sanity.ab_length_bounds_nonvacuous",
+      "EndsGame.Sanity.blockA_step_one_off_loop3940_nonvacuous",
+      "EndsGame.Sanity.blockA_off_loop3940_nonvacuous",
+      "EndsGame.Sanity.blockA_not_periodic_nonvacuous",
+      "EndsGame.Sanity.word10_trace_nonvacuous",
+      "EndsGame.Sanity.census_vanish_nonvacuous",
+      "EndsGame.Sanity.census_longest_attained_nonvacuous",
+      "EndsGame.Sanity.ofBits_value",
+      "EndsGame.Sanity.ofBits_rejects",
+      "EndsGame.Sanity.step_swap_value",
+      "EndsGame.Sanity.step_rejects",
+      "EndsGame.Sanity.run_value",
+      "EndsGame.Sanity.run_rejects",
+      "EndsGame.Sanity.rep_value",
+      "EndsGame.Sanity.rep_rejects",
+      "EndsGame.Sanity.isSwapMove_value",
+      "EndsGame.Sanity.isSwapMove_rejects",
+      "EndsGame.Sanity.swapCount_value",
+      "EndsGame.Sanity.swapCount_rejects",
+      "EndsGame.Sanity.isExactPeriod_value",
+      "EndsGame.Sanity.isExactPeriod_rejects",
+      "EndsGame.Sanity.gameLength_value",
+      "EndsGame.Sanity.gameLength_rejects",
+      "EndsGame.Sanity.tstep_value",
+      "EndsGame.Sanity.tstep_rejects",
+      "EndsGame.Sanity.trun_value",
+      "EndsGame.Sanity.trun_rejects",
+      "EndsGame.Sanity.markOld_value",
+      "EndsGame.Sanity.markOld_rejects",
+      "EndsGame.Sanity.hasOld_value",
+      "EndsGame.Sanity.hasOld_rejects",
+      "EndsGame.Sanity.isGenerationLength_value",
+      "EndsGame.Sanity.isGenerationLength_rejects",
+      "EndsGame.Sanity.blockA_value",
+      "EndsGame.Sanity.blockA_rejects",
+      "EndsGame.Sanity.blockB_value",
+      "EndsGame.Sanity.blockB_rejects",
+      "EndsGame.Sanity.loopWord_value",
+      "EndsGame.Sanity.loopWord_rejects",
+      "EndsGame.Sanity.word10_value",
+      "EndsGame.Sanity.word10_rejects",
+      "EndsGame.Sanity.word1000_value",
+      "EndsGame.Sanity.word1000_rejects",
+      "EndsGame.Sanity.randomWord_value",
+      "EndsGame.Sanity.randomWord_rejects",
+      "EndsGame.Sanity.genConst_value",
+      "EndsGame.Sanity.genConst_rejects",
+      "EndsGame.Sanity.genSlope_value",
+      "EndsGame.Sanity.genSlope_rejects",
+      "EndsGame.Sanity.genBlockLength_value",
+      "EndsGame.Sanity.genBlockLength_rejects",
+      "EndsGame.Sanity.genCopiesAtThree_value",
+      "EndsGame.Sanity.genCopiesAtThree_rejects",
+      "EndsGame.Sanity.genCost_value",
+      "EndsGame.Sanity.genCost_rejects",
+      "EndsGame.Sanity.genStart_value",
+      "EndsGame.Sanity.genStart_rejects",
+      "EndsGame.Sanity.word10Trace_value",
+      "EndsGame.Sanity.word10Trace_rejects",
+      "EndsGame.Sanity.censusLongest_value",
+      "EndsGame.Sanity.censusLongest_rejects",
+      "EndsGame.Sanity.censusLongestWord_value",
+      "EndsGame.Sanity.censusLongestWord_rejects"
+    ],
+    "nonvacuous_witnesses": 27,
+    "positive_tests": 28,
+    "negative_tests": 28,
+    "errors": []
+  },
+  "blind_spec": null
+}

@@ -1,0 +1,156 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Ends Game on Binary Words: An Infinite Family of Loops of Exact Period 3940 + 3560k"
+  description: >-
+    On finite binary words, one move of the ends game erases both end bits when they are
+    equal (turning a 1-bit word into the empty word) and otherwise complements every bit
+    and appends 011 on the right. This pure Lean 4 formalization proves that explicit
+    binary blocks A (48 bits) and B (52 bits) generate infinitely many pairwise disjoint
+    periodic orbits: for every k >= 1, A B^k has exact period 3940 + 3560k, word lengths in
+    [48 + 52k, 114 + 88k] attaining both bounds and the strict interior minimum 49 + 52k,
+    and 1576 + 1424k swap-and-add moves per turn. It also establishes the 30-generation
+    symbolic law for k >= 3, universal loop balance 5 * swaps = 2 * period (so 5 divides
+    every nonempty loop period), refutation of the single 3940-loop claim, exact traces for
+    sample vanishing words, and an exhaustive vanishing census up to length 10. Companion
+    page and verification archive: https://mathdiscoveries.org/results/ends-game
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "cs.FL"]
+  msc2020: ["68R15", "05A05", "37B15", "68Q42"]
+
+sources:
+  - title: "The Ends Game on Binary Words: An Infinite Family of Loops of Exact Period 3940 + 3560k"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/ends-game"
+    type: paper
+    location: "https://mathdiscoveries.org/results/ends-game"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion write-up and verification archive. It states and proves the compared results of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "Pure Lean 4 formalization (zero Mathlib dependency, zero sorry, zero native_decide, standard axioms only). Exposes all 42 compared theorems covering the A B^k infinite loop family, 30-generation symbolic transition law, general loop balance, 3940-loop and single-loop refutation, vanishing traces, and length <= 10 census."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud VM"
+      prompting_notes: "Goal-directed mathematical discovery and pure-kernel Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: "Checked via EndsGame/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent kernel verification is recorded in Palomar's mechanical verification report. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "EndsGame"
+  theorems:
+    - name: "abk_exact_period"
+      informal: "For every k >= 1, A B^k lies on a loop of exact period 3940 + 3560k."
+    - name: "abk_length_bounds"
+      informal: "Every word on the loop of A B^k (k >= 1) has length between 48 + 52k and 114 + 88k."
+    - name: "abk_longest_attained"
+      informal: "For every k >= 1, a word of length 114 + 88k is attained on the loop of A B^k."
+    - name: "abk_longer_after_start"
+      informal: "For every k >= 1, every word strictly between start and first return on the A B^k loop has length at least 49 + 52k."
+    - name: "abk_second_shortest_attained"
+      informal: "For every k >= 1, a word of length 49 + 52k is attained strictly inside one turn of the A B^k loop."
+    - name: "abk_swap_count"
+      informal: "For every k >= 1, one full turn of the A B^k loop has exactly 1576 + 1424k swap-and-add moves."
+    - name: "abk_orbits_disjoint"
+      informal: "For distinct k, k' >= 1, the orbits of A B^k and A B^{k'} share no word."
+    - name: "infinitely_many_loops"
+      informal: "For every n, there exists a binary word on a loop of exact period strictly greater than n (infinitely many distinct loops)."
+    - name: "abk_generation_length"
+      informal: "For every k = m + 3 >= 3 and 0 <= g < 30, generation g + 1 of A B^k lasts exactly c_g + s_g k moves."
+    - name: "abk_generation_shape"
+      informal: "For each 0 <= g < 30, the start word of generation g + 1 of A B^{m+3} has symbolic form X Y^{m + a_g} Z with fixed X, Y, Z and |Y| = genBlockLength[g]."
+    - name: "abk_return_in_generation_31"
+      informal: "For every k = m + 3 >= 3, 95 moves into generation 31 the word returns to A B^k while original letters of generation 31 remain present."
+    - name: "genStart_thirty"
+      informal: "The 30 full generations of A B^k total exactly 3845 + 3560k moves."
+    - name: "loop_swap_balance"
+      informal: "On any loop of period p through a nonempty word w, 5 * swapCount p w = 2 * p."
+    - name: "loop_period_dvd_five"
+      informal: "Every loop through a nonempty word has period divisible by 5."
+    - name: "distinct_periods_disjoint_orbits"
+      informal: "Periodic words with distinct exact periods have disjoint orbits."
+    - name: "exactPeriod_distinct_words"
+      informal: "All p words visited in one turn of a loop of exact period p are pairwise distinct."
+    - name: "swap_adds_three"
+      informal: "A swap-and-add move on a word of length >= 2 increases its length by 3."
+    - name: "erase_removes_two"
+      informal: "An erase move on a word of length >= 2 decreases its length by 2."
+    - name: "loop3940_exact_period"
+      informal: "The 49-bit word loopWord lies on a loop of exact period 3940."
+    - name: "loop3940_lengths"
+      informal: "Every word on the 3940-loop has length between 49 and 114."
+    - name: "loop3940_longest_attained"
+      informal: "A word of length 114 occurs on the 3940-loop."
+    - name: "loop3940_swap_count"
+      informal: "One full turn of the 3940-loop contains 1576 swap-and-add moves."
+    - name: "abk_disjoint_loop3940"
+      informal: "For every k >= 1, the loop of A B^k shares no word with the 3940-loop."
+    - name: "ab_exact_period"
+      informal: "The 100-bit word A B lies on a loop of exact period 7500."
+    - name: "ab_length_bounds"
+      informal: "Every word on the A B loop has length between 100 and 202."
+    - name: "ab_swap_count"
+      informal: "One full turn of the A B loop contains 3000 swap-and-add moves."
+    - name: "single_loop_claim_false"
+      informal: "Not every binary word vanishes or enters the 3940-loop (refuted by A B)."
+    - name: "blockA_enters_loop3940"
+      informal: "Two moves after A, the word equals move 3430 from loopWord on the 3940-loop."
+    - name: "blockA_step_one_off_loop3940"
+      informal: "One move after A, the word is not yet on the 3940-loop."
+    - name: "blockA_off_loop3940"
+      informal: "The 48-bit word A itself is not on the 3940-loop."
+    - name: "blockA_not_periodic"
+      informal: "The word A lies on no periodic orbit."
+    - name: "word10_trace"
+      informal: "The exact 27-row trace (moves 0 through 26) starting from 10."
+    - name: "word10_game_length"
+      informal: "The game from 10 vanishes after exactly 26 moves."
+    - name: "word10_swap_count"
+      informal: "The 26-move game from 10 contains exactly 10 swap-and-add moves."
+    - name: "word10_peak"
+      informal: "The game from 10 attains maximum word length 14."
+    - name: "word10_generations"
+      informal: "The four generations of 10 last 5, 12, 7, and 2 moves (ending at moves 5, 17, 24, and 26)."
+    - name: "word1000_game_length"
+      informal: "The game from 1000 vanishes after exactly 315 moves."
+    - name: "word1000_peak"
+      informal: "The game from 1000 attains maximum word length 34."
+    - name: "randomWord_game_length"
+      informal: "The game from the seed-1 100-bit sample word vanishes after exactly 17440 moves."
+    - name: "randomWord_peak"
+      informal: "The game from the seed-1 100-bit sample word attains maximum word length 157."
+    - name: "census_vanish"
+      informal: "Every binary word of length L <= 10 vanishes within at most censusLongest[L] moves."
+    - name: "census_longest_attained"
+      informal: "For every L <= 10, the table witness word has length L and vanishes after exactly censusLongest[L] moves."
