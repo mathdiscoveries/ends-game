@@ -29,12 +29,12 @@ sources:
   - title: "The Ends Game on Binary Words: An Infinite Family of Loops of Exact Period 3940 + 3560k"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/ends-game"
+    id: "https://doi.org/10.5281/zenodo.24743432"
     type: paper
-    location: "https://mathdiscoveries.org/results/ends-game"
+    location: "https://doi.org/10.5281/zenodo.24743432"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion write-up and verification archive. It states and proves the compared results of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion write-up and verification archive. It states and proves the compared results of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/ends-game."
 
 related_formalizations: []
 
