@@ -35,6 +35,15 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion write-up and verification archive. It states and proves the compared results of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/ends-game."
+  - title: "Formal reductions of the general combinatorial decision problem"
+    authors:
+      - "E. L. Post"
+    id: "https://doi.org/10.2307/2371809"
+    type: paper
+    location: "Amer. J. Math. 65 (1943), no. 2, 197–215"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Historical origin of Post tag systems (1920s) formalized in 1943."
 
 related_formalizations: []
 

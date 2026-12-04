@@ -30,6 +30,11 @@
       "identifier": "https://mathdiscoveries.org/results/ends-game",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "10.2307/2371809",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."
