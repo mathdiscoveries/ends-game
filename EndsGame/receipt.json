@@ -1,10 +1,7 @@
 {
   "status": "PASS",
-  "mode": "full_kernel_build",
-  "pure_init_fast_path": true,
   "verify_file": "EndsGame/Verify.lean",
-  "declarations_verified": 42,
-  "axioms_stdout_sha256": "99c8319770694b97e2fa37776e581fe40065a705d93842d4a434805a799fe9d7",
+  "print_axioms_statements": 231,
   "kernel_bound": true,
   "spec_footguns": [],
   "fidelity": {
@@ -22,14 +19,1393 @@
       "different": 0,
       "unformalized": 0
     },
-    "g11_summary": "42 of 42 claims exact in Lean",
-    "auditors_count": 1,
     "errors": []
   },
-  "fidelity_evidence_sha256": "ae5cb5b7c4e25213b1924359acd06338ed2135e568d43f115eb72cf11c00cf43",
+  "target": "EndsGame",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "EndsGame/Sanity.lean",
+  "source_files": 22,
+  "sources_sha256": "64e78c8d40088e4071856b27a30c68cf4c5d28bbc998d591168f0d11c4eb60e3",
+  "per_file_sha256": {
+    "EndsGame.lean": "b57a6466d97bad388a6299e51a4c176bf68e314b5f6d059603bddbda6ebe46f9",
+    "EndsGame/Basic.lean": "23d5dd8bc4fdbd94bae98f2cc7671eaeae8b0bbd2cb7fd6462df1e96fc6e863b",
+    "EndsGame/Census.lean": "f7cf1e345790c1074e1880bfad2a5af76eabcda7c722135732f7c6d61ac92d2c",
+    "EndsGame/Census10A.lean": "9f5a1940787ac81728d386a70f64137ded42b6d3ea35bd903299dece9f5c86b5",
+    "EndsGame/Census10B.lean": "bc1f2dffb185170093846e5500960527f46d1738cb0979686f35858e0620fe91",
+    "EndsGame/Census10C.lean": "21703233a25fa3eb6d6f256444570eb1794f6a6db38db24db5b59120bbe1ea9c",
+    "EndsGame/Census10D.lean": "e874cc7e08fb8161bd52e5e039ef2a4abe0cac9844373d08f1685cca220157e8",
+    "EndsGame/Census9A.lean": "5bf807d1c8eec84bcc7d0f64139a9ad8a106dac36b77e30e87b254483d9f0cf1",
+    "EndsGame/Census9B.lean": "938dbd65e15a532a8e32d81c4962304f06796d92dd3f29d4581d61fda2c8a553",
+    "EndsGame/CensusLow.lean": "db93f6d2734721c634af0168714a54eac6d22412da5488ced89e616a60e2818c",
+    "EndsGame/CensusPacked.lean": "2dc7f3cb6bb925fdd785afeb9556e277abeeb8a270480576c6f436db83c2a39b",
+    "EndsGame/CensusWindow.lean": "d6c1cf7070a85a1b1f387a60079467ad5fb54758d5a3347fe06bf7ff64c28813",
+    "EndsGame/Cert.lean": "9d6e79f6e73765a1d6855709f9b694232542eab03fe2c37d24854729d81a5f8c",
+    "EndsGame/CertData.lean": "999e691da8b5cf88c9d2844389b8203ca7831015ae5a346de09b9d6387866451",
+    "EndsGame/Chain.lean": "f0b52b6b5a37847763c46908f98c81bd7b918b84883cb16722aaa1d59788d8ac",
+    "EndsGame/Defs.lean": "49575007c4a44b476c9239bf0e7d1ce49cf04b71a307d61106a83e91da880ba5",
+    "EndsGame/Fast.lean": "c8921b6ea02cc0c9eea14cb922e870fff03f939fb7b06b4e2cafe90cf19ed5bd",
+    "EndsGame/Machine.lean": "d94a894189ee2b49eb2f0ebca33c731b01b4af66c903efcdd6dc8cbff4ac60f0",
+    "EndsGame/Periodic.lean": "426c4eba4e821fd9bcaa9169feef6cacbe3de9e292e9b901f4207a9a04372c4e",
+    "EndsGame/Runs.lean": "c1084fbcf9ee12dde6ade9bffb439c50e784380e35a021ebfeccb2e5456d000f",
+    "EndsGame/Sanity.lean": "51b69425006eeed6ab9761f304902d598c21037604916a891b82650d55f26317",
+    "EndsGame/Verify.lean": "c2a7ba338e98399342433d10f2759e1a5006ddcd9a8d8ce5eb278311386286ce"
+  },
+  "inputs_sha256": {
+    "EndsGame/Verify.lean": "c2a7ba338e98399342433d10f2759e1a5006ddcd9a8d8ce5eb278311386286ce",
+    "EndsGame.lean": "b57a6466d97bad388a6299e51a4c176bf68e314b5f6d059603bddbda6ebe46f9",
+    "EndsGame/Basic.lean": "23d5dd8bc4fdbd94bae98f2cc7671eaeae8b0bbd2cb7fd6462df1e96fc6e863b",
+    "EndsGame/Census.lean": "f7cf1e345790c1074e1880bfad2a5af76eabcda7c722135732f7c6d61ac92d2c",
+    "EndsGame/Census10A.lean": "9f5a1940787ac81728d386a70f64137ded42b6d3ea35bd903299dece9f5c86b5",
+    "EndsGame/Census10B.lean": "bc1f2dffb185170093846e5500960527f46d1738cb0979686f35858e0620fe91",
+    "EndsGame/Census10C.lean": "21703233a25fa3eb6d6f256444570eb1794f6a6db38db24db5b59120bbe1ea9c",
+    "EndsGame/Census10D.lean": "e874cc7e08fb8161bd52e5e039ef2a4abe0cac9844373d08f1685cca220157e8",
+    "EndsGame/Census9A.lean": "5bf807d1c8eec84bcc7d0f64139a9ad8a106dac36b77e30e87b254483d9f0cf1",
+    "EndsGame/Census9B.lean": "938dbd65e15a532a8e32d81c4962304f06796d92dd3f29d4581d61fda2c8a553",
+    "EndsGame/CensusLow.lean": "db93f6d2734721c634af0168714a54eac6d22412da5488ced89e616a60e2818c",
+    "EndsGame/CensusPacked.lean": "2dc7f3cb6bb925fdd785afeb9556e277abeeb8a270480576c6f436db83c2a39b",
+    "EndsGame/CensusWindow.lean": "d6c1cf7070a85a1b1f387a60079467ad5fb54758d5a3347fe06bf7ff64c28813",
+    "EndsGame/Cert.lean": "9d6e79f6e73765a1d6855709f9b694232542eab03fe2c37d24854729d81a5f8c",
+    "EndsGame/CertData.lean": "999e691da8b5cf88c9d2844389b8203ca7831015ae5a346de09b9d6387866451",
+    "EndsGame/Chain.lean": "f0b52b6b5a37847763c46908f98c81bd7b918b84883cb16722aaa1d59788d8ac",
+    "EndsGame/Defs.lean": "49575007c4a44b476c9239bf0e7d1ce49cf04b71a307d61106a83e91da880ba5",
+    "EndsGame/Fast.lean": "c8921b6ea02cc0c9eea14cb922e870fff03f939fb7b06b4e2cafe90cf19ed5bd",
+    "EndsGame/Machine.lean": "d94a894189ee2b49eb2f0ebca33c731b01b4af66c903efcdd6dc8cbff4ac60f0",
+    "EndsGame/Periodic.lean": "426c4eba4e821fd9bcaa9169feef6cacbe3de9e292e9b901f4207a9a04372c4e",
+    "EndsGame/Runs.lean": "c1084fbcf9ee12dde6ade9bffb439c50e784380e35a021ebfeccb2e5456d000f",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "6ac5e8ae379faf8bd0e024d1155d2a2d1bef7e23e03fb3ba202d88ab2ea7429a"
+  },
+  "per_file_code_signatures": {
+    "EndsGame.lean": {
+      "code_sha256": "fd7245ac3216cf69b969fb3472e7db243d91ef3ae1645fa34563aeff31d29e0b",
+      "code_lines": 11,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Basic.lean": {
+      "code_sha256": "c1efca32fbfe7a0150512133c7efb907294c0da00ea8dfd4dc3ab1507590d978",
+      "code_lines": 524,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          69,
+          false,
+          "mod_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          236,
+          false,
+          "mod_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          319,
+          false,
+          "decl_doc"
+        ],
+        [
+          323,
+          false,
+          "decl_doc"
+        ],
+        [
+          326,
+          false,
+          "decl_doc"
+        ],
+        [
+          328,
+          false,
+          "mod_doc"
+        ],
+        [
+          328,
+          false,
+          "decl_doc"
+        ],
+        [
+          333,
+          false,
+          "decl_doc"
+        ],
+        [
+          340,
+          false,
+          "decl_doc"
+        ],
+        [
+          347,
+          false,
+          "decl_doc"
+        ],
+        [
+          349,
+          false,
+          "mod_doc"
+        ],
+        [
+          349,
+          false,
+          "decl_doc"
+        ],
+        [
+          352,
+          false,
+          "decl_doc"
+        ],
+        [
+          355,
+          false,
+          "decl_doc"
+        ],
+        [
+          359,
+          false,
+          "decl_doc"
+        ],
+        [
+          362,
+          false,
+          "decl_doc"
+        ],
+        [
+          368,
+          false,
+          "decl_doc"
+        ],
+        [
+          374,
+          false,
+          "mod_doc"
+        ],
+        [
+          380,
+          false,
+          "decl_doc"
+        ],
+        [
+          384,
+          false,
+          "decl_doc"
+        ],
+        [
+          393,
+          false,
+          "decl_doc"
+        ],
+        [
+          403,
+          false,
+          "decl_doc"
+        ],
+        [
+          411,
+          false,
+          "decl_doc"
+        ],
+        [
+          414,
+          false,
+          "decl_doc"
+        ],
+        [
+          418,
+          false,
+          "decl_doc"
+        ],
+        [
+          423,
+          false,
+          "decl_doc"
+        ],
+        [
+          427,
+          false,
+          "decl_doc"
+        ],
+        [
+          437,
+          false,
+          "decl_doc"
+        ],
+        [
+          441,
+          false,
+          "decl_doc"
+        ],
+        [
+          448,
+          false,
+          "decl_doc"
+        ],
+        [
+          453,
+          false,
+          "decl_doc"
+        ],
+        [
+          459,
+          false,
+          "mod_doc"
+        ],
+        [
+          459,
+          false,
+          "decl_doc"
+        ],
+        [
+          462,
+          false,
+          "decl_doc"
+        ],
+        [
+          463,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          472,
+          false,
+          "decl_doc"
+        ],
+        [
+          476,
+          false,
+          "decl_doc"
+        ],
+        [
+          479,
+          false,
+          "decl_doc"
+        ],
+        [
+          488,
+          false,
+          "decl_doc"
+        ],
+        [
+          491,
+          false,
+          "decl_doc"
+        ],
+        [
+          500,
+          false,
+          "mod_doc"
+        ],
+        [
+          500,
+          false,
+          "decl_doc"
+        ],
+        [
+          509,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Census.lean": {
+      "code_sha256": "dc18dee3a9ae25b25259bbab252b3940f20f8ebe49d5757fbac71aedbe7edbdf",
+      "code_lines": 75,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Census10A.lean": {
+      "code_sha256": "d1f069263265a4e00daf8e28d0e94d633b417f28fb670eb154f4ec9c8c3a7c03",
+      "code_lines": 6,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Census10B.lean": {
+      "code_sha256": "7cc5f687fea56af3bb7e6181767ab7f1dc866d0580bf0ff4b4e4187af1e9cde6",
+      "code_lines": 6,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Census10C.lean": {
+      "code_sha256": "00fc3175f49ccb652e578b3fb8f2f380f0fa529e23dd36f4e8899e0e34e18521",
+      "code_lines": 6,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Census10D.lean": {
+      "code_sha256": "107c905419b9ca90c8a1e473d3def068089301b12a882dc43521910949e45727",
+      "code_lines": 6,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Census9A.lean": {
+      "code_sha256": "6cb9ad684b6a9ef368f8ee6a8c00fb378a6c3a0cdfb79210747892e0db2881a4",
+      "code_lines": 6,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Census9B.lean": {
+      "code_sha256": "b94604f792a29021d28d148176332099bfed6f277b98e7ab82dedabb86026c0d",
+      "code_lines": 6,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/CensusLow.lean": {
+      "code_sha256": "c11fca0dfded157eebfaf26e6625bc66c9a5ca093f7427630f569728d37d3a20",
+      "code_lines": 10,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/CensusPacked.lean": {
+      "code_sha256": "0c1c99ac61c2daf16fe60a3669b9ea91b288c9da021d9b752ed68338a1a570d9",
+      "code_lines": 91,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/CensusWindow.lean": {
+      "code_sha256": "c6b9b4eb9d6ee52af286997354a32c357c4b039797d76d659073e3b20f462270",
+      "code_lines": 15,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Cert.lean": {
+      "code_sha256": "c136786114a10d1912d41e6d8466bbe42679bbf24321954fab4c782aef31719c",
+      "code_lines": 61,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/CertData.lean": {
+      "code_sha256": "1c4d4a39baccf1e5233f163c5e8cc1245210ac2dce9449286e78fc461e0c1b7b",
+      "code_lines": 132,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Chain.lean": {
+      "code_sha256": "37d1268069b56f3e8c1aa7dbd4446b2fe5377c6f9f5267f1c3f135ec9a59c547",
+      "code_lines": 374,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "mod_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "mod_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "mod_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Defs.lean": {
+      "code_sha256": "0cadc2fab4c31aea63b14b1c782d8575582334c492170c0d00cce3b35bcd9d65",
+      "code_lines": 86,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Fast.lean": {
+      "code_sha256": "9df95f912b905843a33b0c19e6b625618f712dd00c41e4a56e757f81b8c0f751",
+      "code_lines": 255,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "mod_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "mod_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Machine.lean": {
+      "code_sha256": "1505c33c0cfbd3f030ce077ffe827815c808e57b9323d4f58800a4005e838c79",
+      "code_lines": 484,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          59,
+          false,
+          "mod_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "mod_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "mod_doc"
+        ],
+        [
+          301,
+          false,
+          "mod_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          304,
+          false,
+          "decl_doc"
+        ],
+        [
+          319,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          327,
+          false,
+          "decl_doc"
+        ],
+        [
+          426,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Periodic.lean": {
+      "code_sha256": "addb78235d16043eab8c94dbaea416aa2a726c74ce8d4fd9d333e8d28a97731b",
+      "code_lines": 128,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "mod_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Runs.lean": {
+      "code_sha256": "59a36bc2eb28ee8242eb4d6ab3f8c9824fc1b57c5f73098e67e30ba3e393f350",
+      "code_lines": 69,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "mod_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "mod_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Sanity.lean": {
+      "code_sha256": "299832096741989552293786757e8f85a29679b506b42ac132b9ae2a482e9ccc",
+      "code_lines": 133,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          71,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EndsGame/Verify.lean": {
+      "code_sha256": "0e436016e59f32540cfdfda54dafc0771e4f64fc3dc6713898b5b82d836d5eed",
+      "code_lines": 233,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "6ac5e8ae379faf8bd0e024d1155d2a2d1bef7e23e03fb3ba202d88ab2ea7429a",
+    "lakefile.toml": "32a219a1440ac858772d7fd8060e854d552034f07cc1046b7de53a7f83755fc8"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "EndsGame.Sanity.abk_exact_period_nonvacuous",
+      "EndsGame.Sanity.abk_length_bounds_nonvacuous",
+      "EndsGame.Sanity.abk_longest_attained_nonvacuous",
+      "EndsGame.Sanity.abk_longer_after_start_nonvacuous",
+      "EndsGame.Sanity.abk_second_shortest_attained_nonvacuous",
+      "EndsGame.Sanity.abk_swap_count_nonvacuous",
+      "EndsGame.Sanity.abk_orbits_disjoint_nonvacuous",
+      "EndsGame.Sanity.infinitely_many_loops_nonvacuous",
+      "EndsGame.Sanity.abk_generation_length_nonvacuous",
+      "EndsGame.Sanity.abk_generation_shape_nonvacuous",
+      "EndsGame.Sanity.abk_return_in_generation_31_nonvacuous",
+      "EndsGame.Sanity.genStart_thirty_nonvacuous",
+      "EndsGame.Sanity.loop_swap_balance_nonvacuous",
+      "EndsGame.Sanity.loop_period_dvd_five_nonvacuous",
+      "EndsGame.Sanity.distinct_periods_disjoint_orbits_nonvacuous",
+      "EndsGame.Sanity.exactPeriod_distinct_words_nonvacuous",
+      "EndsGame.Sanity.swap_adds_three_nonvacuous",
+      "EndsGame.Sanity.erase_removes_two_nonvacuous",
+      "EndsGame.Sanity.loop3940_lengths_nonvacuous",
+      "EndsGame.Sanity.abk_disjoint_loop3940_nonvacuous",
+      "EndsGame.Sanity.ab_length_bounds_nonvacuous",
+      "EndsGame.Sanity.blockA_step_one_off_loop3940_nonvacuous",
+      "EndsGame.Sanity.blockA_off_loop3940_nonvacuous",
+      "EndsGame.Sanity.blockA_not_periodic_nonvacuous",
+      "EndsGame.Sanity.word10_trace_nonvacuous",
+      "EndsGame.Sanity.census_vanish_nonvacuous",
+      "EndsGame.Sanity.census_longest_attained_nonvacuous",
+      "EndsGame.Sanity.ofBits_value",
+      "EndsGame.Sanity.ofBits_rejects",
+      "EndsGame.Sanity.step_swap_value",
+      "EndsGame.Sanity.step_rejects",
+      "EndsGame.Sanity.run_value",
+      "EndsGame.Sanity.run_rejects",
+      "EndsGame.Sanity.rep_value",
+      "EndsGame.Sanity.rep_rejects",
+      "EndsGame.Sanity.isSwapMove_value",
+      "EndsGame.Sanity.isSwapMove_rejects",
+      "EndsGame.Sanity.swapCount_value",
+      "EndsGame.Sanity.swapCount_rejects",
+      "EndsGame.Sanity.isExactPeriod_value",
+      "EndsGame.Sanity.isExactPeriod_rejects",
+      "EndsGame.Sanity.gameLength_value",
+      "EndsGame.Sanity.gameLength_rejects",
+      "EndsGame.Sanity.tstep_value",
+      "EndsGame.Sanity.tstep_rejects",
+      "EndsGame.Sanity.trun_value",
+      "EndsGame.Sanity.trun_rejects",
+      "EndsGame.Sanity.markOld_value",
+      "EndsGame.Sanity.markOld_rejects",
+      "EndsGame.Sanity.hasOld_value",
+      "EndsGame.Sanity.hasOld_rejects",
+      "EndsGame.Sanity.isGenerationLength_value",
+      "EndsGame.Sanity.isGenerationLength_rejects",
+      "EndsGame.Sanity.blockA_value",
+      "EndsGame.Sanity.blockA_rejects",
+      "EndsGame.Sanity.blockB_value",
+      "EndsGame.Sanity.blockB_rejects",
+      "EndsGame.Sanity.loopWord_value",
+      "EndsGame.Sanity.loopWord_rejects",
+      "EndsGame.Sanity.word10_value",
+      "EndsGame.Sanity.word10_rejects",
+      "EndsGame.Sanity.word1000_value",
+      "EndsGame.Sanity.word1000_rejects",
+      "EndsGame.Sanity.randomWord_value",
+      "EndsGame.Sanity.randomWord_rejects",
+      "EndsGame.Sanity.genConst_value",
+      "EndsGame.Sanity.genConst_rejects",
+      "EndsGame.Sanity.genSlope_value",
+      "EndsGame.Sanity.genSlope_rejects",
+      "EndsGame.Sanity.genBlockLength_value",
+      "EndsGame.Sanity.genBlockLength_rejects",
+      "EndsGame.Sanity.genCopiesAtThree_value",
+      "EndsGame.Sanity.genCopiesAtThree_rejects",
+      "EndsGame.Sanity.genCost_value",
+      "EndsGame.Sanity.genCost_rejects",
+      "EndsGame.Sanity.genStart_value",
+      "EndsGame.Sanity.genStart_rejects",
+      "EndsGame.Sanity.word10Trace_value",
+      "EndsGame.Sanity.word10Trace_rejects",
+      "EndsGame.Sanity.censusLongest_value",
+      "EndsGame.Sanity.censusLongest_rejects",
+      "EndsGame.Sanity.censusLongestWord_value",
+      "EndsGame.Sanity.censusLongestWord_rejects"
+    ],
+    "nonvacuous_witnesses": 27,
+    "positive_tests": 28,
+    "negative_tests": 28,
+    "errors": []
+  },
+  "declarations_verified": 231,
+  "axioms_stdout_sha256": "e418c76458695bb6e290734da7bb94462c67d07e15c2354c2dfe74b9620f13a4",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
+      "EndsGame.exactPeriod_of_shorter": "∀ (w : List Bool) (p : Nat),   instLTNat.lt 0 p →     Eq (EndsGame.run p w) w →       (∀ (m : Nat), instLTNat.lt 0 m → instLTNat.lt m p → instLTNat.lt w.length (EndsGame.run m w).length) →         EndsGame.IsExactPeriod w p",
+      "EndsGame.exactPeriod_unique": "∀ (w : List Bool) (p q : Nat), EndsGame.IsExactPeriod w p → EndsGame.IsExactPeriod w q → Eq p q",
+      "EndsGame.form_eq": "∀ (F G : EndsGame.Form), EndsGame.FormEq F G → Eq F G",
+      "EndsGame.isSwap_cons_eq": "∀ (a : Bool) (rest : List Bool), Eq a (rest.getLastD a) → Eq (EndsGame.isSwapMove (List.cons a rest)) Bool.false",
+      "EndsGame.isSwap_cons_ne": "∀ (a : Bool) (rest : List Bool), Not (Eq a (rest.getLastD a)) → Eq (EndsGame.isSwapMove (List.cons a rest)) Bool.true",
+      "EndsGame.rep_succ": "∀ {α : Type} (u : List α) (k : Nat),   Eq (EndsGame.rep u (instHAdd.hAdd k 1)) (instHAppendOfAppend.hAppend u (EndsGame.rep u k))",
+      "EndsGame.rep_zero": "∀ {α : Type} (u : List α), Eq (EndsGame.rep u 0) List.nil",
+      "EndsGame.run_add": "∀ (m n : Nat) (w : List Bool), Eq (EndsGame.run (instHAdd.hAdd m n) w) (EndsGame.run n (EndsGame.run m w))",
+      "EndsGame.run_comm": "∀ (m n : Nat) (w : List Bool), Eq (EndsGame.run m (EndsGame.run n w)) (EndsGame.run n (EndsGame.run m w))",
+      "EndsGame.run_mul_period": "∀ (w : List Bool) (p : Nat), Eq (EndsGame.run p w) w → ∀ (j : Nat), Eq (EndsGame.run (instHMul.hMul p j) w) w",
+      "EndsGame.run_nil": "∀ (n : Nat), Eq (EndsGame.run n List.nil) List.nil",
+      "EndsGame.run_succ": "∀ (n : Nat) (w : List Bool), Eq (EndsGame.run (instHAdd.hAdd n 1) w) (EndsGame.run n (EndsGame.step w))",
+      "EndsGame.run_zero": "∀ (w : List Bool), Eq (EndsGame.run 0 w) w",
+      "EndsGame.step_cons_eq": "∀ (a : Bool) (rest : List Bool), Eq a (rest.getLastD a) → Eq (EndsGame.step (List.cons a rest)) rest.dropLast",
+      "EndsGame.step_cons_ne": "∀ (a : Bool) (rest : List Bool),   Not (Eq a (rest.getLastD a)) →     Eq (EndsGame.step (List.cons a rest))       (instHAppendOfAppend.hAppend (List.map (fun x => x.not) (List.cons a rest))         (List.cons Bool.false (List.cons Bool.true (List.cons Bool.true List.nil))))",
+      "EndsGame.step_nil": "Eq (EndsGame.step List.nil) List.nil",
+      "EndsGame.trun_add": "∀ (m n : Nat) (w : List (Prod Bool Bool)),   Eq (EndsGame.trun (instHAdd.hAdd m n) w) (EndsGame.trun n (EndsGame.trun m w))",
+      "EndsGame.trun_succ": "∀ (n : Nat) (w : List (Prod Bool Bool)), Eq (EndsGame.trun (instHAdd.hAdd n 1) w) (EndsGame.trun n (EndsGame.tstep w))",
       "EndsGame.abk_exact_period": "∀ (k : Nat),   instLENat.le 1 k →     EndsGame.IsExactPeriod (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB k))       (instHAdd.hAdd 3940 (instHMul.hMul 3560 k))",
       "EndsGame.abk_length_bounds": "∀ (k : Nat),   instLENat.le 1 k →     ∀ (t : Nat),       And         (instLENat.le (instHAdd.hAdd 48 (instHMul.hMul 52 k))           (EndsGame.run t (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB k))).length)         (instLENat.le           (EndsGame.run t (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB k))).length           (instHAdd.hAdd 114 (instHMul.hMul 88 k)))",
       "EndsGame.abk_longest_attained": "∀ (k : Nat),   instLENat.le 1 k →     Exists fun t =>       And (instLTNat.lt t (instHAdd.hAdd 3940 (instHMul.hMul 3560 k)))         (Eq (EndsGame.run t (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB k))).length           (instHAdd.hAdd 114 (instHMul.hMul 88 k)))",
@@ -71,53 +1447,354 @@
       "EndsGame.randomWord_game_length": "EndsGame.GameLength EndsGame.randomWord 17440",
       "EndsGame.randomWord_peak": "And (∀ (t : Nat), instLENat.le (EndsGame.run t EndsGame.randomWord).length 157)   (Exists fun t => Eq (EndsGame.run t EndsGame.randomWord).length 157)",
       "EndsGame.census_vanish": "∀ (w : List Bool),   instLENat.le w.length 10 →     Exists fun n => And (instLENat.le n (EndsGame.censusLongest.getD w.length 0)) (EndsGame.GameLength w n)",
-      "EndsGame.census_longest_attained": "∀ (L : Nat),   instLENat.le L 10 →     And (Eq (EndsGame.censusLongestWord.getD L List.nil).length L)       (EndsGame.GameLength (EndsGame.censusLongestWord.getD L List.nil) (EndsGame.censusLongest.getD L 0))"
+      "EndsGame.census_longest_attained": "∀ (L : Nat),   instLENat.le L 10 →     And (Eq (EndsGame.censusLongestWord.getD L List.nil).length L)       (EndsGame.GameLength (EndsGame.censusLongestWord.getD L List.nil) (EndsGame.censusLongest.getD L 0))",
+      "EndsGame.CensusWindow.join": "∀ {L offset n m : Nat},   EndsGame.CensusWindow L offset n →     EndsGame.CensusWindow L (instHAdd.hAdd offset n) m → EndsGame.CensusWindow L offset (instHAdd.hAdd n m)",
+      "EndsGame.Seg.trans": "∀ {w w' w'' : List Bool} {n m lo hi : Nat},   EndsGame.Seg w n w' lo hi → EndsGame.Seg w' m w'' lo hi → EndsGame.Seg w (instHAdd.hAdd n m) w'' lo hi",
+      "EndsGame.abFacts": "∀ (k : Nat), instLENat.le 1 k → EndsGame.ABFacts k",
+      "EndsGame.abFacts_big": "∀ (N : Nat), EndsGame.ABFacts (instHAdd.hAdd N 3)",
+      "EndsGame.abFacts_one": "EndsGame.ABFacts 1",
+      "EndsGame.abFacts_two": "EndsGame.ABFacts 2",
+      "EndsGame.ab_length": "∀ (k : Nat),   Eq (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB k)).length     (instHAdd.hAdd 48 (instHMul.hMul 52 k))",
+      "EndsGame.ab_ne_nil": "∀ (k : Nat), Ne (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB k)) List.nil",
+      "EndsGame.ab_word": "∀ (N : Nat),   Eq (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB (instHAdd.hAdd N 3)))     ((EndsGame.formAt 0).word N)",
+      "EndsGame.abk_big": "∀ (N : Nat),   And     (Eq       (EndsGame.run (instHAdd.hAdd 3940 (instHMul.hMul 3560 (instHAdd.hAdd N 3)))         (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB (instHAdd.hAdd N 3))))       (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB (instHAdd.hAdd N 3))))     (∀ (t : Nat),       instLENat.le 1 t →         instLTNat.lt t (instHAdd.hAdd 3940 (instHMul.hMul 3560 (instHAdd.hAdd N 3))) →           And             (instLENat.le (instHAdd.hAdd 205 (instHMul.hMul 52 N))               (EndsGame.run t                   (instHAppendOfAppend.hAppend EndsGame.blockA                     (EndsGame.rep EndsGame.blockB (instHAdd.hAdd N 3)))).length)             (instLENat.le               (EndsGame.run t                   (instHAppendOfAppend.hAppend EndsGame.blockA                     (EndsGame.rep EndsGame.blockB (instHAdd.hAdd N 3)))).length               (instHAdd.hAdd 378 (instHMul.hMul 88 N))))",
+      "EndsGame.abk_big_attain": "∀ (N : Nat),   And     (Exists fun t =>       And (instLENat.le 1 t)         (And (instLTNat.lt t (instHAdd.hAdd 3940 (instHMul.hMul 3560 (instHAdd.hAdd N 3))))           (Eq             (EndsGame.run t                 (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB (instHAdd.hAdd N 3)))).length             (instHAdd.hAdd 378 (instHMul.hMul 88 N)))))     (Exists fun t =>       And (instLENat.le 1 t)         (And (instLTNat.lt t (instHAdd.hAdd 3940 (instHMul.hMul 3560 (instHAdd.hAdd N 3))))           (Eq             (EndsGame.run t                 (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB (instHAdd.hAdd N 3)))).length             (instHAdd.hAdd 205 (instHMul.hMul 52 N)))))",
+      "EndsGame.actual_fst_eq": "∀ (f : Bool) (a b : EndsGame.TL), Iff (Eq (EndsGame.actual f a).fst (EndsGame.actual f b).fst) (Eq a.fst b.fst)",
+      "EndsGame.attainProp_holds": "EndsGame.attainProp",
+      "EndsGame.blockA_length": "Eq EndsGame.blockA.length 48",
+      "EndsGame.blockB_length": "Eq EndsGame.blockB.length 52",
+      "EndsGame.censusTop_of": "∀ (L : Nat), instLENat.le L 10 → Eq (EndsGame.censusTop L) Bool.true",
+      "EndsGame.census_10ff": "Eq (EndsGame.censusPre 10 (List.cons Bool.false (List.cons Bool.false List.nil)) 8) Bool.true",
+      "EndsGame.census_10ft": "Eq (EndsGame.censusPre 10 (List.cons Bool.false (List.cons Bool.true List.nil)) 8) Bool.true",
+      "EndsGame.census_10tf": "Eq (EndsGame.censusPre 10 (List.cons Bool.true (List.cons Bool.false List.nil)) 8) Bool.true",
+      "EndsGame.census_10tt": "Eq (EndsGame.censusPre 10 (List.cons Bool.true (List.cons Bool.true List.nil)) 8) Bool.true",
+      "EndsGame.census_9f": "Eq (EndsGame.censusPre 9 (List.cons Bool.false List.nil) 8) Bool.true",
+      "EndsGame.census_9t": "Eq (EndsGame.censusPre 9 (List.cons Bool.true List.nil) 8) Bool.true",
+      "EndsGame.census_low": "Eq ((List.range 9).all EndsGame.censusAll) Bool.true",
+      "EndsGame.census_top": "Eq ((List.range 11).all EndsGame.censusTop) Bool.true",
+      "EndsGame.chainOk_eq": "Eq EndsGame.chainOk Bool.true",
+      "EndsGame.chain_seg": "∀ (N g : Nat),   instLENat.le g 30 →     EndsGame.Seg (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB (instHAdd.hAdd N 3)))       (EndsGame.genStart g (instHAdd.hAdd N 3)) ((EndsGame.formAt g).word N) (instHAdd.hAdd 205 (instHMul.hMul 52 N))       (instHAdd.hAdd 378 (instHMul.hMul 88 N))",
+      "EndsGame.exactPeriod_inj": "∀ (w : List Bool) (p : Nat),   EndsGame.IsExactPeriod w p →     ∀ (i j : Nat), instLTNat.lt i p → instLTNat.lt j p → Eq (EndsGame.run i w) (EndsGame.run j w) → Eq i j",
+      "EndsGame.exactPeriod_shift": "∀ (w : List Bool) (p : Nat), EndsGame.IsExactPeriod w p → ∀ (i : Nat), EndsGame.IsExactPeriod (EndsGame.run i w) p",
+      "EndsGame.fhit_sound": "∀ (n : Nat) (st : EndsGame.St) (len v : Nat),   Eq len (EndsGame.ssize st) →     Eq (EndsGame.fhit n st len v) Bool.true →       Exists fun t => And (instLENat.le 1 t) (And (instLENat.le t n) (Eq (EndsGame.trun t (EndsGame.sdec st)).length v))",
+      "EndsGame.fmiss_sound": "∀ (n : Nat) (st : EndsGame.St) (len : Nat) (u : List Bool),   Eq len (EndsGame.ssize st) →     Eq (EndsGame.fmiss n st len u) Bool.true →       ∀ (t : Nat), instLENat.le 1 t → instLENat.le t n → Ne (List.map Prod.fst (EndsGame.trun t (EndsGame.sdec st))) u",
+      "EndsGame.frun_sound": "∀ (n : Nat) (st : EndsGame.St), Eq (EndsGame.sdec (EndsGame.frun n st)) (EndsGame.trun n (EndsGame.sdec st))",
+      "EndsGame.fscan_sound": "∀ (n : Nat) (st : EndsGame.St) (len lo hi : Nat),   Eq len (EndsGame.ssize st) →     Eq (EndsGame.fscan n st len lo hi) Bool.true →       ∀ (t : Nat),         instLENat.le 1 t →           instLENat.le t n →             And (instLENat.le lo (EndsGame.trun t (EndsGame.sdec st)).length)               (instLENat.le (EndsGame.trun t (EndsGame.sdec st)).length hi)",
+      "EndsGame.fstep_size": "∀ (st : EndsGame.St),   Eq (EndsGame.ssize (EndsGame.fstep st)) (EndsGame.nextLen st.snd.snd (EndsGame.fstep st).snd.snd (EndsGame.ssize st))",
+      "EndsGame.fstep_sound": "∀ (st : EndsGame.St), Eq (EndsGame.sdec (EndsGame.fstep st)) (EndsGame.tstep (EndsGame.sdec st))",
+      "EndsGame.fvan_le": "∀ (fuel : Nat) (st : EndsGame.St) (len : Nat), instLENat.le (EndsGame.fvan fuel st len) fuel",
+      "EndsGame.fvan_sound": "∀ (fuel : Nat) (st : EndsGame.St) (len m : Nat),   Eq len (EndsGame.ssize st) →     Eq (EndsGame.fvan fuel st len) (instHAdd.hAdd m 1) →       And (Eq (EndsGame.trun (instHSub.hSub fuel (instHAdd.hAdd m 1)) (EndsGame.sdec st)) List.nil)         (∀ (t : Nat),           instLTNat.lt t (instHSub.hSub fuel (instHAdd.hAdd m 1)) → Ne (EndsGame.trun t (EndsGame.sdec st)) List.nil)",
+      "EndsGame.gameLength_of_fvan": "∀ (w : List Bool) (fuel m : Nat),   Eq (EndsGame.fvan fuel (EndsGame.start w) w.length) (instHAdd.hAdd m 1) →     EndsGame.GameLength w (instHSub.hSub fuel (instHAdd.hAdd m 1))",
+      "EndsGame.gamesProp_holds": "EndsGame.gamesProp",
+      "EndsGame.genCheck_of": "∀ (g : Nat), instLTNat.lt g 30 → EndsGame.genCheck g",
+      "EndsGame.genLen_eq": "∀ (g : Nat),   instLTNat.lt g 30 →     ∀ (N : Nat), Eq (EndsGame.genLen (EndsGame.formAt g) (EndsGame.hintAt g) N) (EndsGame.genCost g (instHAdd.hAdd N 3))",
+      "EndsGame.genStart_lin": "∀ (g k : Nat), Eq (EndsGame.genStart g k) (instHAdd.hAdd (EndsGame.constSum g) (instHMul.hMul (EndsGame.slopeSum g) k))",
+      "EndsGame.genStart_mono": "∀ (k g g' : Nat), instLENat.le g g' → instLENat.le (EndsGame.genStart g k) (EndsGame.genStart g' k)",
+      "EndsGame.genStart_thirty_eq": "∀ (k : Nat), Eq (EndsGame.genStart 30 k) (instHAdd.hAdd 3845 (instHMul.hMul 3560 k))",
+      "EndsGame.gen_sound": "∀ (F : EndsGame.Form) (h : EndsGame.Hint) (lo0 loS hi0 hiS : Nat),   EndsGame.genProp F h lo0 loS hi0 hiS →     ∀ (N : Nat),       And         (EndsGame.Seg (F.word N) (EndsGame.genLen F h N) ((EndsGame.genNext F h).word N)           (instHAdd.hAdd lo0 (instHMul.hMul loS N)) (instHAdd.hAdd hi0 (instHMul.hMul hiS N)))         (And (EndsGame.IsGenerationLength (F.word N) (EndsGame.genLen F h N))           (And             (Ne (EndsGame.gM1 F h).hi 0 →               Eq (instHAdd.hAdd (EndsGame.gM1 F h).hi (instHMul.hMul (instHSub.hSub F.c h.r) F.Y.length)) hi0 →                 Eq F.Y.length hiS →                   Exists fun t =>                     And (instLENat.le 1 t)                       (And (instLENat.le t (EndsGame.genLen F h N))                         (Eq (EndsGame.run t (F.word N)).length (instHAdd.hAdd hi0 (instHMul.hMul hiS N)))))             (Ne (EndsGame.gM1 F h).lo EndsGame.BIG →               Eq (instHAdd.hAdd (EndsGame.gM1 F h).lo (instHMul.hMul (instHSub.hSub F.c h.r) F.Y.length)) lo0 →                 Eq F.Y.length loS →                   Exists fun t =>                     And (instLENat.le 1 t)                       (And (instLENat.le t (EndsGame.genLen F h N))                         (Eq (EndsGame.run t (F.word N)).length (instHAdd.hAdd lo0 (instHMul.hMul loS N)))))))",
+      "EndsGame.gm_hit1000": "Eq (EndsGame.fhit 315 (EndsGame.start EndsGame.word1000) 4 34) Bool.true",
+      "EndsGame.gm_hitRand": "Eq (EndsGame.fhit 17440 (EndsGame.start EndsGame.randomWord) 100 157) Bool.true",
+      "EndsGame.gm_lengths": "And (Eq EndsGame.word1000.length 4) (Eq EndsGame.randomWord.length 100)",
+      "EndsGame.gm_scan1000": "Eq (EndsGame.fscan 314 (EndsGame.start EndsGame.word1000) 4 1 34) Bool.true",
+      "EndsGame.gm_scanRand": "Eq (EndsGame.fscan 17439 (EndsGame.start EndsGame.randomWord) 100 1 157) Bool.true",
+      "EndsGame.gm_van1000": "Eq (EndsGame.fvan 316 (EndsGame.start EndsGame.word1000) 4) 1",
+      "EndsGame.gm_vanRand": "Eq (EndsGame.fvan 17441 (EndsGame.start EndsGame.randomWord) 100) 1",
+      "EndsGame.hasOld_of_front": "∀ (q qx s : List EndsGame.TL) (f : Bool) (x : EndsGame.TL),   List.instMembership.mem q x →     Eq x.snd Bool.true → EndsGame.HasOld (EndsGame.tdecode (instHAppendOfAppend.hAppend q qx) s f)",
+      "EndsGame.hasOld_of_mem": "∀ (q s : List EndsGame.TL) (f : Bool) (x : EndsGame.TL),   List.instMembership.mem q x → Eq x.snd Bool.true → EndsGame.HasOld (EndsGame.tdecode q s f)",
+      "EndsGame.hit_of_fhit": "∀ (w : List Bool) (n v : Nat),   Eq (EndsGame.fhit n (EndsGame.start w) w.length v) Bool.true →     Exists fun t => And (instLENat.le 1 t) (And (instLENat.le t n) (Eq (EndsGame.run t w).length v))",
+      "EndsGame.lengths_of_fscan": "∀ (w : List Bool) (n lo hi : Nat),   Eq (EndsGame.fscan n (EndsGame.start w) w.length lo hi) Bool.true →     ∀ (t : Nat),       instLENat.le 1 t →         instLENat.le t n → And (instLENat.le lo (EndsGame.run t w).length) (instLENat.le (EndsGame.run t w).length hi)",
+      "EndsGame.lmm_run": "∀ (n len : Nat) (q s : List EndsGame.TL) (f : Bool) (lo0 hi0 : Nat) (m : EndsGame.MM),   Eq (EndsGame.lmm n len q s f lo0 hi0) m →     Eq m.ok Bool.true →       Eq len (instHAdd.hAdd q.length s.length) →         And (Eq (EndsGame.lrun n q s f) (Option.some { fst := m.q, snd := { fst := m.s, snd := m.f } }))           (And (EndsGame.Bounded n q s f m.lo m.hi)             (And (Or (Eq m.hi hi0) (EndsGame.Attains n q s f m.hi)) (Or (Eq m.lo lo0) (EndsGame.Attains n q s f m.lo))))",
+      "EndsGame.lmm_sound": "∀ (n len : Nat) (q s : List EndsGame.TL) (f : Bool) (lo0 hi0 : Nat),   Eq (EndsGame.lmm n len q s f lo0 hi0).ok Bool.true →     Eq len (instHAdd.hAdd q.length s.length) →       And         (Eq (EndsGame.lrun n q s f)           (Option.some             { fst := (EndsGame.lmm n len q s f lo0 hi0).q,               snd := { fst := (EndsGame.lmm n len q s f lo0 hi0).s, snd := (EndsGame.lmm n len q s f lo0 hi0).f } }))         (And (instLENat.le (EndsGame.lmm n len q s f lo0 hi0).lo lo0)           (And (instLENat.le hi0 (EndsGame.lmm n len q s f lo0 hi0).hi)             (And (EndsGame.Bounded n q s f (EndsGame.lmm n len q s f lo0 hi0).lo (EndsGame.lmm n len q s f lo0 hi0).hi)               (And                 (Or (Eq (EndsGame.lmm n len q s f lo0 hi0).hi hi0)                   (EndsGame.Attains n q s f (EndsGame.lmm n len q s f lo0 hi0).hi))                 (Or (Eq (EndsGame.lmm n len q s f lo0 hi0).lo lo0)                   (EndsGame.Attains n q s f (EndsGame.lmm n len q s f lo0 hi0).lo))))))",
+      "EndsGame.lmm_succ_none": "∀ (n len : Nat) (q s : List EndsGame.TL) (f : Bool) (lo hi : Nat),   Eq (EndsGame.lstep q s f) Option.none →     Eq (EndsGame.lmm (instHAdd.hAdd n 1) len q s f lo hi)       { ok := Bool.false, q := q, s := s, f := f, lo := lo, hi := hi }",
+      "EndsGame.lmm_succ_of": "∀ (n len : Nat) (q s : List EndsGame.TL) (f : Bool) (lo hi : Nat)   (r : Prod (List EndsGame.TL) (Prod (List EndsGame.TL) Bool)),   Eq (EndsGame.lstep q s f) (Option.some r) →     Eq (EndsGame.lmm (instHAdd.hAdd n 1) len q s f lo hi)       (EndsGame.lmm n (EndsGame.nextLen f r.snd.snd len) r.fst r.snd.fst r.snd.snd         (instMinNat.min (EndsGame.nextLen f r.snd.snd len) lo) (Nat.instMax.max hi (EndsGame.nextLen f r.snd.snd len)))",
+      "EndsGame.loop3940_run": "Eq (EndsGame.run 3940 EndsGame.loopWord) EndsGame.loopWord",
+      "EndsGame.loop3940_turn": "∀ (t : Nat),   instLENat.le 1 t →     instLENat.le t 3940 →       And (instLENat.le 49 (EndsGame.run t EndsGame.loopWord).length)         (instLENat.le (EndsGame.run t EndsGame.loopWord).length 114)",
+      "EndsGame.loopProp_holds": "EndsGame.loopProp",
+      "EndsGame.loopWord_length": "Eq EndsGame.loopWord.length 49",
+      "EndsGame.loop_balance": "∀ (w : List Bool) (p : Nat),   Ne w List.nil →     Eq (EndsGame.run p w) w →       And (Eq (instHMul.hMul 5 (EndsGame.swapCount p w)) (instHMul.hMul 2 p)) (Eq (instHMod.hMod p 5) 0)",
+      "EndsGame.loop_lengths": "∀ (w : List Bool) (p : Nat),   instLTNat.lt 0 p →     Eq (EndsGame.run p w) w →       ∀ (lo hi : Nat),         (∀ (t : Nat),             instLTNat.lt t p →               And (instLENat.le lo (EndsGame.run t w).length) (instLENat.le (EndsGame.run t w).length hi)) →           ∀ (t : Nat), And (instLENat.le lo (EndsGame.run t w).length) (instLENat.le (EndsGame.run t w).length hi)",
+      "EndsGame.lp_entry": "Eq (List.map Prod.fst (EndsGame.sdec (EndsGame.frun 2 (EndsGame.start EndsGame.blockA))))   (List.map Prod.fst (EndsGame.sdec (EndsGame.frun 3430 (EndsGame.start EndsGame.loopWord))))",
+      "EndsGame.lp_hi": "Eq (EndsGame.fhit 3940 (EndsGame.start EndsGame.loopWord) 49 114) Bool.true",
+      "EndsGame.lp_lengths": "And (Eq EndsGame.blockA.length 48) (And (Eq EndsGame.blockB.length 52) (Eq EndsGame.loopWord.length 49))",
+      "EndsGame.lp_miss": "Eq (EndsGame.fmiss 3939 (EndsGame.start EndsGame.loopWord) 49 EndsGame.loopWord) Bool.true",
+      "EndsGame.lp_miss1": "Eq   (EndsGame.fmiss 3939 (EndsGame.start EndsGame.loopWord) 49     (List.map Prod.fst (EndsGame.sdec (EndsGame.frun 1 (EndsGame.start EndsGame.blockA)))))   Bool.true",
+      "EndsGame.lp_ne1": "Ne EndsGame.loopWord (List.map Prod.fst (EndsGame.sdec (EndsGame.frun 1 (EndsGame.start EndsGame.blockA))))",
+      "EndsGame.lp_ret": "Eq (List.map Prod.fst (EndsGame.sdec (EndsGame.frun 3940 (EndsGame.start EndsGame.loopWord)))) EndsGame.loopWord",
+      "EndsGame.lp_scan": "Eq (EndsGame.fscan 3940 (EndsGame.start EndsGame.loopWord) 49 49 114) Bool.true",
+      "EndsGame.lrun_add": "∀ (m n : Nat) (q s : List EndsGame.TL) (f : Bool) (r : Prod (List EndsGame.TL) (Prod (List EndsGame.TL) Bool)),   Eq (EndsGame.lrun m q s f) (Option.some r) →     Eq (EndsGame.lrun (instHAdd.hAdd m n) q s f) (EndsGame.lrun n r.fst r.snd.fst r.snd.snd)",
+      "EndsGame.lrun_block": "∀ (Y T V : List EndsGame.TL) (c : Bool) (n : Nat),   Eq (EndsGame.lrun n Y T c)       (Option.some { fst := List.nil, snd := { fst := instHAppendOfAppend.hAppend T V, snd := c } }) →     ∀ (M : Nat) (qx sx : List EndsGame.TL),       Eq         (EndsGame.lrun (instHMul.hMul M n) (instHAppendOfAppend.hAppend (EndsGame.rep Y M) qx)           (instHAppendOfAppend.hAppend T sx) c)         (Option.some           { fst := qx,             snd :=               { fst := instHAppendOfAppend.hAppend (instHAppendOfAppend.hAppend T (EndsGame.rep V M)) sx, snd := c } })",
+      "EndsGame.lrun_block_bounds": "∀ (Y T V : List EndsGame.TL) (c : Bool) (n lo hi : Nat),   Eq (EndsGame.lrun n Y T c)       (Option.some { fst := List.nil, snd := { fst := instHAppendOfAppend.hAppend T V, snd := c } }) →     EndsGame.Bounded n Y T c lo hi →       ∀ (M : Nat) (qx sx : List EndsGame.TL) (t : Nat),         instLENat.le 1 t →           instLENat.le t (instHMul.hMul M n) →             Exists fun r =>               And                 (Eq                   (EndsGame.lrun t (instHAppendOfAppend.hAppend (EndsGame.rep Y M) qx)                     (instHAppendOfAppend.hAppend T sx) c)                   (Option.some r))                 (And                   (instLENat.le                     (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd lo qx.length) sx.length)                       (instHMul.hMul (instHSub.hSub M 1) (instMinNat.min Y.length V.length)))                     (EndsGame.ssize r))                   (instLENat.le (EndsGame.ssize r)                     (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd hi qx.length) sx.length)                       (instHMul.hMul (instHSub.hSub M 1) (Nat.instMax.max Y.length V.length)))))",
+      "EndsGame.lrun_frame": "∀ (n : Nat) (q s : List EndsGame.TL) (f : Bool) (r : Prod (List EndsGame.TL) (Prod (List EndsGame.TL) Bool))   (qx sx : List EndsGame.TL),   Eq (EndsGame.lrun n q s f) (Option.some r) →     Eq (EndsGame.lrun n (instHAppendOfAppend.hAppend q qx) (instHAppendOfAppend.hAppend s sx) f)       (Option.some         { fst := instHAppendOfAppend.hAppend r.fst qx,           snd := { fst := instHAppendOfAppend.hAppend r.snd.fst sx, snd := r.snd.snd } })",
+      "EndsGame.lrun_le": "∀ (n t : Nat) (q s : List EndsGame.TL) (f : Bool) (r : Prod (List EndsGame.TL) (Prod (List EndsGame.TL) Bool)),   Eq (EndsGame.lrun n q s f) (Option.some r) →     instLENat.le t n → Exists fun r' => Eq (EndsGame.lrun t q s f) (Option.some r')",
+      "EndsGame.lrun_mid": "∀ (n t : Nat) (q s : List EndsGame.TL) (f : Bool) (r : Prod (List EndsGame.TL) (Prod (List EndsGame.TL) Bool)),   Eq (EndsGame.lrun n q s f) (Option.some r) →     instLTNat.lt t n →       Exists fun r' =>         And (Eq (EndsGame.lrun t q s f) (Option.some r'))           (And (Exists fun x => List.instMembership.mem r'.fst x)             (∀ (x : EndsGame.TL), List.instMembership.mem r'.fst x → List.instMembership.mem q x))",
+      "EndsGame.lrun_none_add": "∀ (m n : Nat) (q s : List EndsGame.TL) (f : Bool),   Eq (EndsGame.lrun m q s f) Option.none → Eq (EndsGame.lrun (instHAdd.hAdd m n) q s f) Option.none",
+      "EndsGame.lrun_q_sub": "∀ (n : Nat) (q s : List EndsGame.TL) (f : Bool) (r : Prod (List EndsGame.TL) (Prod (List EndsGame.TL) Bool)),   Eq (EndsGame.lrun n q s f) (Option.some r) →     ∀ (x : EndsGame.TL), List.instMembership.mem r.fst x → List.instMembership.mem q x",
+      "EndsGame.lrun_sound": "∀ (n : Nat) (q s : List EndsGame.TL) (f : Bool) (r : Prod (List EndsGame.TL) (Prod (List EndsGame.TL) Bool)),   Eq (EndsGame.lrun n q s f) (Option.some r) →     Eq (EndsGame.trun n (EndsGame.tdecode q s f)) (EndsGame.tdecode r.fst r.snd.fst r.snd.snd)",
+      "EndsGame.lrun_succ": "∀ (n : Nat) (q s : List EndsGame.TL) (f : Bool),   Eq (EndsGame.lrun (instHAdd.hAdd n 1) q s f)     ((EndsGame.lstep q s f).bind fun r => EndsGame.lrun n r.fst r.snd.fst r.snd.snd)",
+      "EndsGame.lrun_succ_of": "∀ (n : Nat) (q s : List EndsGame.TL) (f : Bool) (r : Prod (List EndsGame.TL) (Prod (List EndsGame.TL) Bool)),   Eq (EndsGame.lstep q s f) (Option.some r) →     Eq (EndsGame.lrun (instHAdd.hAdd n 1) q s f) (EndsGame.lrun n r.fst r.snd.fst r.snd.snd)",
+      "EndsGame.lrun_zero": "∀ (q s : List EndsGame.TL) (f : Bool),   Eq (EndsGame.lrun 0 q s f) (Option.some { fst := q, snd := { fst := s, snd := f } })",
+      "EndsGame.lstep_cons": "∀ (a : EndsGame.TL) (q : List EndsGame.TL) (b : EndsGame.TL) (s : List EndsGame.TL) (f : Bool),   Eq (EndsGame.lstep (List.cons a q) (List.cons b s) f)     (ite (Eq a.fst b.fst) (Option.some { fst := q, snd := { fst := s, snd := f } })       (Option.some         { fst := List.cons a q,           snd := { fst := instHAppendOfAppend.hAppend (EndsGame.pushed f) (List.cons b s), snd := f.not } }))",
+      "EndsGame.lstep_frame": "∀ (q s : List EndsGame.TL) (f : Bool) (r : Prod (List EndsGame.TL) (Prod (List EndsGame.TL) Bool))   (qx sx : List EndsGame.TL),   Eq (EndsGame.lstep q s f) (Option.some r) →     Eq (EndsGame.lstep (instHAppendOfAppend.hAppend q qx) (instHAppendOfAppend.hAppend s sx) f)       (Option.some         { fst := instHAppendOfAppend.hAppend r.fst qx,           snd := { fst := instHAppendOfAppend.hAppend r.snd.fst sx, snd := r.snd.snd } })",
+      "EndsGame.lstep_nil_left": "∀ (s : List EndsGame.TL) (f : Bool), Eq (EndsGame.lstep List.nil s f) Option.none",
+      "EndsGame.lstep_nil_right": "∀ (q : List EndsGame.TL) (f : Bool), Eq (EndsGame.lstep q List.nil f) Option.none",
+      "EndsGame.lstep_q_sub": "∀ (q s : List EndsGame.TL) (f : Bool) (r : Prod (List EndsGame.TL) (Prod (List EndsGame.TL) Bool)),   Eq (EndsGame.lstep q s f) (Option.some r) →     ∀ (x : EndsGame.TL), List.instMembership.mem r.fst x → List.instMembership.mem q x",
+      "EndsGame.lstep_size": "∀ (q s : List EndsGame.TL) (f : Bool) (r : Prod (List EndsGame.TL) (Prod (List EndsGame.TL) Bool)),   Eq (EndsGame.lstep q s f) (Option.some r) →     Eq (EndsGame.ssize r)       (ite (Eq r.snd.snd f) (instHSub.hSub (instHAdd.hAdd q.length s.length) 2)         (instHAdd.hAdd (instHAdd.hAdd q.length s.length) 3))",
+      "EndsGame.lstep_sound": "∀ (q s : List EndsGame.TL) (f : Bool) (r : Prod (List EndsGame.TL) (Prod (List EndsGame.TL) Bool)),   Eq (EndsGame.lstep q s f) (Option.some r) →     Eq (EndsGame.tstep (EndsGame.tdecode q s f)) (EndsGame.tdecode r.fst r.snd.fst r.snd.snd)",
+      "EndsGame.markOld_append": "∀ (u v : List Bool),   Eq (EndsGame.markOld (instHAppendOfAppend.hAppend u v))     (instHAppendOfAppend.hAppend (EndsGame.markOld u) (EndsGame.markOld v))",
+      "EndsGame.markOld_length": "∀ (u : List Bool), Eq (EndsGame.markOld u).length u.length",
+      "EndsGame.markOld_map_fst": "∀ (w : List Bool), Eq (List.map Prod.fst (EndsGame.markOld w)) w",
+      "EndsGame.markOld_old": "∀ (w : List Bool) (x : EndsGame.TL), List.instMembership.mem (EndsGame.markOld w) x → Eq x.snd Bool.true",
+      "EndsGame.markOld_rep": "∀ (u : List Bool) (k : Nat), Eq (EndsGame.markOld (EndsGame.rep u k)) (EndsGame.rep (EndsGame.markOld u) k)",
+      "EndsGame.markOld_word": "∀ (F : EndsGame.Form) (h : EndsGame.Hint) (N : Nat),   instLENat.le h.r F.c →     Eq (EndsGame.markOld (F.word N))       (EndsGame.tdecode         (instHAppendOfAppend.hAppend (EndsGame.gQ0 F h)           (EndsGame.rep (EndsGame.markOld F.Y) (instHAdd.hAdd N (instHSub.hSub F.c h.r))))         (instHAppendOfAppend.hAppend (EndsGame.gS0 F) List.nil) Bool.false)",
+      "EndsGame.mem_allWords": "∀ (w : List Bool), List.instMembership.mem (EndsGame.allWords w.length) w",
+      "EndsGame.mem_rep": "∀ {α : Type} (u : List α) (k : Nat) (x : α), List.instMembership.mem (EndsGame.rep u k) x → List.instMembership.mem u x",
+      "EndsGame.miss_of_fmiss": "∀ (w : List Bool) (n : Nat) (u : List Bool),   Eq (EndsGame.fmiss n (EndsGame.start w) w.length u) Bool.true →     ∀ (t : Nat), instLENat.le 1 t → instLENat.le t n → Ne (EndsGame.run t w) u",
+      "EndsGame.orbits_disjoint": "∀ (w w' : List Bool) (p p' : Nat),   EndsGame.IsExactPeriod w p →     EndsGame.IsExactPeriod w' p' → Ne p p' → ∀ (i j : Nat), Ne (EndsGame.run i w) (EndsGame.run j w')",
+      "EndsGame.packedStep_packWord": "∀ (w : List Bool), Eq (EndsGame.packedStep (EndsGame.packWord w)) (EndsGame.packWord (EndsGame.step w))",
+      "EndsGame.packedVan_fvan": "∀ (fuel : Nat) (st : EndsGame.St),   Eq (EndsGame.packedVan fuel (EndsGame.packWord (List.map Prod.fst (EndsGame.sdec st))))     (EndsGame.fvan fuel st (EndsGame.ssize st))",
+      "EndsGame.packedVan_start": "∀ (fuel : Nat) (w : List Bool),   Eq (EndsGame.packedVan fuel (EndsGame.packWord w)) (EndsGame.fvan fuel (EndsGame.start w) w.length)",
+      "EndsGame.packed_10_0": "EndsGame.CensusWindow 10 0 256",
+      "EndsGame.packed_10_256": "EndsGame.CensusWindow 10 256 256",
+      "EndsGame.packed_10_512": "EndsGame.CensusWindow 10 512 256",
+      "EndsGame.packed_10_768": "EndsGame.CensusWindow 10 768 256",
+      "EndsGame.packed_9_0": "EndsGame.CensusWindow 9 0 256",
+      "EndsGame.packed_9_256": "EndsGame.CensusWindow 9 256 256",
+      "EndsGame.packed_low": "∀ (L : Nat), instLTNat.lt L 9 → EndsGame.CensusWindow L 0 (instHPow.hPow 2 L)",
+      "EndsGame.packed_top": "∀ (L : Nat),   instLTNat.lt L 11 →     And (Eq (EndsGame.censusLongestWord.getD L List.nil).length L)       (Eq         (EndsGame.packedVan (instHAdd.hAdd (EndsGame.censusLongest.getD L 0) 1)           (EndsGame.packWord (EndsGame.censusLongestWord.getD L List.nil)))         1)",
+      "EndsGame.partProp_holds": "EndsGame.partProp",
+      "EndsGame.partial_facts": "∀ (N : Nat),   And     (Eq (EndsGame.run 95 ((EndsGame.formAt 30).word N))       (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB (instHAdd.hAdd N 3))))     (And       (∀ (t : Nat),         instLENat.le 1 t →           instLENat.le t 94 →             And               (instLENat.le (instHAdd.hAdd 205 (instHMul.hMul 52 N))                 (EndsGame.run t ((EndsGame.formAt 30).word N)).length)               (instLENat.le (EndsGame.run t ((EndsGame.formAt 30).word N)).length                 (instHAdd.hAdd 378 (instHMul.hMul 88 N))))       (∀ (s : Nat),         instLTNat.lt 0 s →           instLENat.le s 95 → EndsGame.HasOld (EndsGame.trun s (EndsGame.markOld ((EndsGame.formAt 30).word N)))))",
+      "EndsGame.peak_of_scan": "∀ (w : List Bool) (n P : Nat),   Eq (EndsGame.run (instHAdd.hAdd n 1) w) List.nil →     (∀ (t : Nat), instLENat.le 1 t → instLENat.le t n → instLENat.le (EndsGame.run t w).length P) →       instLENat.le w.length P → ∀ (t : Nat), instLENat.le (EndsGame.run t w).length P",
+      "EndsGame.phase": "∀ (W : List Bool) (a n len : Nat) (q s qx sx : List EndsGame.TL) (f : Bool) (lo0 hi0 : Nat) (m : EndsGame.MM),   Eq (EndsGame.lmm n len q s f lo0 hi0) m →     Eq (EndsGame.trun a (EndsGame.markOld W))         (EndsGame.tdecode (instHAppendOfAppend.hAppend q qx) (instHAppendOfAppend.hAppend s sx) f) →       Eq m.ok Bool.true →         Eq len (instHAdd.hAdd q.length s.length) →           And             (Eq (EndsGame.trun (instHAdd.hAdd a n) (EndsGame.markOld W))               (EndsGame.tdecode (instHAppendOfAppend.hAppend m.q qx) (instHAppendOfAppend.hAppend m.s sx) m.f))             (And               (∀ (t : Nat),                 instLENat.le 1 t →                   instLENat.le t n →                     And                       (instLENat.le (instHAdd.hAdd (instHAdd.hAdd m.lo qx.length) sx.length)                         (EndsGame.run (instHAdd.hAdd a t) W).length)                       (instLENat.le (EndsGame.run (instHAdd.hAdd a t) W).length                         (instHAdd.hAdd (instHAdd.hAdd m.hi qx.length) sx.length)))               (And                 ((∀ (x : EndsGame.TL), List.instMembership.mem q x → Eq x.snd Bool.true) →                   ∀ (t : Nat),                     instLTNat.lt t n → EndsGame.HasOld (EndsGame.trun (instHAdd.hAdd a t) (EndsGame.markOld W)))                 (And                   (Or (Eq m.hi hi0)                     (Exists fun t =>                       And (instLENat.le 1 t)                         (And (instLENat.le t n)                           (Eq (EndsGame.run (instHAdd.hAdd a t) W).length                             (instHAdd.hAdd (instHAdd.hAdd m.hi qx.length) sx.length)))))                   (Or (Eq m.lo lo0)                     (Exists fun t =>                       And (instLENat.le 1 t)                         (And (instLENat.le t n)                           (Eq (EndsGame.run (instHAdd.hAdd a t) W).length                             (instHAdd.hAdd (instHAdd.hAdd m.lo qx.length) sx.length))))))))",
+      "EndsGame.phase_block": "∀ (W : List Bool) (a n M : Nat) (Y T V U : List EndsGame.TL) (c : Bool) (lo hi : Nat),   Eq (EndsGame.trun a (EndsGame.markOld W)) (EndsGame.tdecode (EndsGame.rep Y M) (instHAppendOfAppend.hAppend T U) c) →     Eq (EndsGame.lrun n Y T c)         (Option.some { fst := List.nil, snd := { fst := instHAppendOfAppend.hAppend T V, snd := c } }) →       EndsGame.Bounded n Y T c lo hi →         And           (Eq (EndsGame.trun (instHAdd.hAdd a (instHMul.hMul M n)) (EndsGame.markOld W))             (EndsGame.tdecode List.nil               (instHAppendOfAppend.hAppend (instHAppendOfAppend.hAppend T (EndsGame.rep V M)) U) c))           (And             (∀ (t : Nat),               instLENat.le 1 t →                 instLENat.le t (instHMul.hMul M n) →                   And                     (instLENat.le                       (instHAdd.hAdd (instHAdd.hAdd lo U.length)                         (instHMul.hMul (instHSub.hSub M 1) (instMinNat.min Y.length V.length)))                       (EndsGame.run (instHAdd.hAdd a t) W).length)                     (instLENat.le (EndsGame.run (instHAdd.hAdd a t) W).length                       (instHAdd.hAdd (instHAdd.hAdd hi U.length)                         (instHMul.hMul (instHSub.hSub M 1) (Nat.instMax.max Y.length V.length)))))             ((∀ (x : EndsGame.TL), List.instMembership.mem Y x → Eq x.snd Bool.true) →               ∀ (t : Nat),                 instLTNat.lt t (instHMul.hMul M n) →                   EndsGame.HasOld (EndsGame.trun (instHAdd.hAdd a t) (EndsGame.markOld W))))",
+      "EndsGame.reformOf_sound": "∀ (P Q R u v : List Bool) (d1 d2 M : Nat),   Eq (EndsGame.reformOf P Q R u v d1 d2).ok Bool.true →     Eq (instHAppendOfAppend.hAppend (instHAppendOfAppend.hAppend P (EndsGame.rep Q M)) R)       (instHAppendOfAppend.hAppend         (instHAppendOfAppend.hAppend (EndsGame.reformOf P Q R u v d1 d2).X           (EndsGame.rep (EndsGame.reformOf P Q R u v d1 d2).Y (instHAdd.hAdd (instHAdd.hAdd d1 M) d2)))         (EndsGame.reformOf P Q R u v d1 d2).Z)",
+      "EndsGame.reform_core": "∀ (P Q R X Y Z u v : List Bool) (d1 d2 M : Nat),   Eq Y (instHAppendOfAppend.hAppend u v) →     Eq Q (instHAppendOfAppend.hAppend v u) →       Eq P (instHAppendOfAppend.hAppend (instHAppendOfAppend.hAppend X (EndsGame.rep Y d1)) u) →         Eq (instHAppendOfAppend.hAppend u R) (instHAppendOfAppend.hAppend (EndsGame.rep Y d2) Z) →           Eq (instHAppendOfAppend.hAppend (instHAppendOfAppend.hAppend P (EndsGame.rep Q M)) R)             (instHAppendOfAppend.hAppend               (instHAppendOfAppend.hAppend X (EndsGame.rep Y (instHAdd.hAdd (instHAdd.hAdd d1 M) d2))) Z)",
+      "EndsGame.reform_sound": "∀ (P Q R : List Bool) (d1 ulen d2 M : Nat),   Eq (EndsGame.reform P Q R d1 ulen d2).ok Bool.true →     Eq (instHAppendOfAppend.hAppend (instHAppendOfAppend.hAppend P (EndsGame.rep Q M)) R)       (instHAppendOfAppend.hAppend         (instHAppendOfAppend.hAppend (EndsGame.reform P Q R d1 ulen d2).X           (EndsGame.rep (EndsGame.reform P Q R d1 ulen d2).Y (instHAdd.hAdd (instHAdd.hAdd d1 M) d2)))         (EndsGame.reform P Q R d1 ulen d2).Z)",
+      "EndsGame.rep_add": "∀ {α : Type} (u : List α) (a b : Nat),   Eq (EndsGame.rep u (instHAdd.hAdd a b)) (instHAppendOfAppend.hAppend (EndsGame.rep u a) (EndsGame.rep u b))",
+      "EndsGame.rep_length": "∀ {α : Type} (u : List α) (k : Nat), Eq (EndsGame.rep u k).length (instHMul.hMul k u.length)",
+      "EndsGame.rep_map": "∀ {α β : Type} (g : α → β) (u : List α) (k : Nat), Eq (List.map g (EndsGame.rep u k)) (EndsGame.rep (List.map g u) k)",
+      "EndsGame.rep_one": "∀ {α : Type} (u : List α), Eq (EndsGame.rep u 1) u",
+      "EndsGame.rep_reverse": "∀ {α : Type} (u : List α) (k : Nat), Eq (EndsGame.rep u k).reverse (EndsGame.rep u.reverse k)",
+      "EndsGame.rep_succ'": "∀ {α : Type} (u : List α) (k : Nat),   Eq (EndsGame.rep u (instHAdd.hAdd k 1)) (instHAppendOfAppend.hAppend (EndsGame.rep u k) u)",
+      "EndsGame.rotate_rep": "∀ {α : Type} (u v : List α) (M : Nat),   Eq (instHAppendOfAppend.hAppend u (EndsGame.rep (instHAppendOfAppend.hAppend v u) M))     (instHAppendOfAppend.hAppend (EndsGame.rep (instHAppendOfAppend.hAppend u v) M) u)",
+      "EndsGame.run_after_vanish": "∀ (w : List Bool) (n : Nat),   Eq (EndsGame.run n w) List.nil → ∀ (t : Nat), instLENat.le n t → Eq (EndsGame.run t w) List.nil",
+      "EndsGame.run_eq_frun": "∀ (n : Nat) (w : List Bool),   Eq (EndsGame.run n w) (List.map Prod.fst (EndsGame.sdec (EndsGame.frun n (EndsGame.start w))))",
+      "EndsGame.run_eq_map_trun": "∀ (W : List Bool) (t : Nat), Eq (EndsGame.run t W) (List.map Prod.fst (EndsGame.trun t (EndsGame.markOld W)))",
+      "EndsGame.run_length_balance": "∀ (n : Nat) (w : List Bool),   (∀ (t : Nat), instLTNat.lt t n → instLENat.le 2 (EndsGame.run t w).length) →     Eq (instHAdd.hAdd (EndsGame.run n w).length (instHMul.hMul 2 n))       (instHAdd.hAdd w.length (instHMul.hMul 5 (EndsGame.swapCount n w)))",
+      "EndsGame.run_length_eq": "∀ (W : List Bool) (t : Nat), Eq (EndsGame.run t W).length (EndsGame.trun t (EndsGame.markOld W)).length",
+      "EndsGame.run_map_fst": "∀ (n : Nat) (w : List EndsGame.TL), Eq (EndsGame.run n (List.map Prod.fst w)) (List.map Prod.fst (EndsGame.trun n w))",
+      "EndsGame.run_mod_period": "∀ (w : List Bool) (p : Nat),   Eq (EndsGame.run p w) w → ∀ (t : Nat), Eq (EndsGame.run t w) (EndsGame.run (instHMod.hMod t p) w)",
+      "EndsGame.sdec_eq_nil": "∀ (st : EndsGame.St), Eq (EndsGame.ssize st) 0 → Eq (EndsGame.sdec st) List.nil",
+      "EndsGame.sdec_ne_nil": "∀ (st : EndsGame.St), Ne (EndsGame.ssize st) 0 → Ne (EndsGame.sdec st) List.nil",
+      "EndsGame.sdec_start": "∀ (w : List Bool), Eq (EndsGame.sdec (EndsGame.start w)) (EndsGame.markOld w)",
+      "EndsGame.sk1_hi": "Eq   (EndsGame.fhit 7499 (EndsGame.start (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB 1)))     100 202)   Bool.true",
+      "EndsGame.sk1_lo": "Eq   (EndsGame.fhit 7499 (EndsGame.start (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB 1)))     100 101)   Bool.true",
+      "EndsGame.sk1_ret": "Eq   (List.map Prod.fst     (EndsGame.sdec       (EndsGame.frun 7500         (EndsGame.start (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB 1))))))   (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB 1))",
+      "EndsGame.sk1_scan": "Eq   (EndsGame.fscan 7499 (EndsGame.start (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB 1)))     100 101 202)   Bool.true",
+      "EndsGame.sk2_hi": "Eq   (EndsGame.fhit 11059 (EndsGame.start (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB 2)))     152 290)   Bool.true",
+      "EndsGame.sk2_lo": "Eq   (EndsGame.fhit 11059 (EndsGame.start (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB 2)))     152 153)   Bool.true",
+      "EndsGame.sk2_ret": "Eq   (List.map Prod.fst     (EndsGame.sdec       (EndsGame.frun 11060         (EndsGame.start (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB 2))))))   (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB 2))",
+      "EndsGame.sk2_scan": "Eq   (EndsGame.fscan 11059 (EndsGame.start (instHAppendOfAppend.hAppend EndsGame.blockA (EndsGame.rep EndsGame.blockB 2)))     152 153 290)   Bool.true",
+      "EndsGame.smallKProp_holds": "EndsGame.smallKProp",
+      "EndsGame.ssize_frame": "∀ (r : Prod (List EndsGame.TL) (Prod (List EndsGame.TL) Bool)) (qx sx : List EndsGame.TL),   Eq     (EndsGame.ssize       { fst := instHAppendOfAppend.hAppend r.fst qx,         snd := { fst := instHAppendOfAppend.hAppend r.snd.fst sx, snd := r.snd.snd } })     (instHAdd.hAdd (instHAdd.hAdd (EndsGame.ssize r) qx.length) sx.length)",
+      "EndsGame.ssize_start": "∀ (w : List Bool), Eq (EndsGame.ssize (EndsGame.start w)) w.length",
+      "EndsGame.startProp_holds": "EndsGame.startProp",
+      "EndsGame.step_length": "∀ (w : List Bool),   instLENat.le 2 w.length →     Eq (instHAdd.hAdd (EndsGame.step w).length 2)       (instHAdd.hAdd w.length (instHMul.hMul 5 (ite (Eq (EndsGame.isSwapMove w) Bool.true) 1 0)))",
+      "EndsGame.step_map_fst": "∀ (w : List EndsGame.TL), Eq (EndsGame.step (List.map Prod.fst w)) (List.map Prod.fst (EndsGame.tstep w))",
+      "EndsGame.step_short": "∀ (w : List Bool), instLENat.le w.length 1 → Eq (EndsGame.step w) List.nil",
+      "EndsGame.tdecode_cons": "∀ (a : EndsGame.TL) (q s : List EndsGame.TL) (f : Bool),   Eq (EndsGame.tdecode (List.cons a q) s f) (List.cons (EndsGame.actual f a) (EndsGame.tdecode q s f))",
+      "EndsGame.tdecode_false": "∀ (q s : List EndsGame.TL), Eq (EndsGame.tdecode q s Bool.false) (instHAppendOfAppend.hAppend q s.reverse)",
+      "EndsGame.tdecode_flip": "∀ (q s : List EndsGame.TL) (f : Bool),   Eq (List.map (fun z => { fst := z.fst.not, snd := z.snd }) (EndsGame.tdecode q s f)) (EndsGame.tdecode q s f.not)",
+      "EndsGame.tdecode_length": "∀ (q s : List EndsGame.TL) (f : Bool), Eq (EndsGame.tdecode q s f).length (instHAdd.hAdd q.length s.length)",
+      "EndsGame.tdecode_map_fst": "∀ (q s : List EndsGame.TL) (f : Bool),   Eq (List.map Prod.fst (EndsGame.tdecode q s f))     (instHAppendOfAppend.hAppend (EndsGame.comp f q) (EndsGame.comp f s.reverse))",
+      "EndsGame.tdecode_push": "∀ (q : List EndsGame.TL) (x : EndsGame.TL) (s : List EndsGame.TL) (f : Bool),   Eq (EndsGame.tdecode q (List.cons x s) f)     (instHAppendOfAppend.hAppend (EndsGame.tdecode q s f) (List.cons (EndsGame.actual f x) List.nil))",
+      "EndsGame.tfix_len": "∀ (q s : List EndsGame.TL),   Eq (instHAdd.hAdd (EndsGame.tfix q s).fst.length (EndsGame.tfix q s).snd.length) (instHAdd.hAdd q.length s.length)",
+      "EndsGame.tfix_ok": "∀ (q s : List EndsGame.TL) (f : Bool),   instLENat.le 2 (instHAdd.hAdd q.length s.length) →     Ne (EndsGame.lstep (EndsGame.tfix q s).fst (EndsGame.tfix q s).snd f) Option.none",
+      "EndsGame.tfix_sound": "∀ (q s : List EndsGame.TL) (f : Bool),   Eq (EndsGame.tdecode (EndsGame.tfix q s).fst (EndsGame.tfix q s).snd f) (EndsGame.tdecode q s f)",
+      "EndsGame.trun_hasOld": "∀ (b : Nat) (v : List EndsGame.TL), EndsGame.HasOld (EndsGame.trun b v) → EndsGame.HasOld v",
+      "EndsGame.tstep_cons_concat": "∀ (x y : EndsGame.TL) (L : List EndsGame.TL),   Eq (EndsGame.tstep (List.cons x (instHAppendOfAppend.hAppend L (List.cons y List.nil))))     (ite (Eq x.fst y.fst) L       (instHAppendOfAppend.hAppend         (List.map (fun z => { fst := z.fst.not, snd := z.snd })           (List.cons x (instHAppendOfAppend.hAppend L (List.cons y List.nil))))         (List.cons { fst := Bool.false, snd := Bool.false }           (List.cons { fst := Bool.true, snd := Bool.false }             (List.cons { fst := Bool.true, snd := Bool.false } List.nil)))))",
+      "EndsGame.tstep_hasOld": "∀ (w : List EndsGame.TL), EndsGame.HasOld (EndsGame.tstep w) → EndsGame.HasOld w",
+      "EndsGame.tstep_short": "∀ (w : List EndsGame.TL), instLENat.le w.length 1 → Eq (EndsGame.tstep w) List.nil",
+      "EndsGame.vanOk_all": "∀ (w : List Bool), instLENat.le w.length 10 → Eq (EndsGame.vanOk w.length w) Bool.true",
+      "EndsGame.vanOk_pre": "∀ (L : Nat) (p v : List Bool) (m : Nat),   Eq (EndsGame.censusPre L p m) Bool.true →     Eq v.length m → Eq (EndsGame.vanOk L (instHAppendOfAppend.hAppend p v)) Bool.true",
+      "EndsGame.wordBits_flip": "∀ (w : List Bool),   Eq (instHAdd.hAdd (instHAdd.hAdd (EndsGame.wordBits (List.map Bool.not w)) (EndsGame.wordBits w)) 1)     (instHPow.hPow 2 w.length)",
+      "EndsGame.wordBits_lt": "∀ (w : List Bool), instLTNat.lt (EndsGame.wordBits w) (instHPow.hPow 2 w.length)",
+      "EndsGame.wordBits_snoc": "∀ (w : List Bool) (b : Bool),   Eq (EndsGame.wordBits (instHAppendOfAppend.hAppend w (List.cons b List.nil)))     (instHAdd.hAdd (EndsGame.wordBits w) (instHMul.hMul (instHPow.hPow 2 w.length) b.toNat))"
     },
     "trusted_definition_surface": [
+      "EndsGame.ABFacts (EndsGame.Basic)",
+      "EndsGame.Attains (EndsGame.Machine)",
+      "EndsGame.BIG (EndsGame.Chain)",
+      "EndsGame.Bounded (EndsGame.Machine)",
+      "EndsGame.CensusWindow (EndsGame.CensusWindow)",
+      "EndsGame.Form (EndsGame.Chain)",
+      "EndsGame.Form.X (EndsGame.Chain)",
+      "EndsGame.Form.Y (EndsGame.Chain)",
+      "EndsGame.Form.Z (EndsGame.Chain)",
+      "EndsGame.Form.c (EndsGame.Chain)",
+      "EndsGame.Form.mk (EndsGame.Chain)",
+      "EndsGame.Form.word (EndsGame.Chain)",
+      "EndsGame.FormEq (EndsGame.Cert)",
       "EndsGame.GameLength (EndsGame.Defs)",
       "EndsGame.HasOld (EndsGame.Defs)",
+      "EndsGame.Hint (EndsGame.Chain)",
+      "EndsGame.Hint.d1 (EndsGame.Chain)",
+      "EndsGame.Hint.d2 (EndsGame.Chain)",
+      "EndsGame.Hint.j (EndsGame.Chain)",
+      "EndsGame.Hint.mk (EndsGame.Chain)",
+      "EndsGame.Hint.n1 (EndsGame.Chain)",
+      "EndsGame.Hint.n2 (EndsGame.Chain)",
+      "EndsGame.Hint.n3 (EndsGame.Chain)",
+      "EndsGame.Hint.r (EndsGame.Chain)",
+      "EndsGame.Hint.tlen (EndsGame.Chain)",
+      "EndsGame.Hint.ulen (EndsGame.Chain)",
       "EndsGame.IsExactPeriod (EndsGame.Defs)",
       "EndsGame.IsGenerationLength (EndsGame.Defs)",
+      "EndsGame.MM (EndsGame.Machine)",
+      "EndsGame.MM.f (EndsGame.Machine)",
+      "EndsGame.MM.hi (EndsGame.Machine)",
+      "EndsGame.MM.lo (EndsGame.Machine)",
+      "EndsGame.MM.mk (EndsGame.Machine)",
+      "EndsGame.MM.ok (EndsGame.Machine)",
+      "EndsGame.MM.q (EndsGame.Machine)",
+      "EndsGame.MM.s (EndsGame.Machine)",
+      "EndsGame.RF (EndsGame.Chain)",
+      "EndsGame.RF.X (EndsGame.Chain)",
+      "EndsGame.RF.Y (EndsGame.Chain)",
+      "EndsGame.RF.Z (EndsGame.Chain)",
+      "EndsGame.RF.mk (EndsGame.Chain)",
+      "EndsGame.RF.ok (EndsGame.Chain)",
+      "EndsGame.Seg (EndsGame.Chain)",
+      "EndsGame.St (EndsGame.Fast)",
+      "EndsGame.TL (EndsGame.Machine)",
+      "EndsGame.actual (EndsGame.Machine)",
+      "EndsGame.allWords (EndsGame.Fast)",
+      "EndsGame.allWords._f (EndsGame.Fast)",
+      "EndsGame.allWords.match_1 (EndsGame.Fast)",
+      "EndsGame.attainProp (EndsGame.Cert)",
       "EndsGame.blockA (EndsGame.Defs)",
       "EndsGame.blockB (EndsGame.Defs)",
+      "EndsGame.censusAll (EndsGame.Census)",
       "EndsGame.censusLongest (EndsGame.Defs)",
       "EndsGame.censusLongestWord (EndsGame.Defs)",
+      "EndsGame.censusPre (EndsGame.Census)",
+      "EndsGame.censusTop (EndsGame.Census)",
+      "EndsGame.certForms (EndsGame.CertData)",
+      "EndsGame.certHints (EndsGame.CertData)",
+      "EndsGame.chainOk (EndsGame.Cert)",
+      "EndsGame.comp (EndsGame.Chain)",
+      "EndsGame.constSum (EndsGame.Basic)",
+      "EndsGame.constSum._f (EndsGame.Basic)",
+      "EndsGame.constSum.match_1 (EndsGame.Basic)",
+      "EndsGame.fhit (EndsGame.Fast)",
+      "EndsGame.fhit._f (EndsGame.Fast)",
+      "EndsGame.fhit.match_1 (EndsGame.Fast)",
+      "EndsGame.fmiss (EndsGame.Fast)",
+      "EndsGame.fmiss._f (EndsGame.Fast)",
+      "EndsGame.fmiss.match_1 (EndsGame.Fast)",
+      "EndsGame.formAt (EndsGame.Cert)",
+      "EndsGame.frun (EndsGame.Fast)",
+      "EndsGame.frun._f (EndsGame.Fast)",
+      "EndsGame.frun.match_1 (EndsGame.Fast)",
+      "EndsGame.fscan (EndsGame.Fast)",
+      "EndsGame.fscan._f (EndsGame.Fast)",
+      "EndsGame.fscan.match_1 (EndsGame.Fast)",
+      "EndsGame.fstep (EndsGame.Fast)",
+      "EndsGame.fstep.match_1 (EndsGame.Fast)",
+      "EndsGame.fvan (EndsGame.Fast)",
+      "EndsGame.fvan._f (EndsGame.Fast)",
+      "EndsGame.fvan.match_1 (EndsGame.Fast)",
+      "EndsGame.gM1 (EndsGame.Chain)",
+      "EndsGame.gM2 (EndsGame.Chain)",
+      "EndsGame.gM3 (EndsGame.Chain)",
+      "EndsGame.gQ0 (EndsGame.Chain)",
+      "EndsGame.gRF (EndsGame.Chain)",
+      "EndsGame.gS0 (EndsGame.Chain)",
+      "EndsGame.gT (EndsGame.Chain)",
+      "EndsGame.gU (EndsGame.Chain)",
+      "EndsGame.gU1 (EndsGame.Chain)",
+      "EndsGame.gV (EndsGame.Chain)",
+      "EndsGame.gZj (EndsGame.Chain)",
+      "EndsGame.gamesProp (EndsGame.Runs)",
       "EndsGame.genBlockLength (EndsGame.Defs)",
+      "EndsGame.genCheck (EndsGame.Cert)",
       "EndsGame.genConst (EndsGame.Defs)",
       "EndsGame.genCopiesAtThree (EndsGame.Defs)",
       "EndsGame.genCost (EndsGame.Defs)",
+      "EndsGame.genLen (EndsGame.Chain)",
+      "EndsGame.genNext (EndsGame.Chain)",
+      "EndsGame.genProp (EndsGame.Chain)",
       "EndsGame.genSlope (EndsGame.Defs)",
       "EndsGame.genStart (EndsGame.Defs)",
       "EndsGame.genStart._f (EndsGame.Defs)",
       "EndsGame.genStart.match_1 (EndsGame.Defs)",
+      "EndsGame.hintAt (EndsGame.Cert)",
       "EndsGame.isSwapMove (EndsGame.Defs)",
+      "EndsGame.lmm (EndsGame.Machine)",
+      "EndsGame.lmm._f (EndsGame.Machine)",
+      "EndsGame.lmm.match_1 (EndsGame.Machine)",
+      "EndsGame.loopProp (EndsGame.Runs)",
       "EndsGame.loopWord (EndsGame.Defs)",
+      "EndsGame.lrun (EndsGame.Machine)",
+      "EndsGame.lrun._f (EndsGame.Machine)",
+      "EndsGame.lrun.match_1 (EndsGame.Machine)",
+      "EndsGame.lrun.match_3 (EndsGame.Machine)",
+      "EndsGame.lstep (EndsGame.Machine)",
+      "EndsGame.lstep._sparseCasesOn_3 (EndsGame.Machine)",
+      "EndsGame.lstep.match_1 (EndsGame.Machine)",
+      "EndsGame.lstep.match_3 (EndsGame.Machine)",
       "EndsGame.markOld (EndsGame.Defs)",
+      "EndsGame.nextLen (EndsGame.Machine)",
       "EndsGame.ofBits (EndsGame.Defs)",
+      "EndsGame.pM (EndsGame.Cert)",
+      "EndsGame.pRF (EndsGame.Cert)",
+      "EndsGame.packWord (EndsGame.CensusPacked)",
+      "EndsGame.packedStep (EndsGame.CensusPacked)",
+      "EndsGame.packedStep.match_1 (EndsGame.CensusPacked)",
+      "EndsGame.packedVan (EndsGame.CensusPacked)",
+      "EndsGame.packedVan._f (EndsGame.CensusPacked)",
+      "EndsGame.packedVan.match_1 (EndsGame.CensusPacked)",
+      "EndsGame.partProp (EndsGame.Cert)",
+      "EndsGame.pushed (EndsGame.Machine)",
       "EndsGame.randomWord (EndsGame.Defs)",
+      "EndsGame.reform (EndsGame.Chain)",
+      "EndsGame.reformOf (EndsGame.Chain)",
       "EndsGame.rep (EndsGame.Defs)",
       "EndsGame.rep._f (EndsGame.Defs)",
       "EndsGame.rep.match_1 (EndsGame.Defs)",
       "EndsGame.run (EndsGame.Defs)",
       "EndsGame.run._f (EndsGame.Defs)",
       "EndsGame.run.match_1 (EndsGame.Defs)",
+      "EndsGame.sdec (EndsGame.Fast)",
+      "EndsGame.slopeSum (EndsGame.Basic)",
+      "EndsGame.slopeSum._f (EndsGame.Basic)",
+      "EndsGame.smallKProp (EndsGame.Runs)",
+      "EndsGame.ssize (EndsGame.Machine)",
+      "EndsGame.start (EndsGame.Fast)",
+      "EndsGame.startProp (EndsGame.Cert)",
       "EndsGame.step (EndsGame.Defs)",
       "EndsGame.step.match_1 (EndsGame.Defs)",
       "EndsGame.swapCount (EndsGame.Defs)",
       "EndsGame.swapCount._f (EndsGame.Defs)",
+      "EndsGame.tdecode (EndsGame.Machine)",
+      "EndsGame.tfix (EndsGame.Fast)",
+      "EndsGame.tfix._sparseCasesOn_1 (EndsGame.Fast)",
+      "EndsGame.tfix.match_1 (EndsGame.Fast)",
       "EndsGame.trun (EndsGame.Defs)",
       "EndsGame.trun._f (EndsGame.Defs)",
       "EndsGame.trun.match_1 (EndsGame.Defs)",
       "EndsGame.tstep (EndsGame.Defs)",
       "EndsGame.tstep.match_1 (EndsGame.Defs)",
+      "EndsGame.vanOk (EndsGame.Census)",
       "EndsGame.word10 (EndsGame.Defs)",
       "EndsGame.word1000 (EndsGame.Defs)",
-      "EndsGame.word10Trace (EndsGame.Defs)"
+      "EndsGame.word10Trace (EndsGame.Defs)",
+      "EndsGame.wordBits (EndsGame.CensusPacked)",
+      "EndsGame.wordBits._f (EndsGame.CensusPacked)",
+      "EndsGame.wordBits.match_1 (EndsGame.CensusPacked)"
     ],
-    "custom_definition_count": 39,
+    "custom_definition_count": 170,
     "spec_comparator_checked": 81,
-    "spec_mismatches": [],
-    "stderr_tail": ""
+    "spec_mismatches": []
   },
   "kernel_fidelity": {
     "ok": true,
@@ -1387,1350 +3064,6 @@
         "name": "EndsGame.Sanity.isGenerationLength_rejects",
         "statement": "¬EndsGame.IsGenerationLength EndsGame.word10 4"
       }
-    ],
-    "bridges": [],
-    "packet_sha256": "67fbbe07448437f2626b15779108169e1ed36d8581901dea63aaa929b4172670"
-  },
-  "target": "EndsGame",
-  "spec_file": "Challenge.lean",
-  "blind_spec_file": null,
-  "sanity_file": "EndsGame/Sanity.lean",
-  "source_doc": "/work/build/ends-game/lean/sources/claims.md",
-  "source_files": 22,
-  "sources_sha256": "c240b342646463c3c0e398e91559caff619ea8130d9a3784ddd2b6644bbf2a26",
-  "per_file_sha256": {
-    "EndsGame.lean": "b57a6466d97bad388a6299e51a4c176bf68e314b5f6d059603bddbda6ebe46f9",
-    "EndsGame/Basic.lean": "7f0bc3df9d1fd5a4523b0cd5c38a1552899a8c5612e8796b47eac243dcf3fd98",
-    "EndsGame/Census.lean": "f7cf1e345790c1074e1880bfad2a5af76eabcda7c722135732f7c6d61ac92d2c",
-    "EndsGame/Census10A.lean": "9f5a1940787ac81728d386a70f64137ded42b6d3ea35bd903299dece9f5c86b5",
-    "EndsGame/Census10B.lean": "bc1f2dffb185170093846e5500960527f46d1738cb0979686f35858e0620fe91",
-    "EndsGame/Census10C.lean": "21703233a25fa3eb6d6f256444570eb1794f6a6db38db24db5b59120bbe1ea9c",
-    "EndsGame/Census10D.lean": "e874cc7e08fb8161bd52e5e039ef2a4abe0cac9844373d08f1685cca220157e8",
-    "EndsGame/Census9A.lean": "5bf807d1c8eec84bcc7d0f64139a9ad8a106dac36b77e30e87b254483d9f0cf1",
-    "EndsGame/Census9B.lean": "938dbd65e15a532a8e32d81c4962304f06796d92dd3f29d4581d61fda2c8a553",
-    "EndsGame/CensusLow.lean": "db93f6d2734721c634af0168714a54eac6d22412da5488ced89e616a60e2818c",
-    "EndsGame/CensusPacked.lean": "2dc7f3cb6bb925fdd785afeb9556e277abeeb8a270480576c6f436db83c2a39b",
-    "EndsGame/CensusWindow.lean": "d6c1cf7070a85a1b1f387a60079467ad5fb54758d5a3347fe06bf7ff64c28813",
-    "EndsGame/Cert.lean": "9d6e79f6e73765a1d6855709f9b694232542eab03fe2c37d24854729d81a5f8c",
-    "EndsGame/CertData.lean": "999e691da8b5cf88c9d2844389b8203ca7831015ae5a346de09b9d6387866451",
-    "EndsGame/Chain.lean": "f0b52b6b5a37847763c46908f98c81bd7b918b84883cb16722aaa1d59788d8ac",
-    "EndsGame/Defs.lean": "49575007c4a44b476c9239bf0e7d1ce49cf04b71a307d61106a83e91da880ba5",
-    "EndsGame/Fast.lean": "c8921b6ea02cc0c9eea14cb922e870fff03f939fb7b06b4e2cafe90cf19ed5bd",
-    "EndsGame/Machine.lean": "d94a894189ee2b49eb2f0ebca33c731b01b4af66c903efcdd6dc8cbff4ac60f0",
-    "EndsGame/Periodic.lean": "426c4eba4e821fd9bcaa9169feef6cacbe3de9e292e9b901f4207a9a04372c4e",
-    "EndsGame/Runs.lean": "c1084fbcf9ee12dde6ade9bffb439c50e784380e35a021ebfeccb2e5456d000f",
-    "EndsGame/Sanity.lean": "51b69425006eeed6ab9761f304902d598c21037604916a891b82650d55f26317",
-    "EndsGame/Verify.lean": "dd13cf98e76519b8c6c48c7dbcbd4502f695eb522f984f6a262ea45e79cadd95"
-  },
-  "per_file_code_signatures": {
-    "EndsGame.lean": {
-      "code_sha256": "fd7245ac3216cf69b969fb3472e7db243d91ef3ae1645fa34563aeff31d29e0b",
-      "code_lines": 11,
-      "doc_slots": [
-        [
-          11,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/Basic.lean": {
-      "code_sha256": "c1efca32fbfe7a0150512133c7efb907294c0da00ea8dfd4dc3ab1507590d978",
-      "code_lines": 524,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          13,
-          false,
-          "mod_doc"
-        ],
-        [
-          69,
-          false,
-          "mod_doc"
-        ],
-        [
-          69,
-          false,
-          "decl_doc"
-        ],
-        [
-          72,
-          false,
-          "decl_doc"
-        ],
-        [
-          236,
-          false,
-          "mod_doc"
-        ],
-        [
-          236,
-          false,
-          "decl_doc"
-        ],
-        [
-          288,
-          false,
-          "decl_doc"
-        ],
-        [
-          296,
-          false,
-          "decl_doc"
-        ],
-        [
-          308,
-          false,
-          "decl_doc"
-        ],
-        [
-          312,
-          false,
-          "decl_doc"
-        ],
-        [
-          315,
-          false,
-          "decl_doc"
-        ],
-        [
-          319,
-          false,
-          "decl_doc"
-        ],
-        [
-          323,
-          false,
-          "decl_doc"
-        ],
-        [
-          326,
-          false,
-          "decl_doc"
-        ],
-        [
-          328,
-          false,
-          "mod_doc"
-        ],
-        [
-          328,
-          false,
-          "decl_doc"
-        ],
-        [
-          333,
-          false,
-          "decl_doc"
-        ],
-        [
-          340,
-          false,
-          "decl_doc"
-        ],
-        [
-          347,
-          false,
-          "decl_doc"
-        ],
-        [
-          349,
-          false,
-          "mod_doc"
-        ],
-        [
-          349,
-          false,
-          "decl_doc"
-        ],
-        [
-          352,
-          false,
-          "decl_doc"
-        ],
-        [
-          355,
-          false,
-          "decl_doc"
-        ],
-        [
-          359,
-          false,
-          "decl_doc"
-        ],
-        [
-          362,
-          false,
-          "decl_doc"
-        ],
-        [
-          368,
-          false,
-          "decl_doc"
-        ],
-        [
-          374,
-          false,
-          "mod_doc"
-        ],
-        [
-          380,
-          false,
-          "decl_doc"
-        ],
-        [
-          384,
-          false,
-          "decl_doc"
-        ],
-        [
-          393,
-          false,
-          "decl_doc"
-        ],
-        [
-          403,
-          false,
-          "decl_doc"
-        ],
-        [
-          411,
-          false,
-          "decl_doc"
-        ],
-        [
-          414,
-          false,
-          "decl_doc"
-        ],
-        [
-          418,
-          false,
-          "decl_doc"
-        ],
-        [
-          423,
-          false,
-          "decl_doc"
-        ],
-        [
-          427,
-          false,
-          "decl_doc"
-        ],
-        [
-          437,
-          false,
-          "decl_doc"
-        ],
-        [
-          441,
-          false,
-          "decl_doc"
-        ],
-        [
-          448,
-          false,
-          "decl_doc"
-        ],
-        [
-          453,
-          false,
-          "decl_doc"
-        ],
-        [
-          459,
-          false,
-          "mod_doc"
-        ],
-        [
-          459,
-          false,
-          "decl_doc"
-        ],
-        [
-          462,
-          false,
-          "decl_doc"
-        ],
-        [
-          463,
-          false,
-          "decl_doc"
-        ],
-        [
-          464,
-          false,
-          "decl_doc"
-        ],
-        [
-          472,
-          false,
-          "decl_doc"
-        ],
-        [
-          476,
-          false,
-          "decl_doc"
-        ],
-        [
-          479,
-          false,
-          "decl_doc"
-        ],
-        [
-          488,
-          false,
-          "decl_doc"
-        ],
-        [
-          491,
-          false,
-          "decl_doc"
-        ],
-        [
-          500,
-          false,
-          "mod_doc"
-        ],
-        [
-          500,
-          false,
-          "decl_doc"
-        ],
-        [
-          509,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/Census.lean": {
-      "code_sha256": "dc18dee3a9ae25b25259bbab252b3940f20f8ebe49d5757fbac71aedbe7edbdf",
-      "code_lines": 75,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/Census10A.lean": {
-      "code_sha256": "d1f069263265a4e00daf8e28d0e94d633b417f28fb670eb154f4ec9c8c3a7c03",
-      "code_lines": 6,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/Census10B.lean": {
-      "code_sha256": "7cc5f687fea56af3bb7e6181767ab7f1dc866d0580bf0ff4b4e4187af1e9cde6",
-      "code_lines": 6,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/Census10C.lean": {
-      "code_sha256": "00fc3175f49ccb652e578b3fb8f2f380f0fa529e23dd36f4e8899e0e34e18521",
-      "code_lines": 6,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/Census10D.lean": {
-      "code_sha256": "107c905419b9ca90c8a1e473d3def068089301b12a882dc43521910949e45727",
-      "code_lines": 6,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/Census9A.lean": {
-      "code_sha256": "6cb9ad684b6a9ef368f8ee6a8c00fb378a6c3a0cdfb79210747892e0db2881a4",
-      "code_lines": 6,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/Census9B.lean": {
-      "code_sha256": "b94604f792a29021d28d148176332099bfed6f277b98e7ab82dedabb86026c0d",
-      "code_lines": 6,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/CensusLow.lean": {
-      "code_sha256": "c11fca0dfded157eebfaf26e6625bc66c9a5ca093f7427630f569728d37d3a20",
-      "code_lines": 10,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/CensusPacked.lean": {
-      "code_sha256": "0c1c99ac61c2daf16fe60a3669b9ea91b288c9da021d9b752ed68338a1a570d9",
-      "code_lines": 91,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          61,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/CensusWindow.lean": {
-      "code_sha256": "c6b9b4eb9d6ee52af286997354a32c357c4b039797d76d659073e3b20f462270",
-      "code_lines": 15,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/Cert.lean": {
-      "code_sha256": "c136786114a10d1912d41e6d8466bbe42679bbf24321954fab4c782aef31719c",
-      "code_lines": 61,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          52,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/CertData.lean": {
-      "code_sha256": "1c4d4a39baccf1e5233f163c5e8cc1245210ac2dce9449286e78fc461e0c1b7b",
-      "code_lines": 132,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ],
-        [
-          99,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/Chain.lean": {
-      "code_sha256": "37d1268069b56f3e8c1aa7dbd4446b2fe5377c6f9f5267f1c3f135ec9a59c547",
-      "code_lines": 374,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "mod_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "mod_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          100,
-          false,
-          "decl_doc"
-        ],
-        [
-          129,
-          false,
-          "mod_doc"
-        ],
-        [
-          129,
-          false,
-          "decl_doc"
-        ],
-        [
-          134,
-          false,
-          "decl_doc"
-        ],
-        [
-          144,
-          false,
-          "decl_doc"
-        ],
-        [
-          149,
-          false,
-          "decl_doc"
-        ],
-        [
-          155,
-          false,
-          "decl_doc"
-        ],
-        [
-          168,
-          false,
-          "mod_doc"
-        ],
-        [
-          168,
-          false,
-          "decl_doc"
-        ],
-        [
-          178,
-          false,
-          "decl_doc"
-        ],
-        [
-          179,
-          false,
-          "decl_doc"
-        ],
-        [
-          180,
-          false,
-          "decl_doc"
-        ],
-        [
-          181,
-          false,
-          "decl_doc"
-        ],
-        [
-          183,
-          false,
-          "decl_doc"
-        ],
-        [
-          184,
-          false,
-          "decl_doc"
-        ],
-        [
-          185,
-          false,
-          "decl_doc"
-        ],
-        [
-          187,
-          false,
-          "decl_doc"
-        ],
-        [
-          188,
-          false,
-          "decl_doc"
-        ],
-        [
-          189,
-          false,
-          "decl_doc"
-        ],
-        [
-          190,
-          false,
-          "decl_doc"
-        ],
-        [
-          192,
-          false,
-          "decl_doc"
-        ],
-        [
-          195,
-          false,
-          "decl_doc"
-        ],
-        [
-          197,
-          false,
-          "decl_doc"
-        ],
-        [
-          216,
-          false,
-          "decl_doc"
-        ],
-        [
-          224,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/Defs.lean": {
-      "code_sha256": "0cadc2fab4c31aea63b14b1c782d8575582334c492170c0d00cce3b35bcd9d65",
-      "code_lines": 86,
-      "doc_slots": [
-        [
-          1,
-          false,
-          "mod_doc"
-        ],
-        [
-          3,
-          false,
-          "decl_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          45,
-          false,
-          "decl_doc"
-        ],
-        [
-          47,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          56,
-          false,
-          "decl_doc"
-        ],
-        [
-          59,
-          false,
-          "decl_doc"
-        ],
-        [
-          62,
-          false,
-          "decl_doc"
-        ],
-        [
-          65,
-          false,
-          "decl_doc"
-        ],
-        [
-          67,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          78,
-          false,
-          "decl_doc"
-        ],
-        [
-          80,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/Fast.lean": {
-      "code_sha256": "9df95f912b905843a33b0c19e6b625618f712dd00c41e4a56e757f81b8c0f751",
-      "code_lines": 255,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          90,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          107,
-          false,
-          "mod_doc"
-        ],
-        [
-          107,
-          false,
-          "decl_doc"
-        ],
-        [
-          157,
-          false,
-          "decl_doc"
-        ],
-        [
-          185,
-          false,
-          "decl_doc"
-        ],
-        [
-          209,
-          false,
-          "decl_doc"
-        ],
-        [
-          245,
-          false,
-          "mod_doc"
-        ],
-        [
-          245,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/Machine.lean": {
-      "code_sha256": "1505c33c0cfbd3f030ce077ffe827815c808e57b9323d4f58800a4005e838c79",
-      "code_lines": 484,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          59,
-          false,
-          "mod_doc"
-        ],
-        [
-          59,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "mod_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          102,
-          false,
-          "decl_doc"
-        ],
-        [
-          103,
-          false,
-          "decl_doc"
-        ],
-        [
-          104,
-          false,
-          "decl_doc"
-        ],
-        [
-          178,
-          false,
-          "decl_doc"
-        ],
-        [
-          262,
-          false,
-          "decl_doc"
-        ],
-        [
-          286,
-          false,
-          "mod_doc"
-        ],
-        [
-          301,
-          false,
-          "mod_doc"
-        ],
-        [
-          301,
-          false,
-          "decl_doc"
-        ],
-        [
-          302,
-          false,
-          "decl_doc"
-        ],
-        [
-          304,
-          false,
-          "decl_doc"
-        ],
-        [
-          319,
-          false,
-          "decl_doc"
-        ],
-        [
-          320,
-          false,
-          "decl_doc"
-        ],
-        [
-          327,
-          false,
-          "decl_doc"
-        ],
-        [
-          426,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/Periodic.lean": {
-      "code_sha256": "addb78235d16043eab8c94dbaea416aa2a726c74ce8d4fd9d333e8d28a97731b",
-      "code_lines": 128,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          60,
-          false,
-          "decl_doc"
-        ],
-        [
-          67,
-          false,
-          "decl_doc"
-        ],
-        [
-          72,
-          false,
-          "mod_doc"
-        ],
-        [
-          109,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/Runs.lean": {
-      "code_sha256": "59a36bc2eb28ee8242eb4d6ab3f8c9824fc1b57c5f73098e67e30ba3e393f350",
-      "code_lines": 69,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "mod_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "mod_doc"
-        ],
-        [
-          60,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/Sanity.lean": {
-      "code_sha256": "299832096741989552293786757e8f85a29679b506b42ac132b9ae2a482e9ccc",
-      "code_lines": 133,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          71,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "EndsGame/Verify.lean": {
-      "code_sha256": "4dc42b1cc49d9f0e5c2a9fdddc709b5b71c7c659a15dc14c22dcbf692ee4ed28",
-      "code_lines": 44,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "6ac5e8ae379faf8bd0e024d1155d2a2d1bef7e23e03fb3ba202d88ab2ea7429a",
-    "lakefile.toml": "32a219a1440ac858772d7fd8060e854d552034f07cc1046b7de53a7f83755fc8"
-  },
-  "allow_native_decide": false,
-  "fidelity_mode": true,
-  "audit": {
-    "ok": true,
-    "file": "audit.md"
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "EndsGame.Sanity.abk_exact_period_nonvacuous",
-      "EndsGame.Sanity.abk_length_bounds_nonvacuous",
-      "EndsGame.Sanity.abk_longest_attained_nonvacuous",
-      "EndsGame.Sanity.abk_longer_after_start_nonvacuous",
-      "EndsGame.Sanity.abk_second_shortest_attained_nonvacuous",
-      "EndsGame.Sanity.abk_swap_count_nonvacuous",
-      "EndsGame.Sanity.abk_orbits_disjoint_nonvacuous",
-      "EndsGame.Sanity.infinitely_many_loops_nonvacuous",
-      "EndsGame.Sanity.abk_generation_length_nonvacuous",
-      "EndsGame.Sanity.abk_generation_shape_nonvacuous",
-      "EndsGame.Sanity.abk_return_in_generation_31_nonvacuous",
-      "EndsGame.Sanity.genStart_thirty_nonvacuous",
-      "EndsGame.Sanity.loop_swap_balance_nonvacuous",
-      "EndsGame.Sanity.loop_period_dvd_five_nonvacuous",
-      "EndsGame.Sanity.distinct_periods_disjoint_orbits_nonvacuous",
-      "EndsGame.Sanity.exactPeriod_distinct_words_nonvacuous",
-      "EndsGame.Sanity.swap_adds_three_nonvacuous",
-      "EndsGame.Sanity.erase_removes_two_nonvacuous",
-      "EndsGame.Sanity.loop3940_lengths_nonvacuous",
-      "EndsGame.Sanity.abk_disjoint_loop3940_nonvacuous",
-      "EndsGame.Sanity.ab_length_bounds_nonvacuous",
-      "EndsGame.Sanity.blockA_step_one_off_loop3940_nonvacuous",
-      "EndsGame.Sanity.blockA_off_loop3940_nonvacuous",
-      "EndsGame.Sanity.blockA_not_periodic_nonvacuous",
-      "EndsGame.Sanity.word10_trace_nonvacuous",
-      "EndsGame.Sanity.census_vanish_nonvacuous",
-      "EndsGame.Sanity.census_longest_attained_nonvacuous",
-      "EndsGame.Sanity.ofBits_value",
-      "EndsGame.Sanity.ofBits_rejects",
-      "EndsGame.Sanity.step_swap_value",
-      "EndsGame.Sanity.step_rejects",
-      "EndsGame.Sanity.run_value",
-      "EndsGame.Sanity.run_rejects",
-      "EndsGame.Sanity.rep_value",
-      "EndsGame.Sanity.rep_rejects",
-      "EndsGame.Sanity.isSwapMove_value",
-      "EndsGame.Sanity.isSwapMove_rejects",
-      "EndsGame.Sanity.swapCount_value",
-      "EndsGame.Sanity.swapCount_rejects",
-      "EndsGame.Sanity.isExactPeriod_value",
-      "EndsGame.Sanity.isExactPeriod_rejects",
-      "EndsGame.Sanity.gameLength_value",
-      "EndsGame.Sanity.gameLength_rejects",
-      "EndsGame.Sanity.tstep_value",
-      "EndsGame.Sanity.tstep_rejects",
-      "EndsGame.Sanity.trun_value",
-      "EndsGame.Sanity.trun_rejects",
-      "EndsGame.Sanity.markOld_value",
-      "EndsGame.Sanity.markOld_rejects",
-      "EndsGame.Sanity.hasOld_value",
-      "EndsGame.Sanity.hasOld_rejects",
-      "EndsGame.Sanity.isGenerationLength_value",
-      "EndsGame.Sanity.isGenerationLength_rejects",
-      "EndsGame.Sanity.blockA_value",
-      "EndsGame.Sanity.blockA_rejects",
-      "EndsGame.Sanity.blockB_value",
-      "EndsGame.Sanity.blockB_rejects",
-      "EndsGame.Sanity.loopWord_value",
-      "EndsGame.Sanity.loopWord_rejects",
-      "EndsGame.Sanity.word10_value",
-      "EndsGame.Sanity.word10_rejects",
-      "EndsGame.Sanity.word1000_value",
-      "EndsGame.Sanity.word1000_rejects",
-      "EndsGame.Sanity.randomWord_value",
-      "EndsGame.Sanity.randomWord_rejects",
-      "EndsGame.Sanity.genConst_value",
-      "EndsGame.Sanity.genConst_rejects",
-      "EndsGame.Sanity.genSlope_value",
-      "EndsGame.Sanity.genSlope_rejects",
-      "EndsGame.Sanity.genBlockLength_value",
-      "EndsGame.Sanity.genBlockLength_rejects",
-      "EndsGame.Sanity.genCopiesAtThree_value",
-      "EndsGame.Sanity.genCopiesAtThree_rejects",
-      "EndsGame.Sanity.genCost_value",
-      "EndsGame.Sanity.genCost_rejects",
-      "EndsGame.Sanity.genStart_value",
-      "EndsGame.Sanity.genStart_rejects",
-      "EndsGame.Sanity.word10Trace_value",
-      "EndsGame.Sanity.word10Trace_rejects",
-      "EndsGame.Sanity.censusLongest_value",
-      "EndsGame.Sanity.censusLongest_rejects",
-      "EndsGame.Sanity.censusLongestWord_value",
-      "EndsGame.Sanity.censusLongestWord_rejects"
-    ],
-    "nonvacuous_witnesses": 27,
-    "positive_tests": 28,
-    "negative_tests": 28,
-    "errors": []
-  },
-  "blind_spec": null
+    ]
+  }
 }

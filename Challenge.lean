@@ -251,7 +251,9 @@ theorem abk_return_in_generation_31 (m : Nat) :
         HasOld (trun s (markOld (run (genStart 30 (m + 3)) (blockA ++ rep blockB (m + 3))))) :=
   sorry
 
-/-- The 30 generations take `3845 + 3560 k` moves in all. -/
+/-- Arithmetic identity for the tabulated 30-generation schedule:
+`genStart 30 k = 3845 + 3560 * k` for every `k` (matching the actual duration of
+the first 30 generations of `A · B^k` for `k ≥ 3` via `abk_generation_length`). -/
 theorem genStart_thirty (k : Nat) : genStart 30 k = 3845 + 3560 * k :=
   sorry
 

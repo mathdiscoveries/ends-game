@@ -21,7 +21,7 @@ public import EndsGame.Census
 * The generation laws for `k ≥ 3`: the 30 generation lengths `c_g + s_g k`, the
   shape of each generation's starting word, and the return to `A · B^k` 95
   moves into generation 31.
-* Every loop: `5 · swaps = 2 · period`, so `5` divides the period.
+* Every loop through a nonempty word: `5 · swaps = 2 · period`, so `5` divides the period.
 * The 3,940-loop and the word `A`; the games from `10`, `1000` and the random
   100-letter word; the census of all words of length at most 10.
 
@@ -448,11 +448,13 @@ theorem abk_return_in_generation_31 (m : Nat) :
   rw [(chain_seg m 30 (Nat.le_refl _)).1]
   exact ⟨(partial_facts m).1, (partial_facts m).2.2⟩
 
-/-- The 30 generations take `3845 + 3560 k` moves in all. -/
+/-- Arithmetic identity for the tabulated 30-generation schedule:
+`genStart 30 k = 3845 + 3560 * k` for every `k` (matching the actual duration of
+the first 30 generations of `A · B^k` for `k ≥ 3` via `abk_generation_length`). -/
 theorem genStart_thirty (k : Nat) : genStart 30 k = 3845 + 3560 * k :=
   genStart_thirty_eq k
 
-/-! ## Every loop -/
+/-! ## Every loop through a nonempty word -/
 
 /-- On a loop through a nonempty word, `5 · swaps = 2 · period`. -/
 theorem loop_swap_balance (w : List Bool) (p : Nat) (hw : w ≠ []) (h : run p w = w) :
