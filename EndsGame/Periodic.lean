@@ -90,8 +90,8 @@ theorem exactPeriod_inj (w : List Bool) (p : Nat) (h : IsExactPeriod w p) (i j :
     rw [← run_add, Nat.add_sub_of_le (Nat.le_of_lt hij)]
     exact heq
 
-/-- A word that returns to itself after `p` moves and is longer than every word
-met after `1..p-1` moves has exact period `p`. -/
+/-- A word that returns to itself after `p` moves and is strictly shorter than
+every word met after `1..p-1` moves has exact period `p`. -/
 theorem exactPeriod_of_shorter (w : List Bool) (p : Nat) (hp : 0 < p) (h : run p w = w)
     (hlen : ∀ m, 0 < m → m < p → w.length < (run m w).length) : IsExactPeriod w p := by
   refine ⟨hp, h, ?_⟩

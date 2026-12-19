@@ -20,9 +20,9 @@ A *form* `(X, Y, Z, c)` stands for the words `X · Y^(N + c) · Z`, `N ≥ 0`. A
    bottom of the stack (`n3` moves).
 
 The word left is `P · Q^M · R`, which is rewritten in canonical form
-`X' · Y'^(d1 + M + d2) · Z'` by the rotation identity. The checker `genOk`
-runs the three phases on concrete words (no `N` appears) and the soundness
-theorem `gen_sound` turns its success into a statement valid for every `N`:
+`X' · Y'^(d1 + M + d2) · Z'` by the rotation identity. The proposition `genProp`
+checks the three phases on concrete words (no `N` appears) and the soundness
+theorem `gen_sound` turns it into a statement valid for every `N`:
 the generation lasts exactly `n1 + M n2 + n3` moves, ends at the next form, and
 every word on the way has length within the given affine bounds.
 
