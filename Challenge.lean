@@ -130,18 +130,19 @@ def word1000 : List Bool :=
 def randomWord : List Bool :=
   ofBits 100 0b0010111100101101100100001010011010011010010110111101011011010011101011000000111110100101101111101100
 
-/-- Constant parts `c_g` of the 30 generation costs `c_g + s_g k` of `A·B^k`
-(generation `g + 1` is entry `g`). -/
+/-- Constant parts `c_g` of the first 30 generation costs `c_g + s_g k` of
+`A·B^k` for `k ≥ 3` (0-based index `g` gives generation `g + 1`). -/
 def genConst : List Nat :=
   [83, 101, 120, 107, 96, 89, 120, 135, 130, 121, 132, 143, 138, 107, 122,
    154, 139, 150, 96, 155, 169, 115, 97, 152, 147, 174, 108, 154, 178, 113]
 
-/-- Per-copy costs `s_g` of the 30 generations of `A·B^k`. -/
+/-- Per-copy costs `s_g` of the first 30 generations of `A·B^k` for `k ≥ 3`. -/
 def genSlope : List Nat :=
   [94, 116, 92, 108, 94, 124, 128, 132, 126, 126, 136, 128, 108, 120, 142,
    126, 128, 104, 144, 128, 104, 102, 136, 136, 138, 106, 120, 126, 96, 92]
 
-/-- Length of the repeated block in the word that starts each generation. -/
+/-- Length of the repeated block in the word that starts each of the first 30
+generations of `A·B^k` for `k ≥ 3`. -/
 def genBlockLength : List Nat :=
   [52, 74, 52, 68, 52, 74, 76, 80, 76, 74, 82, 80, 64, 68, 88,
    74, 82, 56, 88, 80, 64, 56, 82, 80, 88, 62, 70, 80, 58, 56]
@@ -152,11 +153,18 @@ def genCopiesAtThree : List Nat :=
   [3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2,
    2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
 
-/-- The number of moves of generation `g` (0-based) of `A·B^k`. -/
+/-- Tabulated linear formula `c_g + s_g k` from `genConst` and `genSlope`
+(defaulting to `0` for `g ≥ 30`). For `k ≥ 3` and `0 ≤ g < 30`, this equals the
+actual number of moves of generation `g + 1` (0-based index `g`) of `A·B^k`
+(see `EndsGame.abk_generation_length`); it does not model actual generation
+lengths for `k < 3` or `g ≥ 30`. -/
 def genCost (g k : Nat) : Nat :=
   genConst.getD g 0 + genSlope.getD g 0 * k
 
-/-- The move at which generation `g` (0-based) of `A·B^k` starts. -/
+/-- Cumulative sum of `genCost i k` for `0 ≤ i < g` (staying constant for
+`g > 30` since `genCost i k = 0` for `i ≥ 30`). For `k ≥ 3` and `0 ≤ g ≤ 30`,
+this equals the actual start move of generation `g + 1` (0-based index `g`) of
+`A·B^k`; it does not model actual start times for `k < 3` or `g > 30`. -/
 def genStart : Nat → Nat → Nat
   | 0, _ => 0
   | g + 1, k => genStart g k + genCost g k

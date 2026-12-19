@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "EndsGame",
   "spec_module": "Challenge",
-  "sources_sha256": "64e78c8d40088e4071856b27a30c68cf4c5d28bbc998d591168f0d11c4eb60e3",
+  "sources_sha256": "1625634f83f8941d56981aa1dd9b8a45f3999ed6e15ee7c4dff90a6af3ddb45e",
   "claims": [
     {
       "claim_id": "abk_exact_period",

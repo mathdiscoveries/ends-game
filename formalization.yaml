@@ -12,8 +12,9 @@ project:
     [48 + 52k, 114 + 88k] attaining both bounds and the strict interior minimum 49 + 52k,
     and 1576 + 1424k swap-and-add moves per turn. It also establishes the 30-generation
     symbolic law for k >= 3, universal loop balance 5 * swaps = 2 * period (so 5 divides
-    every nonempty loop period), refutation of the single 3940-loop claim, exact traces for
-    sample vanishing words, and an exhaustive vanishing census up to length 10. Companion
+    every nonempty loop period), refutation of the single 3940-loop claim, the exact
+    27-row trace for 10, exact vanishing times and peak lengths for 1000 and the fixed
+    seed-1 100-bit sample, and an exhaustive vanishing census up to length 10. Companion
     page and verification archive: https://mathdiscoveries.org/results/ends-game
   authors:
     - "Tyler B. Hughes"
@@ -139,7 +140,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Pure Lean 4 formalization (zero Mathlib dependency, zero sorry, zero native_decide, standard axioms only). Exposes all 42 compared theorems covering the A B^k infinite loop family, 30-generation symbolic transition law, general loop balance, 3940-loop and single-loop refutation, vanishing traces, and length <= 10 census."
+  scope: "Pure Lean 4 formalization (zero Mathlib dependency, zero sorry, zero native_decide, standard axioms only). Exposes all 42 compared theorems covering the A B^k infinite loop family, 30-generation symbolic transition law, general loop balance, 3940-loop and single-loop refutation, the exact 27-row trace (with vanishing time, swap count, peak length, and four generation lengths) for 10, exact vanishing times and peak lengths for 1000 and the fixed seed-1 100-bit sample, and the exhaustive length <= 10 census."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

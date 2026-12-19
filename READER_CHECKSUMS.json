@@ -3,6 +3,395 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
   "files": [
     {
+      "path": "Challenge.lean",
+      "source_sha256": "661a9b48048ee23a8602474c730ad1ef576a86d1e6cd600e707f10491ce8057c",
+      "source_lines": 409,
+      "reader_sha256": "661a9b48048ee23a8602474c730ad1ef576a86d1e6cd600e707f10491ce8057c",
+      "reader_lines": 409,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "42f2097ae9bd26049b92eeb5aa1bceaf4e9ad209b32b2c95b55fdfb1680182da",
+      "dossier_code_sha256": "261a9f387e700486e6feea9308096246794d0f97eaaf6bee74bd108ec24894d6",
+      "dossier_doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "mod_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "EndsGame.lean",
+      "source_sha256": "9a18371910ab6d774da7512d55796980aca91e7ebd5b3e4fa479be42e926e905",
+      "source_lines": 27,
+      "reader_sha256": "9a18371910ab6d774da7512d55796980aca91e7ebd5b3e4fa479be42e926e905",
+      "reader_lines": 27,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b57a6466d97bad388a6299e51a4c176bf68e314b5f6d059603bddbda6ebe46f9",
+      "dossier_code_sha256": "fd7245ac3216cf69b969fb3472e7db243d91ef3ae1645fa34563aeff31d29e0b",
+      "dossier_doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
       "path": "EndsGame/Basic.lean",
       "source_sha256": "23d5dd8bc4fdbd94bae98f2cc7671eaeae8b0bbd2cb7fd6462df1e96fc6e863b",
       "source_lines": 704,
@@ -290,18 +679,202 @@
       ]
     },
     {
+      "path": "EndsGame/Defs.lean",
+      "source_sha256": "203dfba4b628a6c61fd838f5ff1fb76d9dbf15f4235f9c4a3f2d8b699fb7a883",
+      "source_lines": 187,
+      "reader_sha256": "203dfba4b628a6c61fd838f5ff1fb76d9dbf15f4235f9c4a3f2d8b699fb7a883",
+      "reader_lines": 187,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "49575007c4a44b476c9239bf0e7d1ce49cf04b71a307d61106a83e91da880ba5",
+      "dossier_code_sha256": "0cadc2fab4c31aea63b14b1c782d8575582334c492170c0d00cce3b35bcd9d65",
+      "dossier_doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "EndsGame/Sanity.lean",
+      "source_sha256": "6936ba749950711adb910de5659a561a0fc44a81bef9283d21b319bd7b4e5b76",
+      "source_lines": 244,
+      "reader_sha256": "6936ba749950711adb910de5659a561a0fc44a81bef9283d21b319bd7b4e5b76",
+      "reader_lines": 244,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "51b69425006eeed6ab9761f304902d598c21037604916a891b82650d55f26317",
+      "dossier_code_sha256": "299832096741989552293786757e8f85a29679b506b42ac132b9ae2a482e9ccc",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          71,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
       "path": "EndsGame/fidelity.json",
       "source_sha256": "4ee8ad0ede369f787be4cec1217d1cc14dd09723bad32968edc49d1809c3f281",
       "source_lines": 633,
-      "reader_sha256": "c59dd6520e349fce21af4785aa721bab7af37c97adc3c369b7cc37a3f78efb9e",
+      "reader_sha256": "58871fd130b644f5a5db4063a29c5d62d98a5a3204c38c0228277423d2bee107",
       "reader_lines": 547,
       "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "EndsGame/receipt.json",
-      "source_sha256": "a1a8738d82df4c6045330206c088d977c7fa32bf1399982f9bcb637fd13d73ca",
-      "source_lines": 3228,
-      "reader_sha256": "938ae1612b402818520aa86188b020f08246f8c5a851fba0c71ee0b01fc29ba8",
+      "source_sha256": "2a4994304ede023417b5becfda7aa1dfb26825a94b8ab4005d4add057665d3ef",
+      "source_lines": 3619,
+      "reader_sha256": "d9f6d32614d51e5d4bee9b7c2fd835a7cddccf544c4558970bdc39918bae98e1",
       "reader_lines": 3069,
       "summary": "standalone reader metadata export"
     },
@@ -315,10 +888,10 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "8d58403b7eb829c5226b51a8482a57aa553f890bacd443cf0b176c2f1c6c21b4",
-      "source_lines": 259,
-      "reader_sha256": "508c9440cf0e60cb5cb1f003a8c82d4156a64d1276b6981e5ffbe11daa81ab33",
-      "reader_lines": 256,
+      "source_sha256": "1d0e9407f2608bdce0bc9c54720ccab1d0758ba039104eaed496f7f1bd3fd794",
+      "source_lines": 260,
+      "reader_sha256": "fe2b4e3fc2934a8de9905c586143babc3e0446b13fb8f2497ef6b979e5f8c59f",
+      "reader_lines": 257,
       "summary": "standalone reader metadata export"
     }
   ]

@@ -12,8 +12,8 @@ public import EndsGame
 
 Named theorems only (no `example`), no `sorry`, standard axioms only.
 
-1. A non-vacuity witness for every `Challenge` theorem with binders: a theorem whose
-   type is that theorem's non-vacuity proposition `∃ b₁, …, ∃ bₙ, True` over
+1. A hypothesis-satisfiability witness for every `Challenge` theorem with binders: a theorem whose
+   type is that theorem's binder-inhabitation proposition `∃ b₁, …, ∃ bₙ, True` over
    every binder, hypotheses included.
 2. For every `Challenge` definition, an affirmative test (a value it computes) and a
    negative test (a planted wrong value it rejects).
@@ -27,7 +27,7 @@ namespace EndsGame.Sanity
 
 open EndsGame
 
-/-! ## Non-vacuity witnesses -/
+/-! ## Hypothesis-satisfiability witnesses -/
 
 theorem abk_exact_period_nonvacuous : ∃ k : Nat, ∃ _ : 1 ≤ k, True :=
   ⟨1, Nat.le_refl 1, trivial⟩

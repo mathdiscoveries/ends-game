@@ -20,7 +20,7 @@ public import EndsGame.Basic
 # The ends game (`EndsGame`)
 
 Library root. The frozen statements are in `Challenge.lean`, the proofs in
-`EndsGame/Basic.lean`; `EndsGame/Sanity.lean` holds the non-vacuity
+`EndsGame/Basic.lean`; `EndsGame/Sanity.lean` holds the hypothesis-satisfiability
 witnesses and definition tests, `EndsGame/Verify.lean` the axiom audit.
 
 Generated and checked by AI systems.
