@@ -1,0 +1,1156 @@
+{
+  "schema_version": 2,
+  "paper_title": "The Ends Game on Binary Words: An Infinite Linear Family of Periodic Orbits",
+  "human_referee_status": "unrefereed",
+  "lean": {
+    "enabled": true,
+    "leandir": "lean",
+    "target": "EndsGame",
+    "root_module": "EndsGame",
+    "verify_file": "EndsGame/Verify.lean",
+    "axioms_out": "EndsGame/axioms.out",
+    "receipt_json": "EndsGame/receipt.json",
+    "allow_native_decide": false,
+    "allow_partial_in_helpers": false,
+    "require_full_verify_coverage": false,
+    "closure_hashes": {
+      "EndsGame.lean": "b57a6466d97bad388a6299e51a4c176bf68e314b5f6d059603bddbda6ebe46f9",
+      "EndsGame/Basic.lean": "23d5dd8bc4fdbd94bae98f2cc7671eaeae8b0bbd2cb7fd6462df1e96fc6e863b",
+      "EndsGame/Census.lean": "f7cf1e345790c1074e1880bfad2a5af76eabcda7c722135732f7c6d61ac92d2c",
+      "EndsGame/Census10A.lean": "9f5a1940787ac81728d386a70f64137ded42b6d3ea35bd903299dece9f5c86b5",
+      "EndsGame/Census10B.lean": "bc1f2dffb185170093846e5500960527f46d1738cb0979686f35858e0620fe91",
+      "EndsGame/Census10C.lean": "21703233a25fa3eb6d6f256444570eb1794f6a6db38db24db5b59120bbe1ea9c",
+      "EndsGame/Census10D.lean": "e874cc7e08fb8161bd52e5e039ef2a4abe0cac9844373d08f1685cca220157e8",
+      "EndsGame/Census9A.lean": "5bf807d1c8eec84bcc7d0f64139a9ad8a106dac36b77e30e87b254483d9f0cf1",
+      "EndsGame/Census9B.lean": "938dbd65e15a532a8e32d81c4962304f06796d92dd3f29d4581d61fda2c8a553",
+      "EndsGame/CensusLow.lean": "db93f6d2734721c634af0168714a54eac6d22412da5488ced89e616a60e2818c",
+      "EndsGame/CensusPacked.lean": "2dc7f3cb6bb925fdd785afeb9556e277abeeb8a270480576c6f436db83c2a39b",
+      "EndsGame/CensusWindow.lean": "d6c1cf7070a85a1b1f387a60079467ad5fb54758d5a3347fe06bf7ff64c28813",
+      "EndsGame/Cert.lean": "9d6e79f6e73765a1d6855709f9b694232542eab03fe2c37d24854729d81a5f8c",
+      "EndsGame/CertData.lean": "999e691da8b5cf88c9d2844389b8203ca7831015ae5a346de09b9d6387866451",
+      "EndsGame/Chain.lean": "f0b52b6b5a37847763c46908f98c81bd7b918b84883cb16722aaa1d59788d8ac",
+      "EndsGame/Defs.lean": "49575007c4a44b476c9239bf0e7d1ce49cf04b71a307d61106a83e91da880ba5",
+      "EndsGame/Fast.lean": "c8921b6ea02cc0c9eea14cb922e870fff03f939fb7b06b4e2cafe90cf19ed5bd",
+      "EndsGame/Machine.lean": "d94a894189ee2b49eb2f0ebca33c731b01b4af66c903efcdd6dc8cbff4ac60f0",
+      "EndsGame/Periodic.lean": "426c4eba4e821fd9bcaa9169feef6cacbe3de9e292e9b901f4207a9a04372c4e",
+      "EndsGame/Runs.lean": "c1084fbcf9ee12dde6ade9bffb439c50e784380e35a021ebfeccb2e5456d000f"
+    },
+    "config_hashes": {
+      "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "lake-manifest.json": "6ac5e8ae379faf8bd0e024d1155d2a2d1bef7e23e03fb3ba202d88ab2ea7429a",
+      "lakefile_stanzas": "888e0a0b94a4c2a92a4d1396b976fc3136b3c97fba80a8ceee6be78453891103"
+    }
+  },
+  "core_definitions": [
+    {
+      "name": "EndsGame.ofBits",
+      "role": "core",
+      "prose_ref": "Section 2 (binary word encoding)",
+      "note": "MSB-first L-bit binary list encoding Bool words preserving leading zeros."
+    },
+    {
+      "name": "EndsGame.step",
+      "role": "core",
+      "prose_ref": "Section 2 (ends-game transition)",
+      "note": "Erase equal front and back bits (or map 1-bit to empty); otherwise complement all bits and append 011."
+    },
+    {
+      "name": "EndsGame.run",
+      "role": "core",
+      "prose_ref": "Section 2 (iterated moves)",
+      "note": "n-fold application of step starting from word w."
+    },
+    {
+      "name": "EndsGame.rep",
+      "role": "core",
+      "prose_ref": "Section 1 (block repetition)",
+      "note": "Concatenation of k copies of block u (written u^k)."
+    },
+    {
+      "name": "EndsGame.isSwapMove",
+      "role": "core",
+      "prose_ref": "Section 2 (swap-move predicate)",
+      "note": "True iff w is nonempty and its first and last bits differ."
+    },
+    {
+      "name": "EndsGame.swapCount",
+      "role": "core",
+      "prose_ref": "Section 2 (swap counter)",
+      "note": "Number of swap-and-add moves among the first n moves from w."
+    },
+    {
+      "name": "EndsGame.IsExactPeriod",
+      "role": "core",
+      "prose_ref": "Section 2 (exact period)",
+      "note": "p > 0, run p w = w, and run m w != w for all 0 < m < p."
+    },
+    {
+      "name": "EndsGame.GameLength",
+      "role": "core",
+      "prose_ref": "Section 2 (vanishing time)",
+      "note": "run n w = [] and run t w != [] for all t < n."
+    },
+    {
+      "name": "EndsGame.tstep",
+      "role": "core",
+      "prose_ref": "Section 2 (tagged transition)",
+      "note": "Ends-game step preserving old/new bit tags on existing bits and tagging appended 011 as new."
+    },
+    {
+      "name": "EndsGame.trun",
+      "role": "core",
+      "prose_ref": "Section 2 (tagged iteration)",
+      "note": "n-fold application of tstep."
+    },
+    {
+      "name": "EndsGame.markOld",
+      "role": "core",
+      "prose_ref": "Section 2 (initial generation tag)",
+      "note": "Marks every bit of w as old (tag = true)."
+    },
+    {
+      "name": "EndsGame.HasOld",
+      "role": "core",
+      "prose_ref": "Section 2 (generation active predicate)",
+      "note": "Exists a bit in tagged word carrying old tag = true."
+    },
+    {
+      "name": "EndsGame.IsGenerationLength",
+      "role": "core",
+      "prose_ref": "Section 2 (generation duration)",
+      "note": "t > 0, no old bit after t tagged steps, and HasOld at all 0 < s < t."
+    },
+    {
+      "name": "EndsGame.blockA",
+      "role": "core",
+      "prose_ref": "Section 1 (48-bit prefix block A)",
+      "note": "Explicit 48-bit block generating the A B^k loop family."
+    },
+    {
+      "name": "EndsGame.blockB",
+      "role": "core",
+      "prose_ref": "Section 1 (52-bit repeating block B)",
+      "note": "Explicit 52-bit repeating block generating the A B^k loop family."
+    },
+    {
+      "name": "EndsGame.loopWord",
+      "role": "core",
+      "prose_ref": "Section 1 (49-bit 3940-loop seed)",
+      "note": "Explicit 49-bit word on the 3940-step periodic orbit."
+    },
+    {
+      "name": "EndsGame.word10",
+      "role": "core",
+      "prose_ref": "Section 2 (hand trace seed 10)",
+      "note": "2-bit seed word 10 vanishing in 26 moves."
+    },
+    {
+      "name": "EndsGame.word1000",
+      "role": "core",
+      "prose_ref": "Section 2 (4-bit seed 1000)",
+      "note": "4-bit seed word 1000 vanishing in 315 moves."
+    },
+    {
+      "name": "EndsGame.randomWord",
+      "role": "core",
+      "prose_ref": "Section 2 (100-bit sample seed)",
+      "note": "Explicit 100-bit word (seed 1) vanishing in 17440 moves."
+    },
+    {
+      "name": "EndsGame.genConst",
+      "role": "core",
+      "prose_ref": "Section 3 (30 constant generation terms c_g)",
+      "note": "30-entry table of fixed move offsets summing to 3845."
+    },
+    {
+      "name": "EndsGame.genSlope",
+      "role": "core",
+      "prose_ref": "Section 3 (30 generation copy slopes s_g)",
+      "note": "30-entry table of per-copy slopes summing to 3560."
+    },
+    {
+      "name": "EndsGame.genBlockLength",
+      "role": "core",
+      "prose_ref": "Section 3 (30 repeated-block lengths |Y_g|)",
+      "note": "30-entry table of block lengths entering each generation."
+    },
+    {
+      "name": "EndsGame.genCopiesAtThree",
+      "role": "core",
+      "prose_ref": "Section 3 (30 baseline copy counts a_g at k=3)",
+      "note": "30-entry table: 3 copies for g < 8, 2 copies for 8 <= g < 30."
+    },
+    {
+      "name": "EndsGame.genCost",
+      "role": "core",
+      "prose_ref": "Section 3 (generation move formula c_g + s_g k)",
+      "note": "Affine formula genConst[g] + genSlope[g] * k; tracks generation g duration for g < 30 and k >= 3."
+    },
+    {
+      "name": "EndsGame.genStart",
+      "role": "core",
+      "prose_ref": "Section 3 (cumulative generation start step)",
+      "note": "Recursive sum of generation costs from 0 to g; tracks generation boundary step for g <= 30 and k >= 3."
+    },
+    {
+      "name": "EndsGame.word10Trace",
+      "role": "core",
+      "prose_ref": "Section 2 (27-entry trace from 10)",
+      "note": "Exact list of 27 words from move 0 through move 26 starting from 10."
+    },
+    {
+      "name": "EndsGame.censusLongest",
+      "role": "core",
+      "prose_ref": "Section 4 (max vanishing game lengths L<=12)",
+      "note": "Table of maximal game lengths [0, 1, 26, ..., 26736] for lengths 0..12."
+    },
+    {
+      "name": "EndsGame.censusLongestWord",
+      "role": "core",
+      "prose_ref": "Section 4 (witness words attaining census maxima)",
+      "note": "Explicit attaining binary words for each length L = 0..12."
+    }
+  ],
+  "theorem_signatures": [
+    {
+      "claim_id": "abk_exact_period",
+      "decl": "EndsGame.abk_exact_period",
+      "applicability": "instantiable",
+      "assumptions_plain": "block copy count k >= 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.abk_exact_period_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "abk_length_bounds",
+      "decl": "EndsGame.abk_length_bounds",
+      "applicability": "instantiable",
+      "assumptions_plain": "copy count k >= 1 and step t >= 0.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.abk_length_bounds_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "abk_longest_attained",
+      "decl": "EndsGame.abk_longest_attained",
+      "applicability": "instantiable",
+      "assumptions_plain": "copy count k >= 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.abk_exact_period_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "abk_longer_after_start",
+      "decl": "EndsGame.abk_longer_after_start",
+      "applicability": "instantiable",
+      "assumptions_plain": "copy count k >= 1 and strict interior step 0 < t < 3940 + 3560k.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.abk_longer_after_start_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "abk_second_shortest_attained",
+      "decl": "EndsGame.abk_second_shortest_attained",
+      "applicability": "instantiable",
+      "assumptions_plain": "copy count k >= 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.abk_exact_period_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "abk_swap_count",
+      "decl": "EndsGame.abk_swap_count",
+      "applicability": "instantiable",
+      "assumptions_plain": "copy count k >= 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.abk_exact_period_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "abk_orbits_disjoint",
+      "decl": "EndsGame.abk_orbits_disjoint",
+      "applicability": "instantiable",
+      "assumptions_plain": "distinct copy counts k >= 1, k_prime >= 1 with k != k_prime, and all step indices i, j.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.abk_orbits_disjoint_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "infinitely_many_loops",
+      "decl": "EndsGame.infinitely_many_loops",
+      "applicability": "instantiable",
+      "assumptions_plain": "arbitrary natural bound n >= 0.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.ab_length_bounds_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "abk_generation_length",
+      "decl": "EndsGame.abk_generation_length",
+      "applicability": "instantiable",
+      "assumptions_plain": "offset m >= 0 (k = m + 3 >= 3) and generation index g < 30.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.abk_generation_length_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "abk_generation_shape",
+      "decl": "EndsGame.abk_generation_shape",
+      "applicability": "instantiable",
+      "assumptions_plain": "generation index g < 30, quantified over all m >= 0.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.abk_generation_shape_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "abk_return_in_generation_31",
+      "decl": "EndsGame.abk_return_in_generation_31",
+      "applicability": "instantiable",
+      "assumptions_plain": "offset m >= 0 (k = m + 3 >= 3).",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.ab_length_bounds_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "genStart_thirty",
+      "decl": "EndsGame.genStart_thirty",
+      "applicability": "instantiable",
+      "assumptions_plain": "unconditional arithmetic over natural number k.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.ab_length_bounds_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "loop_swap_balance",
+      "decl": "EndsGame.loop_swap_balance",
+      "applicability": "instantiable",
+      "assumptions_plain": "any nonempty binary word w != [] satisfying run p w = w.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.loop_period_dvd_five_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "loop_period_dvd_five",
+      "decl": "EndsGame.loop_period_dvd_five",
+      "applicability": "instantiable",
+      "assumptions_plain": "any nonempty binary word w != [] satisfying run p w = w.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.loop_period_dvd_five_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "distinct_periods_disjoint_orbits",
+      "decl": "EndsGame.distinct_periods_disjoint_orbits",
+      "applicability": "instantiable",
+      "assumptions_plain": "two exact periodic orbits with distinct periods p != p_prime.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.distinct_periods_disjoint_orbits_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "exactPeriod_distinct_words",
+      "decl": "EndsGame.exactPeriod_distinct_words",
+      "applicability": "instantiable",
+      "assumptions_plain": "exact period p with indices i, j < p satisfying run i w = run j w.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.exactPeriod_distinct_words_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "swap_adds_three",
+      "decl": "EndsGame.swap_adds_three",
+      "applicability": "instantiable",
+      "assumptions_plain": "binary word w of length >= 2 with differing ends (isSwapMove w = true).",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.swap_adds_three_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "erase_removes_two",
+      "decl": "EndsGame.erase_removes_two",
+      "applicability": "instantiable",
+      "assumptions_plain": "binary word w of length >= 2 with equal ends (isSwapMove w = false).",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.erase_removes_two_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "loop3940_exact_period",
+      "decl": "EndsGame.loop3940_exact_period",
+      "applicability": "unconditional",
+      "assumptions_plain": "closed ground theorem on explicit 49-bit loopWord.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "loop3940_lengths",
+      "decl": "EndsGame.loop3940_lengths",
+      "applicability": "instantiable",
+      "assumptions_plain": "all step counts t >= 0 from loopWord.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.ab_length_bounds_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "loop3940_longest_attained",
+      "decl": "EndsGame.loop3940_longest_attained",
+      "applicability": "unconditional",
+      "assumptions_plain": "closed existential theorem on 49-bit loopWord.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "loop3940_swap_count",
+      "decl": "EndsGame.loop3940_swap_count",
+      "applicability": "unconditional",
+      "assumptions_plain": "closed swap count over one turn of 3940-loop.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "abk_disjoint_loop3940",
+      "decl": "EndsGame.abk_disjoint_loop3940",
+      "applicability": "instantiable",
+      "assumptions_plain": "copy count k >= 1 and arbitrary step indices i, j.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.abk_disjoint_loop3940_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "ab_exact_period",
+      "decl": "EndsGame.ab_exact_period",
+      "applicability": "unconditional",
+      "assumptions_plain": "closed ground theorem on 100-bit A B.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "ab_length_bounds",
+      "decl": "EndsGame.ab_length_bounds",
+      "applicability": "instantiable",
+      "assumptions_plain": "all step counts t >= 0 from A B.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.ab_length_bounds_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "ab_swap_count",
+      "decl": "EndsGame.ab_swap_count",
+      "applicability": "unconditional",
+      "assumptions_plain": "closed swap count over one 7500-step turn of A B.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "single_loop_claim_false",
+      "decl": "EndsGame.single_loop_claim_false",
+      "applicability": "unconditional",
+      "assumptions_plain": "unconditional negation (instantiated in proof by 100-bit A B).",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "blockA_enters_loop3940",
+      "decl": "EndsGame.blockA_enters_loop3940",
+      "applicability": "unconditional",
+      "assumptions_plain": "closed equality run 2 blockA = run 3430 loopWord.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "blockA_step_one_off_loop3940",
+      "decl": "EndsGame.blockA_step_one_off_loop3940",
+      "applicability": "instantiable",
+      "assumptions_plain": "all step indices i >= 0 on the 3940-loop.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.ab_length_bounds_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "blockA_off_loop3940",
+      "decl": "EndsGame.blockA_off_loop3940",
+      "applicability": "instantiable",
+      "assumptions_plain": "all step indices i >= 0 on the 3940-loop.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.ab_length_bounds_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "blockA_not_periodic",
+      "decl": "EndsGame.blockA_not_periodic",
+      "applicability": "instantiable",
+      "assumptions_plain": "every positive period p > 0.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.abk_exact_period_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "word10_trace",
+      "decl": "EndsGame.word10_trace",
+      "applicability": "instantiable",
+      "assumptions_plain": "all trace indices i < 27.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.word10_trace_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "word10_game_length",
+      "decl": "EndsGame.word10_game_length",
+      "applicability": "unconditional",
+      "assumptions_plain": "closed GameLength theorem on 2-bit word 10.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "word10_swap_count",
+      "decl": "EndsGame.word10_swap_count",
+      "applicability": "unconditional",
+      "assumptions_plain": "closed swap count theorem on 2-bit word 10.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "word10_peak",
+      "decl": "EndsGame.word10_peak",
+      "applicability": "unconditional",
+      "assumptions_plain": "closed peak length theorem on 2-bit word 10.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "word10_generations",
+      "decl": "EndsGame.word10_generations",
+      "applicability": "unconditional",
+      "assumptions_plain": "closed four-generation partition theorem on 10.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "word1000_game_length",
+      "decl": "EndsGame.word1000_game_length",
+      "applicability": "unconditional",
+      "assumptions_plain": "closed GameLength theorem on 4-bit word 1000.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "word1000_peak",
+      "decl": "EndsGame.word1000_peak",
+      "applicability": "unconditional",
+      "assumptions_plain": "closed peak length theorem on 4-bit word 1000.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "randomWord_game_length",
+      "decl": "EndsGame.randomWord_game_length",
+      "applicability": "unconditional",
+      "assumptions_plain": "closed GameLength theorem on 100-bit randomWord.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "randomWord_peak",
+      "decl": "EndsGame.randomWord_peak",
+      "applicability": "unconditional",
+      "assumptions_plain": "closed peak length theorem on 100-bit randomWord.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "census_vanish",
+      "decl": "EndsGame.census_vanish",
+      "applicability": "instantiable",
+      "assumptions_plain": "all binary words w of length at most 10.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.census_vanish_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "census_longest_attained",
+      "decl": "EndsGame.census_longest_attained",
+      "applicability": "instantiable",
+      "assumptions_plain": "every word length L <= 10.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EndsGame.Sanity.census_longest_attained_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    }
+  ],
+  "type_trap_audit": [],
+  "external_artifacts": [],
+  "claims": [
+    {
+      "id": "abk_exact_period",
+      "tex_label": "thm:abk-exact-period",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every $k \\ge 1$, $A \\cdot B^k$ lies on a loop of exact period $3940 + 3560k$.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.abk_exact_period",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "abk_length_bounds",
+      "tex_label": "thm:abk-length-bounds",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every $k \\ge 1$ and $t \\ge 0$, every word on the loop of $A \\cdot B^k$ has length between $48 + 52k$ and $114 + 88k$.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.abk_length_bounds",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "abk_longest_attained",
+      "tex_label": "cor:abk-longest-attained",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every $k \\ge 1$, there exists $t < 3940 + 3560k$ at which the word length is $114 + 88k$.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.abk_longest_attained",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "abk_longer_after_start",
+      "tex_label": "cor:abk-longer-after-start",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every $k \\ge 1$ and $0 < t < 3940 + 3560k$, the word length is at least $49 + 52k$.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.abk_longer_after_start",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "abk_second_shortest_attained",
+      "tex_label": "cor:abk-second-shortest-attained",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every $k \\ge 1$, there exists $0 < t < 3940 + 3560k$ at which the word length is $49 + 52k$.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.abk_second_shortest_attained",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "abk_swap_count",
+      "tex_label": "prop:abk-swap-count",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every $k \\ge 1$, one turn of the loop of $A \\cdot B^k$ has exactly $1576 + 1424k$ swap-and-add moves (exact $2/5$ ratio).",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.abk_swap_count",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "abk_orbits_disjoint",
+      "tex_label": "cor:abk-orbits-disjoint",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For distinct $k, k' \\ge 1$, the orbits of $A \\cdot B^k$ and $A \\cdot B^{k'}$ share no word.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.abk_orbits_disjoint",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "infinitely_many_loops",
+      "tex_label": "cor:infinitely-many-loops",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every $n \\in \\mathbb{N}$, there exists a binary word $w$ and period $p > n$ such that $w$ has exact period $p$.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.infinitely_many_loops",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "abk_generation_length",
+      "tex_label": "thm:abk-generation-length",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every $m \\ge 0$ and $0 \\le g < 30$, generation $g + 1$ of $A \\cdot B^{m+3}$ lasts exactly $c_g + s_g(m+3)$ moves.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.abk_generation_length",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "abk_generation_shape",
+      "tex_label": "thm:abk-generation-shape",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every $0 \\le g < 30$, there exist fixed binary words $X, Y, Z$ with $|Y| = \\operatorname{genBlockLength}[g]$ such that for all $m \\ge 0$, the word starting generation $g + 1$ of $A \\cdot B^{m+3}$ is $X \\cdot Y^{m + a_g} \\cdot Z$, where $a_g = \\operatorname{genCopiesAtThree}[g]$.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.abk_generation_shape",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "abk_return_in_generation_31",
+      "tex_label": "thm:abk-return-in-gen31",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every $m \\ge 0$, 95 moves after the start of generation 31 the word returns to $A \\cdot B^{m+3}$, and for every $0 < s \\le 95$ some old letter of generation 31's starting word is still present.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.abk_return_in_generation_31",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "genStart_thirty",
+      "tex_label": "prop:gen-start-thirty",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every $k$, $\\operatorname{genStart}(30, k) = 3845 + 3560k$ (which plus $95$ gives $3940 + 3560k$).",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.genStart_thirty",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "loop_swap_balance",
+      "tex_label": "thm:loop-swap-balance",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For any nonempty word $w$ with $\\operatorname{run}(p, w) = w$, $5 \\cdot \\operatorname{swapCount}(p, w) = 2p$.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.loop_swap_balance",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "loop_period_dvd_five",
+      "tex_label": "cor:loop-period-dvd-five",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For any nonempty word $w$ with $\\operatorname{run}(p, w) = w$, $5 \\mid p$.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.loop_period_dvd_five",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "distinct_periods_disjoint_orbits",
+      "tex_label": "lem:distinct-periods-disjoint",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Words of distinct exact periods have disjoint orbits.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.distinct_periods_disjoint_orbits",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "exactPeriod_distinct_words",
+      "tex_label": "lem:exact-period-distinct",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "On a loop of exact period $p$, $\\operatorname{run}(i, w) = \\operatorname{run}(j, w)$ with $i, j < p$ implies $i = j$.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.exactPeriod_distinct_words",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "swap_adds_three",
+      "tex_label": "lem:swap-adds-three",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "A swap-and-add move on a word of length $\\ge 2$ adds $3$ bits.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.swap_adds_three",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "erase_removes_two",
+      "tex_label": "lem:erase-removes-two",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "An erase move on a word of length $\\ge 2$ removes $2$ bits.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.erase_removes_two",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "loop3940_exact_period",
+      "tex_label": "thm:loop3940-exact-period",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "`loopWord` has exact period $3940$.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.loop3940_exact_period",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "loop3940_lengths",
+      "tex_label": "prop:loop3940-lengths",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Every word on the 3,940-loop has length in $[49, 114]$.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.loop3940_lengths",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "loop3940_longest_attained",
+      "tex_label": "cor:loop3940-longest-attained",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Length $114$ is attained on the 3,940-loop.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.loop3940_longest_attained",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "loop3940_swap_count",
+      "tex_label": "cor:loop3940-swap-count",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "One turn of the 3,940-loop has $1576$ swap-and-add moves.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.loop3940_swap_count",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "abk_disjoint_loop3940",
+      "tex_label": "prop:abk-disjoint-loop3940",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For every $k \\ge 1$, the loop of $A \\cdot B^k$ shares no word with the 3,940-loop.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.abk_disjoint_loop3940",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "ab_exact_period",
+      "tex_label": "thm:ab-exact-period",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "$A \\cdot B$ has exact period $7500$.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.ab_exact_period",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "ab_length_bounds",
+      "tex_label": "prop:ab-length-bounds",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Every word on the $A \\cdot B$ loop has length in $[100, 202]$.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.ab_length_bounds",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "ab_swap_count",
+      "tex_label": "cor:ab-swap-count",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "One turn of the $A \\cdot B$ loop has $3000$ swap-and-add moves.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.ab_swap_count",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "single_loop_claim_false",
+      "tex_label": "cor:single-loop-claim-false",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "It is false that every binary word either vanishes or enters the 3,940-loop.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.single_loop_claim_false",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "blockA_enters_loop3940",
+      "tex_label": "prop:blockA-enters-loop3940",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "$\\operatorname{run}(2, A) = \\operatorname{run}(3430, \\text{loopWord})$.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.blockA_enters_loop3940",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "blockA_step_one_off_loop3940",
+      "tex_label": "cor:blockA-step-one-off",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "$\\operatorname{run}(1, A)$ is not on the 3,940-loop.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.blockA_step_one_off_loop3940",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "blockA_off_loop3940",
+      "tex_label": "cor:blockA-off-loop",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "$A$ itself is not on the 3,940-loop.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.blockA_off_loop3940",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "blockA_not_periodic",
+      "tex_label": "cor:blockA-not-periodic",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For all $p > 0$, $\\operatorname{run}(p, A) \\neq A$.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.blockA_not_periodic",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "word10_trace",
+      "tex_label": "prop:word10-trace",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Moves $0, \\dots, 26$ from `10` match the 27-entry trace `word10Trace`.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.word10_trace",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "word10_game_length",
+      "tex_label": "cor:word10-game-length",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "`10` vanishes after exactly $26$ moves.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.word10_game_length",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "word10_swap_count",
+      "tex_label": "cor:word10-swap-count",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "The $26$ moves from `10` include $10$ swaps.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.word10_swap_count",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "word10_peak",
+      "tex_label": "cor:word10-peak",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Every word in the orbit of `10` has length $\\le 14$, and length $14$ is attained.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.word10_peak",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "word10_generations",
+      "tex_label": "prop:word10-generations",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "The four generations from `10` have lengths $5, 12, 7, 2$ (ending at moves $5, 17, 24, 26$).",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.word10_generations",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "word1000_game_length",
+      "tex_label": "prop:word1000-game-length",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "`1000` vanishes after exactly $315$ moves.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.word1000_game_length",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "word1000_peak",
+      "tex_label": "cor:word1000-peak",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Maximum word length from `1000` is $34$.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.word1000_peak",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "randomWord_game_length",
+      "tex_label": "prop:random-game-length",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "The seed-1 100-bit word vanishes after exactly $17440$ moves.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.randomWord_game_length",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "randomWord_peak",
+      "tex_label": "cor:random-peak",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Maximum word length from `randomWord` is $157$.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.randomWord_peak",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "census_vanish",
+      "tex_label": "thm:census-vanish",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Every binary word $w$ of length $L \\le 10$ vanishes in $n \\le \\operatorname{censusLongest}[L]$ moves.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.census_vanish",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "census_longest_attained",
+      "tex_label": "prop:census-longest-attained",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every $L \\le 10$, `censusLongestWord[L]` has length $L$ and game length exactly `censusLongest[L]`.",
+      "tier": "lean_kernel",
+      "lean_decl": "EndsGame.census_longest_attained",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "no_unbounded_growth",
+      "tex_label": "conj:no-unbounded-growth",
+      "in_main": false,
+      "in_abstract": true,
+      "paper_claim": "Conjecture 44: Whether any binary word grows without bound remains open",
+      "tier": "open",
+      "lean_decl": "",
+      "partial_lean_decl": "",
+      "assumptions": "Open conjecture (excluded from proved denominators): Section 4 evaluates words of length <= 12 outside Lean (<= 10 in Lean), and dossier notes checks up to length 28 and eight starts past 10^9 steps outside Lean; not proved for all words.",
+      "artifact_ids": []
+    }
+  ]
+}
