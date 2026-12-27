@@ -14,7 +14,7 @@
     "allow_partial_in_helpers": false,
     "require_full_verify_coverage": false,
     "closure_hashes": {
-      "EndsGame.lean": "b57a6466d97bad388a6299e51a4c176bf68e314b5f6d059603bddbda6ebe46f9",
+      "EndsGame.lean": "9a18371910ab6d774da7512d55796980aca91e7ebd5b3e4fa479be42e926e905",
       "EndsGame/Basic.lean": "23d5dd8bc4fdbd94bae98f2cc7671eaeae8b0bbd2cb7fd6462df1e96fc6e863b",
       "EndsGame/Census.lean": "f7cf1e345790c1074e1880bfad2a5af76eabcda7c722135732f7c6d61ac92d2c",
       "EndsGame/Census10A.lean": "9f5a1940787ac81728d386a70f64137ded42b6d3ea35bd903299dece9f5c86b5",
@@ -28,17 +28,1184 @@
       "EndsGame/CensusWindow.lean": "d6c1cf7070a85a1b1f387a60079467ad5fb54758d5a3347fe06bf7ff64c28813",
       "EndsGame/Cert.lean": "9d6e79f6e73765a1d6855709f9b694232542eab03fe2c37d24854729d81a5f8c",
       "EndsGame/CertData.lean": "999e691da8b5cf88c9d2844389b8203ca7831015ae5a346de09b9d6387866451",
-      "EndsGame/Chain.lean": "f0b52b6b5a37847763c46908f98c81bd7b918b84883cb16722aaa1d59788d8ac",
-      "EndsGame/Defs.lean": "49575007c4a44b476c9239bf0e7d1ce49cf04b71a307d61106a83e91da880ba5",
+      "EndsGame/Chain.lean": "44387d6338c98ffb74839cd43818e0e42ef272e33dbeb2fbbd0e29bef04bcf79",
+      "EndsGame/Defs.lean": "203dfba4b628a6c61fd838f5ff1fb76d9dbf15f4235f9c4a3f2d8b699fb7a883",
       "EndsGame/Fast.lean": "c8921b6ea02cc0c9eea14cb922e870fff03f939fb7b06b4e2cafe90cf19ed5bd",
       "EndsGame/Machine.lean": "d94a894189ee2b49eb2f0ebca33c731b01b4af66c903efcdd6dc8cbff4ac60f0",
-      "EndsGame/Periodic.lean": "426c4eba4e821fd9bcaa9169feef6cacbe3de9e292e9b901f4207a9a04372c4e",
+      "EndsGame/Periodic.lean": "77acf2661882f989108cb184469b07a6dfec4548719437ab8dcf8188105b2bcf",
       "EndsGame/Runs.lean": "c1084fbcf9ee12dde6ade9bffb439c50e784380e35a021ebfeccb2e5456d000f"
     },
     "config_hashes": {
       "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
       "lake-manifest.json": "6ac5e8ae379faf8bd0e024d1155d2a2d1bef7e23e03fb3ba202d88ab2ea7429a",
       "lakefile_stanzas": "888e0a0b94a4c2a92a4d1396b976fc3136b3c97fba80a8ceee6be78453891103"
+    },
+    "closure_code_signatures": {
+      "EndsGame.lean": {
+        "code_sha256": "fd7245ac3216cf69b969fb3472e7db243d91ef3ae1645fa34563aeff31d29e0b",
+        "code_lines": 11,
+        "doc_slots": [
+          [
+            11,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/Basic.lean": {
+        "code_sha256": "c1efca32fbfe7a0150512133c7efb907294c0da00ea8dfd4dc3ab1507590d978",
+        "code_lines": 524,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            13,
+            false,
+            "mod_doc"
+          ],
+          [
+            69,
+            false,
+            "mod_doc"
+          ],
+          [
+            69,
+            false,
+            "decl_doc"
+          ],
+          [
+            72,
+            false,
+            "decl_doc"
+          ],
+          [
+            236,
+            false,
+            "mod_doc"
+          ],
+          [
+            236,
+            false,
+            "decl_doc"
+          ],
+          [
+            288,
+            false,
+            "decl_doc"
+          ],
+          [
+            296,
+            false,
+            "decl_doc"
+          ],
+          [
+            308,
+            false,
+            "decl_doc"
+          ],
+          [
+            312,
+            false,
+            "decl_doc"
+          ],
+          [
+            315,
+            false,
+            "decl_doc"
+          ],
+          [
+            319,
+            false,
+            "decl_doc"
+          ],
+          [
+            323,
+            false,
+            "decl_doc"
+          ],
+          [
+            326,
+            false,
+            "decl_doc"
+          ],
+          [
+            328,
+            false,
+            "mod_doc"
+          ],
+          [
+            328,
+            false,
+            "decl_doc"
+          ],
+          [
+            333,
+            false,
+            "decl_doc"
+          ],
+          [
+            340,
+            false,
+            "decl_doc"
+          ],
+          [
+            347,
+            false,
+            "decl_doc"
+          ],
+          [
+            349,
+            false,
+            "mod_doc"
+          ],
+          [
+            349,
+            false,
+            "decl_doc"
+          ],
+          [
+            352,
+            false,
+            "decl_doc"
+          ],
+          [
+            355,
+            false,
+            "decl_doc"
+          ],
+          [
+            359,
+            false,
+            "decl_doc"
+          ],
+          [
+            362,
+            false,
+            "decl_doc"
+          ],
+          [
+            368,
+            false,
+            "decl_doc"
+          ],
+          [
+            374,
+            false,
+            "mod_doc"
+          ],
+          [
+            380,
+            false,
+            "decl_doc"
+          ],
+          [
+            384,
+            false,
+            "decl_doc"
+          ],
+          [
+            393,
+            false,
+            "decl_doc"
+          ],
+          [
+            403,
+            false,
+            "decl_doc"
+          ],
+          [
+            411,
+            false,
+            "decl_doc"
+          ],
+          [
+            414,
+            false,
+            "decl_doc"
+          ],
+          [
+            418,
+            false,
+            "decl_doc"
+          ],
+          [
+            423,
+            false,
+            "decl_doc"
+          ],
+          [
+            427,
+            false,
+            "decl_doc"
+          ],
+          [
+            437,
+            false,
+            "decl_doc"
+          ],
+          [
+            441,
+            false,
+            "decl_doc"
+          ],
+          [
+            448,
+            false,
+            "decl_doc"
+          ],
+          [
+            453,
+            false,
+            "decl_doc"
+          ],
+          [
+            459,
+            false,
+            "mod_doc"
+          ],
+          [
+            459,
+            false,
+            "decl_doc"
+          ],
+          [
+            462,
+            false,
+            "decl_doc"
+          ],
+          [
+            463,
+            false,
+            "decl_doc"
+          ],
+          [
+            464,
+            false,
+            "decl_doc"
+          ],
+          [
+            472,
+            false,
+            "decl_doc"
+          ],
+          [
+            476,
+            false,
+            "decl_doc"
+          ],
+          [
+            479,
+            false,
+            "decl_doc"
+          ],
+          [
+            488,
+            false,
+            "decl_doc"
+          ],
+          [
+            491,
+            false,
+            "decl_doc"
+          ],
+          [
+            500,
+            false,
+            "mod_doc"
+          ],
+          [
+            500,
+            false,
+            "decl_doc"
+          ],
+          [
+            509,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/Census.lean": {
+        "code_sha256": "dc18dee3a9ae25b25259bbab252b3940f20f8ebe49d5757fbac71aedbe7edbdf",
+        "code_lines": 75,
+        "doc_slots": [
+          [
+            8,
+            false,
+            "mod_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            12,
+            false,
+            "decl_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            15,
+            false,
+            "decl_doc"
+          ],
+          [
+            18,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/Census10A.lean": {
+        "code_sha256": "d1f069263265a4e00daf8e28d0e94d633b417f28fb670eb154f4ec9c8c3a7c03",
+        "code_lines": 6,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/Census10B.lean": {
+        "code_sha256": "7cc5f687fea56af3bb7e6181767ab7f1dc866d0580bf0ff4b4e4187af1e9cde6",
+        "code_lines": 6,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/Census10C.lean": {
+        "code_sha256": "00fc3175f49ccb652e578b3fb8f2f380f0fa529e23dd36f4e8899e0e34e18521",
+        "code_lines": 6,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/Census10D.lean": {
+        "code_sha256": "107c905419b9ca90c8a1e473d3def068089301b12a882dc43521910949e45727",
+        "code_lines": 6,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/Census9A.lean": {
+        "code_sha256": "6cb9ad684b6a9ef368f8ee6a8c00fb378a6c3a0cdfb79210747892e0db2881a4",
+        "code_lines": 6,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/Census9B.lean": {
+        "code_sha256": "b94604f792a29021d28d148176332099bfed6f277b98e7ab82dedabb86026c0d",
+        "code_lines": 6,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/CensusLow.lean": {
+        "code_sha256": "c11fca0dfded157eebfaf26e6625bc66c9a5ca093f7427630f569728d37d3a20",
+        "code_lines": 10,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/CensusPacked.lean": {
+        "code_sha256": "0c1c99ac61c2daf16fe60a3669b9ea91b288c9da021d9b752ed68338a1a570d9",
+        "code_lines": 91,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            26,
+            false,
+            "decl_doc"
+          ],
+          [
+            61,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/CensusWindow.lean": {
+        "code_sha256": "c6b9b4eb9d6ee52af286997354a32c357c4b039797d76d659073e3b20f462270",
+        "code_lines": 15,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/Cert.lean": {
+        "code_sha256": "c136786114a10d1912d41e6d8466bbe42679bbf24321954fab4c782aef31719c",
+        "code_lines": 61,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            16,
+            false,
+            "decl_doc"
+          ],
+          [
+            24,
+            false,
+            "decl_doc"
+          ],
+          [
+            31,
+            false,
+            "decl_doc"
+          ],
+          [
+            36,
+            false,
+            "decl_doc"
+          ],
+          [
+            39,
+            false,
+            "decl_doc"
+          ],
+          [
+            42,
+            false,
+            "decl_doc"
+          ],
+          [
+            52,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/CertData.lean": {
+        "code_sha256": "1c4d4a39baccf1e5233f163c5e8cc1245210ac2dce9449286e78fc461e0c1b7b",
+        "code_lines": 132,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "decl_doc"
+          ],
+          [
+            99,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/Chain.lean": {
+        "code_sha256": "37d1268069b56f3e8c1aa7dbd4446b2fe5377c6f9f5267f1c3f135ec9a59c547",
+        "code_lines": 374,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "decl_doc"
+          ],
+          [
+            16,
+            false,
+            "mod_doc"
+          ],
+          [
+            16,
+            false,
+            "decl_doc"
+          ],
+          [
+            35,
+            false,
+            "decl_doc"
+          ],
+          [
+            49,
+            false,
+            "mod_doc"
+          ],
+          [
+            49,
+            false,
+            "decl_doc"
+          ],
+          [
+            100,
+            false,
+            "decl_doc"
+          ],
+          [
+            129,
+            false,
+            "mod_doc"
+          ],
+          [
+            129,
+            false,
+            "decl_doc"
+          ],
+          [
+            134,
+            false,
+            "decl_doc"
+          ],
+          [
+            144,
+            false,
+            "decl_doc"
+          ],
+          [
+            149,
+            false,
+            "decl_doc"
+          ],
+          [
+            155,
+            false,
+            "decl_doc"
+          ],
+          [
+            168,
+            false,
+            "mod_doc"
+          ],
+          [
+            168,
+            false,
+            "decl_doc"
+          ],
+          [
+            178,
+            false,
+            "decl_doc"
+          ],
+          [
+            179,
+            false,
+            "decl_doc"
+          ],
+          [
+            180,
+            false,
+            "decl_doc"
+          ],
+          [
+            181,
+            false,
+            "decl_doc"
+          ],
+          [
+            183,
+            false,
+            "decl_doc"
+          ],
+          [
+            184,
+            false,
+            "decl_doc"
+          ],
+          [
+            185,
+            false,
+            "decl_doc"
+          ],
+          [
+            187,
+            false,
+            "decl_doc"
+          ],
+          [
+            188,
+            false,
+            "decl_doc"
+          ],
+          [
+            189,
+            false,
+            "decl_doc"
+          ],
+          [
+            190,
+            false,
+            "decl_doc"
+          ],
+          [
+            192,
+            false,
+            "decl_doc"
+          ],
+          [
+            195,
+            false,
+            "decl_doc"
+          ],
+          [
+            197,
+            false,
+            "decl_doc"
+          ],
+          [
+            216,
+            false,
+            "decl_doc"
+          ],
+          [
+            224,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/Defs.lean": {
+        "code_sha256": "0cadc2fab4c31aea63b14b1c782d8575582334c492170c0d00cce3b35bcd9d65",
+        "code_lines": 86,
+        "doc_slots": [
+          [
+            1,
+            false,
+            "mod_doc"
+          ],
+          [
+            3,
+            false,
+            "decl_doc"
+          ],
+          [
+            5,
+            false,
+            "decl_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            16,
+            false,
+            "decl_doc"
+          ],
+          [
+            19,
+            false,
+            "decl_doc"
+          ],
+          [
+            22,
+            false,
+            "decl_doc"
+          ],
+          [
+            24,
+            false,
+            "decl_doc"
+          ],
+          [
+            26,
+            false,
+            "decl_doc"
+          ],
+          [
+            31,
+            false,
+            "decl_doc"
+          ],
+          [
+            34,
+            false,
+            "decl_doc"
+          ],
+          [
+            36,
+            false,
+            "decl_doc"
+          ],
+          [
+            38,
+            false,
+            "decl_doc"
+          ],
+          [
+            41,
+            false,
+            "decl_doc"
+          ],
+          [
+            43,
+            false,
+            "decl_doc"
+          ],
+          [
+            45,
+            false,
+            "decl_doc"
+          ],
+          [
+            47,
+            false,
+            "decl_doc"
+          ],
+          [
+            49,
+            false,
+            "decl_doc"
+          ],
+          [
+            51,
+            false,
+            "decl_doc"
+          ],
+          [
+            53,
+            false,
+            "decl_doc"
+          ],
+          [
+            56,
+            false,
+            "decl_doc"
+          ],
+          [
+            59,
+            false,
+            "decl_doc"
+          ],
+          [
+            62,
+            false,
+            "decl_doc"
+          ],
+          [
+            65,
+            false,
+            "decl_doc"
+          ],
+          [
+            67,
+            false,
+            "decl_doc"
+          ],
+          [
+            70,
+            false,
+            "decl_doc"
+          ],
+          [
+            78,
+            false,
+            "decl_doc"
+          ],
+          [
+            80,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/Fast.lean": {
+        "code_sha256": "9df95f912b905843a33b0c19e6b625618f712dd00c41e4a56e757f81b8c0f751",
+        "code_lines": 255,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "decl_doc"
+          ],
+          [
+            5,
+            false,
+            "decl_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            48,
+            false,
+            "decl_doc"
+          ],
+          [
+            90,
+            false,
+            "decl_doc"
+          ],
+          [
+            101,
+            false,
+            "decl_doc"
+          ],
+          [
+            107,
+            false,
+            "mod_doc"
+          ],
+          [
+            107,
+            false,
+            "decl_doc"
+          ],
+          [
+            157,
+            false,
+            "decl_doc"
+          ],
+          [
+            185,
+            false,
+            "decl_doc"
+          ],
+          [
+            209,
+            false,
+            "decl_doc"
+          ],
+          [
+            245,
+            false,
+            "mod_doc"
+          ],
+          [
+            245,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/Machine.lean": {
+        "code_sha256": "1505c33c0cfbd3f030ce077ffe827815c808e57b9323d4f58800a4005e838c79",
+        "code_lines": 484,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            59,
+            false,
+            "mod_doc"
+          ],
+          [
+            59,
+            false,
+            "decl_doc"
+          ],
+          [
+            101,
+            false,
+            "mod_doc"
+          ],
+          [
+            101,
+            false,
+            "decl_doc"
+          ],
+          [
+            102,
+            false,
+            "decl_doc"
+          ],
+          [
+            103,
+            false,
+            "decl_doc"
+          ],
+          [
+            104,
+            false,
+            "decl_doc"
+          ],
+          [
+            178,
+            false,
+            "decl_doc"
+          ],
+          [
+            262,
+            false,
+            "decl_doc"
+          ],
+          [
+            286,
+            false,
+            "mod_doc"
+          ],
+          [
+            301,
+            false,
+            "mod_doc"
+          ],
+          [
+            301,
+            false,
+            "decl_doc"
+          ],
+          [
+            302,
+            false,
+            "decl_doc"
+          ],
+          [
+            304,
+            false,
+            "decl_doc"
+          ],
+          [
+            319,
+            false,
+            "decl_doc"
+          ],
+          [
+            320,
+            false,
+            "decl_doc"
+          ],
+          [
+            327,
+            false,
+            "decl_doc"
+          ],
+          [
+            426,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/Periodic.lean": {
+        "code_sha256": "addb78235d16043eab8c94dbaea416aa2a726c74ce8d4fd9d333e8d28a97731b",
+        "code_lines": 128,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            60,
+            false,
+            "decl_doc"
+          ],
+          [
+            67,
+            false,
+            "decl_doc"
+          ],
+          [
+            72,
+            false,
+            "mod_doc"
+          ],
+          [
+            109,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EndsGame/Runs.lean": {
+        "code_sha256": "59a36bc2eb28ee8242eb4d6ab3f8c9824fc1b57c5f73098e67e30ba3e393f350",
+        "code_lines": 69,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            18,
+            false,
+            "decl_doc"
+          ],
+          [
+            29,
+            false,
+            "mod_doc"
+          ],
+          [
+            42,
+            false,
+            "decl_doc"
+          ],
+          [
+            53,
+            false,
+            "mod_doc"
+          ],
+          [
+            60,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      }
     }
   },
   "core_definitions": [
