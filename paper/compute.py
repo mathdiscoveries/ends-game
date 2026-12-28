@@ -1,4 +1,4 @@
-"""Hermetic exact computation script for ends-game (self-contained)."""
+"""Exact computation script for ends-game (needs ouropen_emit.py; reads trust-boundary.json)."""
 from __future__ import annotations
 
 from collections import deque
@@ -54,7 +54,8 @@ def plain_step(w: str) -> str:
 
 
 class SplitMachine:
-    """Split-deque representation (q, s, f) tracking swaps and generations."""
+    """One deque q of stored bits with a global flip flag f (no separate stack;
+    unlike the Lean engine's split deque), counting swaps and generations."""
 
     __slots__ = ("q", "f", "steps", "swaps", "old", "new", "gen_ends", "gen_start_at")
 
