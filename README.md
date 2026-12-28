@@ -26,6 +26,7 @@ lake build
 - **Carlos Martin (2016)**, *"Predicting the Large-Scale Evolution of Tag Systems"* (`https://arxiv.org/abs/1601.02014`, `https://doi.org/10.25088/ComplexSystems.25.2.79`, *Complex Systems* 25(2), 79–108) — Metadata verified via arXiv API and Crossref; abstract consulted (full text not read). Neighbouring growth-rate and density heuristics for ordinary Post tag systems (not this two-ended complement-and-`011` rule).
 - **Stefano Crespi Reghizzi and Pierluigi San Pietro (2018)**, *"Deque languages, automata and planar graphs"* (`https://arxiv.org/abs/1806.06562`) — Metadata verified via arXiv API; abstract consulted (full text not read). Modern deque automata theory and planar-graph deque representations.
 - **Stephen Wolfram (2021)**, *"After 100 Years, Can We Finally Crack Post's Problem of Tag? A Story of Computational Irreducibility, and More"* (`https://arxiv.org/abs/2103.06931`) — Metadata verified via arXiv API; abstract consulted. Modern computational survey and balance-point behavior of binary Post tag systems.
+- **Nikita V. Kurilenko (2022)**, *"Infinitely growing configurations in Emil Post's tag system problem"* ([doi:10.25088/ComplexSystems.31.3.279](https://doi.org/10.25088/ComplexSystems.31.3.279), Complex Systems 31(3) (2022), 279-286; `https://arxiv.org/abs/2105.07529`) — Abstract read. Configurations of Post's tag system that grow without bound. Related work named in the companion paper; not used in the Lean development.
 
 ## Provenance and Review Status
 

@@ -136,6 +136,15 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Metadata verified via arXiv API; abstract consulted (not cited as proof support). Modern computational survey and balance-point behavior of binary Post tag systems."
+  - title: "Infinitely growing configurations in Emil Post's tag system problem"
+    authors:
+      - "Nikita V. Kurilenko"
+    id: "https://doi.org/10.25088/ComplexSystems.31.3.279"
+    type: paper
+    location: "Complex Systems 31(3) (2022), 279-286 (arXiv:2105.07529)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read. Configurations of Post's tag system that grow without bound. Related work named in the companion paper; not used in the Lean development."
 
 related_formalizations: []
 
