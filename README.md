@@ -1,4 +1,4 @@
-# The Ends Game on Binary Words: An Infinite Linear Family of Periodic Orbits
+# The ends game on binary words: infinite linear family of periodic orbits
 
 Pure Lean 4 formalization (zero Mathlib dependency) packaged for the Palomar Registry.
 

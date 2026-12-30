@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "The Ends Game on Binary Words: An Infinite Linear Family of Periodic Orbits"
+  name: "The ends game on binary words: infinite linear family of periodic orbits"
   description: >-
     On finite binary words, one move of the ends game erases both end bits when they are
     equal (turning a 1-bit word into the empty word) and otherwise complements every bit
@@ -27,7 +27,7 @@ classification:
   msc2020: ["68R15", "05A05", "37B15", "68Q42"]
 
 sources:
-  - title: "The Ends Game on Binary Words: An Infinite Linear Family of Periodic Orbits"
+  - title: "The ends game on binary words: infinite linear family of periodic orbits"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24743432"
@@ -143,13 +143,12 @@ sources:
     type: paper
     location: "Complex Systems 31(3) (2022), 279-286 (arXiv:2105.07529)"
     relationship: background
-    author_endorsement: not-contacted
     note: "Abstract read. Configurations of Post's tag system that grow without bound. Related work named in the companion paper; not used in the Lean development."
 
 related_formalizations: []
 
 status:
-  scope: "Pure Lean 4 formalization (zero Mathlib dependency, zero sorry, zero native_decide, standard axioms only). Exposes all 42 compared theorems covering the A B^k infinite loop family, 30-generation symbolic transition law, general loop balance, 3940-loop and single-loop refutation, the exact 27-row trace (with vanishing time, swap count, peak length, and four generation lengths) for 10, exact vanishing times and peak lengths for 1000 and the fixed seed-1 100-bit sample, and the exhaustive length <= 10 census."
+  scope: "Pure Lean 4 formalization (zero Mathlib dependency, zero sorry, zero native_decide, standard axioms only). Exposes all 42 compared theorems covering the A B^k infinite loop family, 30-generation symbolic transition law, general loop balance, 3940-loop and single-loop refutation, the exact 27-row trace (with vanishing time, swap count, peak length, and four generation lengths) for 10, exact vanishing times and peak lengths for 1000 and the fixed seed-1 100-bit sample, and the exhaustive length <= 10 census. EndsGame/Verify.lean lists the axioms of 231 declarations; 83 theorems in EndsGame/Sanity.lean are tests outside that list."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -159,14 +158,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud VM"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical proof checking recorded in this archive was performed by the Lean 4 kernel (lake build and EndsGame/Verify.lean)."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: "None."
 

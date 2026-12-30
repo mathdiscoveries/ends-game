@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "The Ends Game on Binary Words: An Infinite Linear Family of Periodic Orbits",
+  "title": "The ends game on binary words: infinite linear family of periodic orbits",
   "description": "Pure Lean 4 formalization (ends-game; 42 compared theorems; zero Mathlib dependency, zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only; Challenge.lean holds the 42 intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
@@ -95,6 +95,11 @@
       "identifier": "https://arxiv.org/abs/2103.06931",
       "relation": "references",
       "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.25088/ComplexSystems.31.3.279",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."
