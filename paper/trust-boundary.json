@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "paper_title": "The Ends Game on Binary Words: An Infinite Linear Family of Periodic Orbits",
+  "paper_title": "The ends game on binary words: infinite linear family of periodic orbits",
   "human_referee_status": "unrefereed",
   "lean": {
     "enabled": true,
@@ -1384,7 +1384,7 @@
       "decl": "EndsGame.abk_exact_period",
       "applicability": "instantiable",
       "assumptions_plain": "block copy count k >= 1.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.abk_exact_period_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1394,7 +1394,7 @@
       "decl": "EndsGame.abk_length_bounds",
       "applicability": "instantiable",
       "assumptions_plain": "copy count k >= 1 and step t >= 0.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.abk_length_bounds_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1404,7 +1404,7 @@
       "decl": "EndsGame.abk_longest_attained",
       "applicability": "instantiable",
       "assumptions_plain": "copy count k >= 1.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.abk_exact_period_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1414,7 +1414,7 @@
       "decl": "EndsGame.abk_longer_after_start",
       "applicability": "instantiable",
       "assumptions_plain": "copy count k >= 1 and strict interior step 0 < t < 3940 + 3560k.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.abk_longer_after_start_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1424,7 +1424,7 @@
       "decl": "EndsGame.abk_second_shortest_attained",
       "applicability": "instantiable",
       "assumptions_plain": "copy count k >= 1.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.abk_exact_period_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1434,7 +1434,7 @@
       "decl": "EndsGame.abk_swap_count",
       "applicability": "instantiable",
       "assumptions_plain": "copy count k >= 1.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.abk_exact_period_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1444,7 +1444,7 @@
       "decl": "EndsGame.abk_orbits_disjoint",
       "applicability": "instantiable",
       "assumptions_plain": "distinct copy counts k >= 1, k_prime >= 1 with k != k_prime, and all step indices i, j.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.abk_orbits_disjoint_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1454,7 +1454,7 @@
       "decl": "EndsGame.infinitely_many_loops",
       "applicability": "instantiable",
       "assumptions_plain": "arbitrary natural bound n >= 0.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.ab_length_bounds_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1464,7 +1464,7 @@
       "decl": "EndsGame.abk_generation_length",
       "applicability": "instantiable",
       "assumptions_plain": "offset m >= 0 (k = m + 3 >= 3) and generation index g < 30.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.abk_generation_length_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1474,7 +1474,7 @@
       "decl": "EndsGame.abk_generation_shape",
       "applicability": "instantiable",
       "assumptions_plain": "generation index g < 30, quantified over all m >= 0.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.abk_generation_shape_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1484,7 +1484,7 @@
       "decl": "EndsGame.abk_return_in_generation_31",
       "applicability": "instantiable",
       "assumptions_plain": "offset m >= 0 (k = m + 3 >= 3).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.ab_length_bounds_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1494,7 +1494,7 @@
       "decl": "EndsGame.genStart_thirty",
       "applicability": "instantiable",
       "assumptions_plain": "unconditional arithmetic over natural number k.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.ab_length_bounds_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1504,7 +1504,7 @@
       "decl": "EndsGame.loop_swap_balance",
       "applicability": "instantiable",
       "assumptions_plain": "any nonempty binary word w != [] satisfying run p w = w.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.loop_period_dvd_five_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1514,7 +1514,7 @@
       "decl": "EndsGame.loop_period_dvd_five",
       "applicability": "instantiable",
       "assumptions_plain": "any nonempty binary word w != [] satisfying run p w = w.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.loop_period_dvd_five_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1524,7 +1524,7 @@
       "decl": "EndsGame.distinct_periods_disjoint_orbits",
       "applicability": "instantiable",
       "assumptions_plain": "two exact periodic orbits with distinct periods p != p_prime.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.distinct_periods_disjoint_orbits_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1534,7 +1534,7 @@
       "decl": "EndsGame.exactPeriod_distinct_words",
       "applicability": "instantiable",
       "assumptions_plain": "exact period p with indices i, j < p satisfying run i w = run j w.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.exactPeriod_distinct_words_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1544,7 +1544,7 @@
       "decl": "EndsGame.swap_adds_three",
       "applicability": "instantiable",
       "assumptions_plain": "binary word w of length >= 2 with differing ends (isSwapMove w = true).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.swap_adds_three_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1554,7 +1554,7 @@
       "decl": "EndsGame.erase_removes_two",
       "applicability": "instantiable",
       "assumptions_plain": "binary word w of length >= 2 with equal ends (isSwapMove w = false).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.erase_removes_two_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1574,7 +1574,7 @@
       "decl": "EndsGame.loop3940_lengths",
       "applicability": "instantiable",
       "assumptions_plain": "all step counts t >= 0 from loopWord.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.ab_length_bounds_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1604,7 +1604,7 @@
       "decl": "EndsGame.abk_disjoint_loop3940",
       "applicability": "instantiable",
       "assumptions_plain": "copy count k >= 1 and arbitrary step indices i, j.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.abk_disjoint_loop3940_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1624,7 +1624,7 @@
       "decl": "EndsGame.ab_length_bounds",
       "applicability": "instantiable",
       "assumptions_plain": "all step counts t >= 0 from A B.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.ab_length_bounds_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1664,7 +1664,7 @@
       "decl": "EndsGame.blockA_step_one_off_loop3940",
       "applicability": "instantiable",
       "assumptions_plain": "all step indices i >= 0 on the 3940-loop.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.ab_length_bounds_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1674,7 +1674,7 @@
       "decl": "EndsGame.blockA_off_loop3940",
       "applicability": "instantiable",
       "assumptions_plain": "all step indices i >= 0 on the 3940-loop.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.ab_length_bounds_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1684,7 +1684,7 @@
       "decl": "EndsGame.blockA_not_periodic",
       "applicability": "instantiable",
       "assumptions_plain": "every positive period p > 0.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.abk_exact_period_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1694,7 +1694,7 @@
       "decl": "EndsGame.word10_trace",
       "applicability": "instantiable",
       "assumptions_plain": "all trace indices i < 27.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.word10_trace_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1784,7 +1784,7 @@
       "decl": "EndsGame.census_vanish",
       "applicability": "instantiable",
       "assumptions_plain": "all binary words w of length at most 10.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.census_vanish_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1794,7 +1794,7 @@
       "decl": "EndsGame.census_longest_attained",
       "applicability": "instantiable",
       "assumptions_plain": "every word length L <= 10.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EndsGame.Sanity.census_longest_attained_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""

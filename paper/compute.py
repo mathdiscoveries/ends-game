@@ -447,7 +447,8 @@ def main() -> None:
         if not matched:
             gen_shape_lens_ok = False
 
-    # Verify Y_30 matches Y_0 (len_B = 52) at generation 30 end G_30(k) across k = 3..6
+    # Check the shape at the end G_30(k) of generation 30 for k = 3..6: the four
+    # words repeat one common block of 52 bits. The block is not compared with Y_0.
     g30_ok = True
     g30_words = {}
     for k in (3, 4, 5, 6):
