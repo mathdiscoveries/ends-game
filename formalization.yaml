@@ -11,8 +11,8 @@ project:
     periodic orbits: for every k >= 1, A B^k has exact period 3940 + 3560k, word lengths in
     [48 + 52k, 114 + 88k] attaining both bounds and the strict interior minimum 49 + 52k,
     and 1576 + 1424k swap-and-add moves per turn. It also establishes the 30-generation
-    symbolic law for k >= 3, universal loop balance 5 * swaps = 2 * period (so 5 divides
-    every nonempty loop period), refutation of the single 3940-loop claim, the exact
+    symbolic law for k >= 3, the balance 5 * swaps = 2 * period on every loop through a
+    nonempty word (so 5 divides the period), refutation of the single 3940-loop claim, the exact
     27-row trace for 10, exact vanishing times and peak lengths for 1000 and the fixed
     seed-1 100-bit sample, and an exhaustive vanishing census up to length 10. Companion
     page and verification archive: https://mathdiscoveries.org/results/ends-game
@@ -71,7 +71,7 @@ sources:
     location: "arXiv:math/0309224 (2003)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Metadata verified via arXiv API; abstract and bibliographic entries consulted (not cited as proof support). Background analogy on balanced growth/decay thresholds in 3x+1 dynamics."
+    note: "Metadata verified via arXiv API; abstract and bibliographic entries consulted (not read in full; not cited as proof support). Background analogy on balanced growth/decay thresholds in 3x+1 dynamics."
   - title: "Tag systems and Collatz-like functions"
     authors:
       - "Liesbeth De Mol"
@@ -89,7 +89,7 @@ sources:
     location: "EPTCS 1 (2009), 56–66; arXiv:0906.3329; doi:10.4204/EPTCS.1.5"
     relationship: background
     author_endorsement: not-contacted
-    note: "Metadata verified via arXiv API and Crossref (doi:10.4204/EPTCS.1.5); abstract consulted (full text not read; not cited as proof support). Neighbouring survey and computer experiments on very small Post tag systems (no complement move or two-ended deletion)."
+    note: "Metadata verified via arXiv API and Crossref (doi:10.4204/EPTCS.1.5); abstract and Sections 3.1 and 3.2.2 read (not read in full; not cited as proof support). Neighbouring survey and computer experiments on very small Post tag systems (no complement move or two-ended deletion)."
   - title: "On the complex behavior of simple tag systems—An experimental approach"
     authors:
       - "Liesbeth De Mol"
@@ -135,7 +135,7 @@ sources:
     location: "arXiv:2103.06931 (2021)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Metadata verified via arXiv API; abstract consulted (not cited as proof support). Modern computational survey and balance-point behavior of binary Post tag systems."
+    note: "Metadata verified via arXiv API; abstract and the section 'The Cycle Structure' read, the rest searched by keyword (not read in full; not cited as proof support). Modern computational survey and balance-point behavior of binary Post tag systems."
   - title: "Infinitely growing configurations in Emil Post's tag system problem"
     authors:
       - "Nikita V. Kurilenko"
@@ -144,7 +144,7 @@ sources:
     location: "Complex Systems 31(3) (2022), 279-286 (arXiv:2105.07529)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Abstract read (full text not read; not cited as proof support). Configurations of Post's tag system that grow without bound. Related work named in the companion paper; not used in the Lean development."
+    note: "Abstract, Theorem 1 and Lemmas 1-5 read (not read in full; not cited as proof support). Configurations of Post's tag system that grow without bound. Related work named in the companion paper; not used in the Lean development."
 
 related_formalizations: []
 

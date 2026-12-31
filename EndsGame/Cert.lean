@@ -13,13 +13,13 @@ public import EndsGame.Periodic
 # Kernel checks of the generation certificate (`Cert`)
 
 Every check here is a closed Boolean computation decided by the kernel
-(`decide +kernel`; no `native_decide`):
+(`decide +kernel`; no `native_decide`). Throughout, `k = N + 3`, so `k ≥ 3`:
 * `chainOk`: the 30 generation checks of `Chain` on the certificate data, the
   link from each form to the next, and agreement with the tables `genConst`,
   `genSlope`, `genBlockLength` and `genCopiesAtThree`;
 * `startProp`: `A · B^k` is the form `0` word;
 * `partProp`: 95 moves after the start of generation 31 the word is
-  `A · B^k` again, with the lengths in range;
+  `A · B^k` again, with the lengths after moves 1 to 94 in range;
 * `attainProp`: the longest word (`114 + 88k`) and the shortest word after the
   start (`49 + 52k`) occur in generations 15 and 5
 (the fast-engine runs are in `Runs`, the census in `Census`).
@@ -72,7 +72,7 @@ theorem genCheck_of (g : Nat) (hg : g < 30) : genCheck g := by
   rw [List.all_eq_true] at h
   exact of_decide_eq_true (h g (List.mem_range.mpr hg))
 
-/-- `A · B^k` in canonical form. -/
+/-- `A · B^(N + 3)` in canonical form. -/
 abbrev startProp : Prop :=
   (reform blockA blockB [] 0 1 0).ok = true ∧ (reform blockA blockB [] 0 1 0).X = (formAt 0).X ∧
   (reform blockA blockB [] 0 1 0).Y = (formAt 0).Y ∧
@@ -90,7 +90,8 @@ def pRF (F : Form) (n : Nat) : RF :=
   reform (comp (pM F n).f (pM F n).q) (comp (pM F n).f (markOld F.Y))
     (comp (pM F n).f (pM F n).s.reverse) 0 0 1
 
-/-- The partial generation 31 returns to `A · B^k` after 95 moves. -/
+/-- The partial generation 31 of `A · B^(N + 3)` returns to that word after 95
+moves, with the lengths after moves 1 to 94 in range. -/
 abbrev partProp : Prop :=
   (pM (formAt 30) 94).ok = true ∧ (pM (formAt 30) 95).ok = true ∧
   (pRF (formAt 30) 95).ok = true ∧ (pRF (formAt 30) 95).X = (formAt 0).X ∧

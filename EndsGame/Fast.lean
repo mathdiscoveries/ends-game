@@ -16,7 +16,8 @@ which makes runs of tens of thousands of moves feasible for the kernel.
 
 The checkers below (`fvan`, `fscan`, `fhit`, `fmiss`) walk a run once and are
 proved sound against `trun`:
-* `fvan`: the move at which the word first becomes empty;
+* `fvan`: fuel left on first reaching the empty word, or zero if the fuel runs
+  out. A positive result `r` gives vanishing time `fuel − r`;
 * `fscan`: every word after `1..n` moves has length in `[lo, hi]`;
 * `fhit`: some word after `1..n` moves has length exactly `v`;
 * `fmiss`: no word after `1..n` moves equals a given word.
@@ -160,8 +161,8 @@ theorem run_eq_frun (n : Nat) (w : List Bool) :
 
 /-! ## Checkers -/
 
-/-- Budget left when the word first becomes empty; `0` if it stays nonempty for
-the whole budget. `len` is the current length. -/
+/-- Budget left when the word first becomes empty; `0` if the budget runs out
+before that move or exactly at it. `len` is the current length. -/
 def fvan : Nat → St → Nat → Nat
   | 0, _, _ => 0
   | n + 1, _, 0 => n + 1

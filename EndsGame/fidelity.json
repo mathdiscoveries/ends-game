@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "discipline": "pure-math",
-  "sources_sha256": "01fdd1487bcf7e3d0129d009da6a2670fdb0153c6f9993a7afb6b2cae89383e7",
+  "sources_sha256": "c8c75df90821f215c852c52b16eed2294702f05bf4f9ca2c4a92a0e69b4573f2",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": {
@@ -544,5 +544,6 @@
       "justification": "EndsGame.census_longest_attained proves the listed word has length L and the exact tabulated first empty time for every L ≤ 10. EndsGame.census_vanish supplies the matching universal upper bound at each such length."
     }
   ],
-  "external_hypotheses": []
+  "external_hypotheses": [],
+  "shipped_source_files": 22
 }

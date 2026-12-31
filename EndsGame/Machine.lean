@@ -18,14 +18,16 @@ letters of a generation's starting word), so the same machine also tracks
 generations.
 
 Main facts:
-* `lstep_sound`, `lrun_sound`: the machine computes `tstep`/`trun` on the
-  decoded tagged word, and (`run_map_fst`) its letters compute `step`/`run`.
-* `lrun_frame`: a run that never empties either side is unchanged by putting
-  more letters behind the front part or under the stack.
+* `lstep_sound`, `lrun_sound`: as long as each move finds a letter on both
+  sides, the machine computes `tstep`/`trun` on the decoded tagged word, and
+  (`run_map_fst`) its letters compute `step`/`run`.
+* `lrun_frame`: a run in which each move finds a letter on both sides is
+  unchanged by putting more letters behind the front part or under the stack.
 * `lrun_block`: the block lemma. If reading one copy of `Y` from stack top `T`
   restores `T` with a block `V` tucked under it and the same flag, then reading
   `M` copies tucks `M` copies of `V`, in `M` times the moves.
-* `lmm_sound`, `lrun_block_bounds`: exact bounds on the word length during a run.
+* `lmm_sound`, `lrun_block_bounds`: bounds on the word length after each move of
+  a run. Each bound of `lmm_sound` is attained or still equals its start value.
 
 Generated and checked by AI systems.
 -/
@@ -354,7 +356,8 @@ theorem lrun_le (n t : Nat) (q s : List TL) (f : Bool) (r : List TL × List TL �
     rw [Nat.add_sub_of_le ht, h] at h2
     cases h2
 
-/-- The front part only loses letters from its left end. -/
+/-- The one-move case of `lrun_q_sub`, which keeps the front part free of new
+letters. -/
 theorem lstep_q_sub (q s : List TL) (f : Bool) (r : List TL × List TL × Bool)
     (h : lstep q s f = some r) : ∀ x, x ∈ r.1 → x ∈ q := by
   cases q with
@@ -430,7 +433,7 @@ theorem lstep_size (q s : List TL) (f : Bool) (r : List TL × List TL × Bool)
 def nextLen (f f' : Bool) (len : Nat) : Nat := if f' = f then len - 2 else len + 3
 
 /-- Result of a bounded run: success flag, final state, least and greatest
-post-move size. -/
+post-move size (with the start values of `lmm` counted in). -/
 structure MM where
   ok : Bool
   q : List TL
@@ -439,8 +442,8 @@ structure MM where
   lo : Nat
   hi : Nat
 
-/-- Run `n` moves tracking the least and greatest post-move size; `len` is the
-current size. -/
+/-- Run `n` moves tracking the least and greatest post-move size from the start
+values `lo` and `hi`; `len` is the current size. -/
 def lmm : Nat → Nat → List TL → List TL → Bool → Nat → Nat → MM
   | 0, _, q, s, f, lo, hi => ⟨true, q, s, f, lo, hi⟩
   | n + 1, len, q, s, f, lo, hi =>

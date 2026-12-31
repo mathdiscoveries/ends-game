@@ -16,8 +16,8 @@ A *form* `(X, Y, Z, c)` stands for the words `X · Y^(N + c) · Z`, `N ≥ 0`. A
 1. the front reads `X · Y^r` (`n1` moves), leaving the back stack `T ++ U`;
 2. the front reads the remaining `M = N + c - r` copies of `Y`; one copy costs
    `n2` moves and tucks a block `V` under the stack top `T` (block lemma);
-3. the front reads the last `j` letters of the starting word, which sit at the
-   bottom of the stack (`n3` moves).
+3. the front reads the last `j` surviving old letters, taken in word order from
+   the bottom of `U` (`n3` moves).
 
 The word left is `P · Q^M · R`, which is rewritten in canonical form
 `X' · Y'^(d1 + M + d2) · Z'` by the rotation identity. The proposition `genProp`
@@ -97,8 +97,8 @@ theorem lrun_mid (n t : Nat) (q s : List TL) (f : Bool) (r : List TL × List TL 
 
 /-! ## Phases -/
 
-/-- A phase run by `lmm` on a split state framed by `qx` (behind the front part)
-and `sx` (under the stack), starting at move `a` of the game from `W`. -/
+/-- `lmm_sound` for a run whose result is named `m`, in the form that `phase` and
+the block read of `gen_sound` use. -/
 theorem lmm_run (n len : Nat) (q s : List TL) (f : Bool) (lo0 hi0 : Nat) (m : MM)
     (hm : lmm n len q s f lo0 hi0 = m) (hok : m.ok = true) (hlen : len = q.length + s.length) :
     lrun n q s f = some (m.q, m.s, m.f) ∧ Bounded n q s f m.lo m.hi ∧
@@ -107,6 +107,8 @@ theorem lmm_run (n len : Nat) (q s : List TL) (f : Bool) (lo0 hi0 : Nat) (m : MM
   rw [hm] at h
   exact ⟨h.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
 
+-- A phase run by `lmm` on a split state framed by `qx` (behind the front part)
+-- and `sx` (under the stack), starting at move `a` of the game from `W`.
 theorem phase (W : List Bool) (a n len : Nat) (q s qx sx : List TL) (f : Bool) (lo0 hi0 : Nat)
     (m : MM) (hm : lmm n len q s f lo0 hi0 = m)
     (hW : trun a (markOld W) = tdecode (q ++ qx) (s ++ sx) f)
@@ -253,7 +255,8 @@ structure Hint where
   ulen : Nat
   d2 : Nat
 
-/-- Start value of the running minimum (larger than every size met). -/
+/-- Start value of the running minimum (larger than every size met in the local
+phase runs on the certificate data). -/
 def BIG : Nat := 1000000
 
 /-- Phase 1 front part. -/

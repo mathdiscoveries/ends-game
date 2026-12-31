@@ -13,7 +13,8 @@ public import EndsGame.Fast
 Closed Boolean computations decided by the kernel (`decide +kernel`; no
 `native_decide`), one theorem per pass so the passes are checked in parallel:
 * `A · B` and `A · B · B` return after `7500` and `11060` moves, every word in
-  between has length in `[49 + 52k, 114 + 88k]`, and both ends are reached;
+  between has length in `[49 + 52k, 114 + 88k]` (`k = 1, 2` copies of `B`), and
+  both ends are reached;
 * the 3,940-loop: return, lengths in `[49, 114]`, `114` reached, no earlier
   return; the word `A` joins it after two moves and is not on it after one;
 * the games from `1000` and from the random 100-letter word: when they vanish,
@@ -51,7 +52,8 @@ theorem sk2_hi : fhit 11059 (start (blockA ++ rep blockB 2)) 152 290 = true := b
 theorem sk2_lo : fhit 11059 (start (blockA ++ rep blockB 2)) 152 153 = true := by decide +kernel
 
 /-- `A · B` and `A · B · B` return after `7500` and `11060` moves, with the
-intermediate lengths in `[49 + 52k, 114 + 88k]`, both ends reached. -/
+intermediate lengths in `[49 + 52k, 114 + 88k]` for `k = 1, 2`, both ends
+reached. -/
 abbrev smallKProp : Prop :=
   (sdec (frun 7500 (start (blockA ++ rep blockB 1)))).map Prod.fst = blockA ++ rep blockB 1 ∧
   fscan 7499 (start (blockA ++ rep blockB 1)) 100 101 202 = true ∧

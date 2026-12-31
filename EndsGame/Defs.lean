@@ -141,8 +141,9 @@ def genBlockLength : List Nat :=
   [52, 74, 52, 68, 52, 74, 76, 80, 76, 74, 82, 80, 64, 68, 88,
    74, 82, 56, 88, 80, 64, 56, 82, 80, 88, 62, 70, 80, 58, 56]
 
-/-- Number of copies of the repeated block in the word that starts each
-generation when `k = 3`; for `k = 3 + m` there are `m` more. -/
+/-- Number of copies of the repeated block in the word that starts each of the
+first 30 generations of `A·B^k` when `k = 3`; for `k = 3 + m` there are `m`
+more. -/
 def genCopiesAtThree : List Nat :=
   [3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2,
    2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
@@ -150,15 +151,17 @@ def genCopiesAtThree : List Nat :=
 /-- Tabulated linear formula `c_g + s_g k` from `genConst` and `genSlope`
 (defaulting to `0` for `g ≥ 30`). For `k ≥ 3` and `0 ≤ g < 30`, this equals the
 actual number of moves of generation `g + 1` (0-based index `g`) of `A·B^k`
-(see `EndsGame.abk_generation_length`); it does not model actual generation
-lengths for `k < 3` or `g ≥ 30`. -/
+(see `EndsGame.abk_generation_length`). Nothing is proved here about the
+generation lengths of `A·B^k` for `k < 3`, and the value `0` for `g ≥ 30` is only
+a default. -/
 def genCost (g k : Nat) : Nat :=
   genConst.getD g 0 + genSlope.getD g 0 * k
 
 /-- Cumulative sum of `genCost i k` for `0 ≤ i < g` (staying constant for
 `g > 30` since `genCost i k = 0` for `i ≥ 30`). For `k ≥ 3` and `0 ≤ g ≤ 30`,
 this equals the actual start move of generation `g + 1` (0-based index `g`) of
-`A·B^k`; it does not model actual start times for `k < 3` or `g > 30`. -/
+`A·B^k`. Nothing is proved here about the start moves of generations of `A·B^k`
+for `k < 3`, and for `g > 30` the value only repeats the one for `g = 30`. -/
 def genStart : Nat → Nat → Nat
   | 0, _ => 0
   | g + 1, k => genStart g k + genCost g k
@@ -173,11 +176,15 @@ def word10Trace : List (List Bool) :=
    ofBits 8 0b01101110, ofBits 6 0b110111, ofBits 4 0b1011, ofBits 2 0b01,
    ofBits 5 0b10011, ofBits 3 0b001, ofBits 6 0b110011, ofBits 4 0b1001, ofBits 2 0b00, []]
 
-/-- Longest game among all words of length `L`, for `L = 0, …, 12`. -/
+/-- Longest game among all words of length `L`, for `L = 0, …, 12`. The theorems
+`census_vanish` and `census_longest_attained` cover `L ≤ 10`; the values for
+`L = 11, 12` come from a computation outside Lean. -/
 def censusLongest : List Nat :=
   [0, 1, 26, 89, 315, 3440, 1418, 3446, 3894, 8202, 8375, 9693, 26736]
 
-/-- A word of length `L` attaining `censusLongest`, for `L = 0, …, 12`. -/
+/-- A word of length `L` attaining `censusLongest`, for `L = 0, …, 12`. The
+theorem `census_longest_attained` covers `L ≤ 10`; for `L = 11, 12` this comes
+from a computation outside Lean. -/
 def censusLongestWord : List (List Bool) :=
   [[], ofBits 1 0b0, ofBits 2 0b10, ofBits 3 0b011, ofBits 4 0b1000,
    ofBits 5 0b11110, ofBits 6 0b000111, ofBits 7 0b0110111, ofBits 8 0b11011110,

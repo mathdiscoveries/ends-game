@@ -385,7 +385,8 @@ theorem abk_length_bounds (k : Nat) (hk : 1 ≤ k) (t : Nat) :
   · obtain ⟨a, b⟩ := h2 t' h0 ht'
     exact ⟨by omega, by omega⟩
 
-/-- The longest word on the loop of `A · B^k` has `114 + 88 k` letters. -/
+/-- A word with `114 + 88 k` letters occurs on the loop of `A · B^k`. By
+`abk_length_bounds` no word there is longer. -/
 theorem abk_longest_attained (k : Nat) (hk : 1 ≤ k) :
     ∃ t, t < 3940 + 3560 * k ∧ (run t (blockA ++ rep blockB k)).length = 114 + 88 * k := by
   obtain ⟨_, _, ⟨t, _, h2, h3⟩, _⟩ := abFacts k hk
@@ -409,7 +410,7 @@ theorem abk_swap_count (k : Nat) (hk : 1 ≤ k) :
   have := (loop_balance _ _ (ab_ne_nil k) (abFacts k hk).1).1
   omega
 
-/-- Different `k` give loops that share no word. -/
+/-- Different `k, k' ≥ 1` give loops that share no word. -/
 theorem abk_orbits_disjoint (k k' : Nat) (hk : 1 ≤ k) (hk' : 1 ≤ k') (hne : k ≠ k') (i j : Nat) :
     run i (blockA ++ rep blockB k) ≠ run j (blockA ++ rep blockB k') :=
   orbits_disjoint _ _ _ _ (abk_exact_period k hk) (abk_exact_period k' hk') (by omega) i j
@@ -421,15 +422,17 @@ theorem infinitely_many_loops (n : Nat) : ∃ w : List Bool, ∃ p : Nat, n < p 
 
 /-! ## Generation laws (`k = m + 3`) -/
 
-/-- Generation `g + 1` of `A · B^k` (`k ≥ 3`) lasts exactly `c_g + s_g k` moves. -/
+/-- Generation `g + 1` of `A · B^k` (`k = m + 3 ≥ 3`, `g < 30`) lasts exactly
+`c_g + s_g k` moves. -/
 theorem abk_generation_length (m g : Nat) (hg : g < 30) :
     IsGenerationLength (run (genStart g (m + 3)) (blockA ++ rep blockB (m + 3)))
       (genCost g (m + 3)) := by
   rw [(chain_seg m g (by omega)).1, ← genLen_eq g hg m]
   exact (gen_sound (formAt g) (hintAt g) 205 52 378 88 (genCheck_of g hg).1 m).2.1
 
-/-- The word that starts generation `g + 1` is `X · Y^(m + a_g) · Z` with fixed
-`X, Y, Z` and `|Y|` the table's block length. -/
+/-- For `g < 30`, the word that starts generation `g + 1` of `A · B^(m + 3)` is
+`X · Y^(m + a_g) · Z`, with `X, Y, Z` the same for every `m` and `|Y|` the
+table's block length. -/
 theorem abk_generation_shape (g : Nat) (hg : g < 30) :
     ∃ X Y Z : List Bool, Y.length = genBlockLength.getD g 0 ∧
       ∀ m : Nat, run (genStart g (m + 3)) (blockA ++ rep blockB (m + 3)) =
@@ -438,8 +441,8 @@ theorem abk_generation_shape (g : Nat) (hg : g < 30) :
   refine ⟨(formAt g).X, (formAt g).Y, (formAt g).Z, hY, fun m => ?_⟩
   rw [(chain_seg m g (by omega)).1, Form.word, hc]
 
-/-- 95 moves into generation 31 the word is `A · B^k` again, while letters of
-generation 31's starting word are still present. -/
+/-- For `k = m + 3 ≥ 3`, 95 moves into generation 31 the word is `A · B^k` again,
+while letters of generation 31's starting word are still present. -/
 theorem abk_return_in_generation_31 (m : Nat) :
     run 95 (run (genStart 30 (m + 3)) (blockA ++ rep blockB (m + 3))) =
         blockA ++ rep blockB (m + 3) ∧
@@ -542,7 +545,7 @@ theorem loop3940_swap_count : swapCount 3940 loopWord = 1576 := by
   have := (loop_balance loopWord 3940 hne loop3940_run).1
   omega
 
-/-- No `A · B^k` loop meets the 3,940-loop. -/
+/-- No loop of `A · B^k` with `k ≥ 1` meets the 3,940-loop. -/
 theorem abk_disjoint_loop3940 (k : Nat) (hk : 1 ≤ k) (i j : Nat) :
     run i (blockA ++ rep blockB k) ≠ run j loopWord :=
   orbits_disjoint _ _ _ _ (abk_exact_period k hk) loop3940_exact_period (by omega) i j
@@ -685,7 +688,8 @@ theorem census_vanish (w : List Bool) (hw : w.length ≤ 10) :
     gameLength_of_fvan w (censusLongest.getD w.length 0 + 1) m hm⟩
 
 /-- For each length `L ≤ 10` the table's word has length `L` and its game lasts
-exactly the table's number of moves (the longest game of that length). -/
+exactly the table's number of moves (by `census_vanish`, the longest game of
+that length). -/
 theorem census_longest_attained (L : Nat) (hL : L ≤ 10) :
     (censusLongestWord.getD L []).length = L ∧
       GameLength (censusLongestWord.getD L []) (censusLongest.getD L 0) := by
