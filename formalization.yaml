@@ -143,12 +143,13 @@ sources:
     type: paper
     location: "Complex Systems 31(3) (2022), 279-286 (arXiv:2105.07529)"
     relationship: background
-    note: "Abstract read. Configurations of Post's tag system that grow without bound. Related work named in the companion paper; not used in the Lean development."
+    author_endorsement: not-contacted
+    note: "Abstract read (full text not read; not cited as proof support). Configurations of Post's tag system that grow without bound. Related work named in the companion paper; not used in the Lean development."
 
 related_formalizations: []
 
 status:
-  scope: "Pure Lean 4 formalization (zero Mathlib dependency, zero sorry, zero native_decide, standard axioms only). Exposes all 42 compared theorems covering the A B^k infinite loop family, 30-generation symbolic transition law, general loop balance, 3940-loop and single-loop refutation, the exact 27-row trace (with vanishing time, swap count, peak length, and four generation lengths) for 10, exact vanishing times and peak lengths for 1000 and the fixed seed-1 100-bit sample, and the exhaustive length <= 10 census. EndsGame/Verify.lean lists the axioms of 231 declarations; 83 theorems in EndsGame/Sanity.lean are tests outside that list."
+  scope: "Pure Lean 4 formalization (zero Mathlib dependency, zero sorry, zero native_decide, standard axioms only). Exposes all 42 compared theorems covering the A B^k infinite loop family, 30-generation symbolic transition law, general loop balance, 3940-loop and single-loop refutation, the exact 27-row trace (with vanishing time, swap count, peak length, and four generation lengths) for 10, exact vanishing times and peak lengths for 1000 and the fixed seed-1 100-bit sample, and the exhaustive length <= 10 census."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -173,7 +174,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked via EndsGame/Verify.lean (zero sorry, zero native_decide, standard axioms only in Solution.lean and the audited library; Challenge.lean holds the intentional Palomar Comparator sorry placeholders). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment recorded in EndsGame/fidelity.json documents the 42 formal Lean theorem statements mapped against their informal mathematical statements, together with hypothesis-satisfiability witness references (verdict PASS, 0 blocking issues). No human mathematician has yet refereed the proof."
+  notes: "Checked via EndsGame/Verify.lean (zero sorry, zero native_decide, standard axioms only in Solution.lean and the audited library; Challenge.lean holds the intentional Palomar Comparator sorry placeholders). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment is documented in EndsGame/fidelity.json, which records the claim-mapping ledger for the 42 formal Lean theorem statements mapped against their informal mathematical statements, together with hypothesis-satisfiability witness references and signoffs. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "EndsGame"

@@ -10,8 +10,8 @@ public import EndsGame
 /-!
 # Axiom audit (`Verify`)
 
-`#print axioms` for every compared theorem of `Challenge.lean` and every public theorem in
-the transitive import closure of `EndsGame`.
+`#print axioms` for each declaration explicitly listed below (the 42 compared
+theorems of `Challenge.lean` and the listed public helper declarations of `EndsGame`).
 Allowed: `propext`, `Classical.choice`, `Quot.sound` (no `native_decide`).
 
 Generated and checked by AI systems.
@@ -60,7 +60,7 @@ Generated and checked by AI systems.
 #print axioms EndsGame.census_vanish
 #print axioms EndsGame.census_longest_attained
 
--- Public helper theorems in transitive dependency closure
+-- Listed public helper declarations in transitive dependency closure
 #print axioms EndsGame.CensusWindow.join
 #print axioms EndsGame.Seg.trans
 #print axioms EndsGame.abFacts
