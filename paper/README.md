@@ -18,10 +18,11 @@ The Python import scan found no third-party imports.
 
 Read by `compute.py`:
 
-- `trust-boundary.json`: a copy; the assumptions of the proved claims name the axiom record; internal settings of our build are left out; no claim, definition note or number differs; internal keys are left out and files are named as they lie in this folder; the checksums inside it are those of the originals; a witness that the Lean receipt of this package lists as checked is marked `verified`; the original has `pending_replay` there. SHA-256 of the original: `4f6dd1a528dc23f67a1254b7c5eb589ce2570303c388027eaf7041b711d771c8`; of this copy: `edf22c6cc232ab6674e5afc5d87e2c624a7da982799198d1c39de8192d9ee206`.
+- `trust-boundary.json`: a copy; the assumptions of the proved claims name the axiom record; internal settings of our build are left out; no claim, definition note or number differs; internal keys are left out and files are named as they lie in this folder; the checksums inside it are those of the originals; a witness that the Lean receipt of this package lists as checked is marked `verified`; the original has `pending_replay` there. SHA-256 of the original: `336f9e3b9ad2811fffd7301f2e716d20b192f76a95042f39b17e350589b853e4`; of this copy: `452ee26cb4b78dfcf7e8e4a199032e2db282781a84dc97b1d75a8254c9a4da76`.
 
-These files belong to the edition 2026-12-31-v13 of the paper.
-<!-- edition folder 2026-12-31-v11 -->
+These files belong to the edition 2026-12-31-v14 of the paper.
+<!-- One edition, two numbers: readers count the editions that were published, the folder below is numbered by draft. -->
+<!-- edition folder 2026-12-31-v12 -->
 
 ## Checksums
 
