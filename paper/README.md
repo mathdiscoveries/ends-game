@@ -16,11 +16,12 @@ The Python import scan found no third-party imports.
 
 ## Copies with changes
 
-Programs supplied with changes:
+Read by `compute.py`:
 
-- `compute.py`: a copy; one comment says that the last shape check does not compare the block with Y_0; no line of code differs. SHA-256 of the original: `2ce29fc05e9bbb2b00f7f9ff0c847bb17a0bd10b66ac1604df1054d2e1cd27de`; of this copy: `1ef4e04b40a6ecaa73bac1031fcaf57eb5b020acaf3985d51ec9dd31d3411a9c`.
+- `trust-boundary.json`: a copy; the assumptions of the proved claims name the axiom record; internal settings of our build are left out; no claim, definition note or number differs; internal keys are left out and files are named as they lie in this folder; the checksums inside it are those of the originals; a witness that the Lean receipt of this package lists as checked is marked `verified`; the original has `pending_replay` there. SHA-256 of the original: `4f6dd1a528dc23f67a1254b7c5eb589ce2570303c388027eaf7041b711d771c8`; of this copy: `edf22c6cc232ab6674e5afc5d87e2c624a7da982799198d1c39de8192d9ee206`.
 
-These files belong to the edition 2026-12-30-v10 of the paper.
+These files belong to the edition 2026-12-31-v13 of the paper.
+<!-- edition folder 2026-12-31-v11 -->
 
 ## Checksums
 
@@ -28,4 +29,3 @@ These files belong to the edition 2026-12-30-v10 of the paper.
 
 - `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `ff2062a9e7f5e4354c7d864466249b8c227c2f75e5bbdcf874168a077c4b4f2b`; of this copy: `f6bfcf8eacae0549f8a390d03061cedd0c3cb82255edaf61ee7bdf2a0fa8222e`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `5578a23615177f555320f150c94aa2c9e13c7e4a982bcbbb709a754b1b91abf1`; of this copy: `5ed4857b29129e76e61fdac0cadfffec920caf0bb12b533b98408cf656c1ee2f`.
-- `trust-boundary.json`: internal keys are left out and files are named as they lie in this folder; the checksums inside it are those of the originals; a witness that the Lean receipt of this package lists as checked is marked `verified`; the original has `pending_replay` there. SHA-256 of the original: `c3deec1b600f636363ed04d649489e6b4129590538f9bdb7a185d19c1e3521fa`; of this copy: `ab11c4c1c5bf8ade22374d9b393c83c6aef9eed9da30f1c3d204d5c1bad801e6`.

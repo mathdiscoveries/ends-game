@@ -1351,13 +1351,13 @@
       "name": "EndsGame.genCost",
       "role": "core",
       "prose_ref": "Section 3 (generation move formula c_g + s_g k)",
-      "note": "Affine formula genConst[g] + genSlope[g] * k; tracks generation g duration for g < 30 and k >= 3."
+      "note": "For 0 <= g < 30, genCost(g, k) = genConst[g] + genSlope[g] * k. For k >= 3 in this range, it counts the moves of generation g + 1 (zero-based index g) of A B^k. For g >= 30 it is zero."
     },
     {
       "name": "EndsGame.genStart",
       "role": "core",
       "prose_ref": "Section 3 (cumulative generation start step)",
-      "note": "Recursive sum of generation costs from 0 to g; tracks generation boundary step for g <= 30 and k >= 3."
+      "note": "genStart(g, k) sums genCost(i, k) over 0 <= i < g, so genStart(0, k) = 0. For k >= 3 and 0 <= g <= 30 it gives the start move of generation g + 1 (zero-based index g) of A B^k. It stays constant for g > 30."
     },
     {
       "name": "EndsGame.word10Trace",
@@ -1812,7 +1812,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.abk_exact_period",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -1824,7 +1824,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.abk_length_bounds",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -1836,7 +1836,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.abk_longest_attained",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -1848,7 +1848,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.abk_longer_after_start",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -1860,7 +1860,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.abk_second_shortest_attained",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -1872,7 +1872,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.abk_swap_count",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -1884,7 +1884,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.abk_orbits_disjoint",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -1896,7 +1896,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.infinitely_many_loops",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -1908,7 +1908,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.abk_generation_length",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -1920,7 +1920,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.abk_generation_shape",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -1932,7 +1932,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.abk_return_in_generation_31",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -1944,7 +1944,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.genStart_thirty",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -1956,7 +1956,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.loop_swap_balance",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -1968,7 +1968,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.loop_period_dvd_five",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -1980,7 +1980,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.distinct_periods_disjoint_orbits",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -1992,7 +1992,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.exactPeriod_distinct_words",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2004,7 +2004,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.swap_adds_three",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2016,7 +2016,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.erase_removes_two",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2028,7 +2028,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.loop3940_exact_period",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2040,7 +2040,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.loop3940_lengths",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2052,7 +2052,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.loop3940_longest_attained",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2064,7 +2064,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.loop3940_swap_count",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2076,7 +2076,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.abk_disjoint_loop3940",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2088,7 +2088,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.ab_exact_period",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2100,7 +2100,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.ab_length_bounds",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2112,7 +2112,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.ab_swap_count",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2124,7 +2124,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.single_loop_claim_false",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2136,7 +2136,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.blockA_enters_loop3940",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2148,7 +2148,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.blockA_step_one_off_loop3940",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2160,7 +2160,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.blockA_off_loop3940",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2172,7 +2172,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.blockA_not_periodic",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2184,7 +2184,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.word10_trace",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2196,7 +2196,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.word10_game_length",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2208,7 +2208,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.word10_swap_count",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2220,7 +2220,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.word10_peak",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2232,7 +2232,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.word10_generations",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2244,7 +2244,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.word1000_game_length",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2256,7 +2256,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.word1000_peak",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2268,7 +2268,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.randomWord_game_length",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2280,7 +2280,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.randomWord_peak",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2292,7 +2292,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.census_vanish",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2304,7 +2304,7 @@
       "tier": "lean_kernel",
       "lean_decl": "EndsGame.census_longest_attained",
       "partial_lean_decl": "",
-      "assumptions": "Lean 4 kernel (zero Mathlib) + EndsGame.Defs only.",
+      "assumptions": "Proved in Lean 4 without Mathlib from the definitions in EndsGame/Defs.lean. EndsGame/axioms.out lists the axioms of each theorem; none uses more than propext, Classical.choice and Quot.sound.",
       "artifact_ids": []
     },
     {
@@ -2316,7 +2316,7 @@
       "tier": "open",
       "lean_decl": "",
       "partial_lean_decl": "",
-      "assumptions": "Open conjecture (excluded from proved denominators): Section 4 evaluates words of length <= 12 outside Lean (<= 10 in Lean), and dossier notes checks up to length 28 and eight starts past 10^9 steps outside Lean; not proved for all words.",
+      "assumptions": "The conjecture remains open and is excluded from the proved counts. Section 4 checks words through length 10 in Lean and through length 12 in Python. These finite checks do not settle the question for all words.",
       "artifact_ids": []
     }
   ]
