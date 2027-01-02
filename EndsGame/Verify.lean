@@ -10,9 +10,14 @@ public import EndsGame
 /-!
 # Axiom audit (`Verify`)
 
-`#print axioms` for each declaration explicitly listed below (the 42 compared
-theorems of `Challenge.lean` and the listed public helper declarations of `EndsGame`).
+`#print axioms` for each declaration explicitly listed below. All of them are
+proved declarations of the library `EndsGame`, which this file imports: first the
+42 library theorems that prove the statements selected from `Challenge.lean` in
+`comparator.json`, then the listed public helper declarations.
 Allowed: `propext`, `Classical.choice`, `Quot.sound` (no `native_decide`).
+
+`Challenge.lean` is the placeholder specification: it states the 42 theorems with
+intentional `sorry` proofs. It is not imported here, and no query below is about it.
 
 Generated and checked by AI systems.
 -/

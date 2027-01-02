@@ -6,7 +6,7 @@
     }
   ],
   "title": "The ends game on binary words: infinite linear family of periodic orbits",
-  "description": "Pure Lean 4 formalization (ends-game; 42 compared theorems; zero Mathlib dependency, zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only; Challenge.lean holds the 42 intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Pure Lean 4 formalization (ends-game; 42 compared theorems; zero Mathlib dependency; zero sorry, zero native_decide and standard axioms only in Solution.lean and the audited library; Challenge.lean holds the 42 intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",

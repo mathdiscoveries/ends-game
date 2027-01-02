@@ -569,8 +569,9 @@ theorem ab_swap_count : swapCount 7500 (blockA ++ blockB) = 3000 := by
   rw [rep_one] at this
   exact this
 
-/-- The original claim fails: not every word vanishes or enters the 3,940-loop
-(`A · B` does neither). -/
+/-- Not every word vanishes or enters the 3,940-loop: `A · B` does neither. This
+refutes an early conjecture of this project, drawn from its computer searches,
+that every word does one or the other. -/
 theorem single_loop_claim_false :
     ¬ ∀ w : List Bool, (∃ n, run n w = []) ∨ ∃ i j, run i w = run j loopWord := by
   intro h

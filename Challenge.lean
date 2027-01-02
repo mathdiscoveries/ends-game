@@ -114,7 +114,8 @@ def blockA : List Bool :=
 def blockB : List Bool :=
   ofBits 52 0b1000110111001100101110111001101110100010001000100010
 
-/-- The 49-letter word on the original 3,940-move loop. -/
+/-- The fixed 49-letter word on the 3,940-move loop, a loop that the early
+computer searches of this project found. -/
 def loopWord : List Bool :=
   ofBits 49 0b1011011100100011001000100011001000101110111011100
 
@@ -341,8 +342,9 @@ theorem ab_length_bounds (t : Nat) :
 theorem ab_swap_count : swapCount 7500 (blockA ++ blockB) = 3000 :=
   sorry
 
-/-- The original claim fails: not every word vanishes or enters the 3,940-loop
-(`A · B` does neither). -/
+/-- Not every word vanishes or enters the 3,940-loop: `A · B` does neither. This
+refutes an early conjecture of this project, drawn from its computer searches,
+that every word does one or the other. -/
 theorem single_loop_claim_false :
     ¬ ∀ w : List Bool, (∃ n, run n w = []) ∨ ∃ i j, run i w = run j loopWord :=
   sorry

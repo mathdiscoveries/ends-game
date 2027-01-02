@@ -108,7 +108,8 @@ def blockA : List Bool :=
 def blockB : List Bool :=
   ofBits 52 0b1000110111001100101110111001101110100010001000100010
 
-/-- The 49-letter word on the original 3,940-move loop. -/
+/-- The fixed 49-letter word on the 3,940-move loop, a loop that the early
+computer searches of this project found. -/
 def loopWord : List Bool :=
   ofBits 49 0b1011011100100011001000100011001000101110111011100
 

@@ -13,6 +13,8 @@ Pure Lean 4 formalization (zero Mathlib dependency) packaged for the Palomar Reg
 lake build
 ```
 
+Versions: `CITATION.cff` gives the version under which this software is cited (`v1.0.0`). The `version` field in `lakefile.toml` (`0.1.0`) is only Lake's internal package version. It does not number the software.
+
 ## Prior Work and Antecedents
 
 - **Emil L. Post (1943)**, *"Formal reductions of the general combinatorial decision problem"* (`https://doi.org/10.2307/2371809`, *Amer. J. Math.* 65(2), 197–215) — Metadata verified via Crossref; primary full text not directly consulted. Historical origin of Post tag systems (1920s) formalized in 1943.
@@ -30,6 +32,6 @@ lake build
 
 ## Provenance and Review Status
 
-Generated and checked by AI systems. No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline.
+Generated and checked by AI systems. No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline after this package is submitted.
 
-Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.
+Note: `READER_CHECKSUMS.json` lists shipped files whose bytes differ from the audited source file: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source. Where there is a folder `paper/`, its own `README.md` names the files there that are copies.
